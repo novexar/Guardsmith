@@ -2,6 +2,24 @@
 
 **English** | [日本語](CHANGELOG.ja.md)
 
+## CLI 0.7.1 (2026-12-08)
+
+An npm-only patch. The standards and the tag are unchanged (still v0.8.0).
+
+### Fixed
+
+- **`--no-cache` no longer fails intermittently with `ENOENT` / `EPERM`.** One policy can
+  point at the same `repo@tag` from several places (the baseline does so three times: its
+  own `extends` entry and two drift sources), and the drift sources are resolved
+  concurrently. Each fetch extracted into the same temporary directory and deleted the same
+  destination, so with `--no-cache` — which forces every one of them to re-fetch — they
+  removed each other's files mid-extraction. Concurrent fetches of the same `repo@tag` are
+  now merged into one. Runs without `--no-cache` were only affected on the very first fetch
+  of a tag
+- npm: `@guardsmith/core` / `@guardsmith/cli` 0.7.1. The Action's `cli-version` default
+  moves to 0.7.1 with the next tag; until then set `cli-version: "0.7.1"` explicitly if you
+  run the Action with `--no-cache`
+
 ## v0.8.0 (2026-12-08)
 
 The standards gain two built-in practices: a committed knowledge graph that

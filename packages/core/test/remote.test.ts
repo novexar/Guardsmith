@@ -6,7 +6,7 @@
  *  - extends github: (単段・多段3層・//path・既定 guard.policy.yaml)
  *  - drift source github://path の file: 解決 + 実検査
  */
-import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { create } from "tar";
@@ -120,6 +120,52 @@ describe("ensureRepoCached", () => {
     const dir3 = await ensureRepoCached(ref, { cacheDir, fetchImpl, token: "", noCache: true });
     expect(dir3).toBe(dir1);
     expect(log.urls).toHaveLength(2);
+  });
+
+  // baseline は extends と drift source 2 本で同じ repo@tag を指し、drift 側は並行に解決される。
+  // 以前は同じ一時ディレクトリへ同時に展開して ENOENT / EPERM で間欠的に失敗していた
+  it("同じ repo@tag への並行取得を 1 回にまとめる (--no-cache でも壊れない)", async () => {
+    const cacheDir = tempDir("gs-cache");
+    const tarball = await makeTarball((dir) => {
+      for (let i = 0; i < 50; i++) write(dir, `d${i}/f${i}.txt`, `${i}\n`);
+    });
+    const log: FetchLog = { urls: [], headers: [] };
+    const fetchImpl = makeFetch({ "acme/standards@v1.0.0": tarball }, log);
+    const ref = parseGithubRef("github:acme/standards@v1.0.0");
+    const opts = { cacheDir, fetchImpl, token: "" };
+
+    // キャッシュ無しからの並行取得
+    const cold = await Promise.all([1, 2, 3].map(() => ensureRepoCached(ref, opts)));
+    expect(new Set(cold).size).toBe(1);
+    expect(log.urls).toHaveLength(1);
+
+    // キャッシュ有り + noCache の並行取得(再取得は 1 回だけ)
+    const hot = await Promise.all(
+      [1, 2, 3].map(() => ensureRepoCached(ref, { ...opts, noCache: true })),
+    );
+    expect(new Set(hot).size).toBe(1);
+    expect(log.urls).toHaveLength(2);
+    expect(readFileSync(join(hot[0], "d49/f49.txt"), "utf8")).toBe("49\n");
+    expect(readdirSync(join(cacheDir, "acme", "standards"))).toEqual(["v1.0.0"]);
+
+    // 取得が終われば次の noCache は改めて再取得する(まとめるのは取得中だけ)
+    await ensureRepoCached(ref, { ...opts, noCache: true });
+    expect(log.urls).toHaveLength(3);
+  });
+
+  it("取得に失敗しても次の呼び出しは再試行できる (失敗を保持しない)", async () => {
+    const cacheDir = tempDir("gs-cache");
+    const tarball = await makeTarball((dir) => write(dir, "hello.txt", "world\n"));
+    const ref = parseGithubRef("github:acme/standards@v1.0.0");
+    const failing = makeFetch({});
+    const results = await Promise.allSettled(
+      [1, 2].map(() => ensureRepoCached(ref, { cacheDir, fetchImpl: failing, token: "" })),
+    );
+    expect(results.every((r) => r.status === "rejected")).toBe(true);
+
+    const ok = makeFetch({ "acme/standards@v1.0.0": tarball });
+    const dir = await ensureRepoCached(ref, { cacheDir, fetchImpl: ok, token: "" });
+    expect(readFileSync(join(dir, "hello.txt"), "utf8")).toBe("world\n");
   });
 
   it("sends Authorization header only when token is available", async () => {

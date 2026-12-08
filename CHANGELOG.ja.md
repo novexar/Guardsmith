@@ -2,6 +2,21 @@
 
 [English](CHANGELOG.md) | **日本語**
 
+## CLI 0.7.1 (2026-12-08)
+
+npm のみのパッチ。標準とタグに変更は無い(v0.8.0 のまま)。
+
+### Fixed
+
+- **`--no-cache` が `ENOENT` / `EPERM` で間欠的に失敗する問題を修正。** 1 つの policy が同じ
+  `repo@tag` を複数箇所から参照することがあり(baseline は自身の `extends` と drift source 2 本の
+  計 3 箇所)、drift source は並行に解決される。各取得が同じ一時ディレクトリへ展開し、同じ展開先を
+  削除していたため、全取得を強制的にやり直す `--no-cache` では展開中のファイルを互いに消し合っていた。
+  同じ `repo@tag` への並行取得を 1 回にまとめるようにした。`--no-cache` なしの実行で影響があったのは、
+  そのタグを初めて取得するときだけ
+- npm: `@guardsmith/core` / `@guardsmith/cli` 0.7.1。Action の `cli-version` 既定値は次のタグで
+  0.7.1 になる。それまで Action で `--no-cache` を使う場合は `cli-version: "0.7.1"` を明示する
+
 ## v0.8.0 (2026-12-08)
 
 標準に 2 つの運用を組み込んだ: PR ごとに更新するコミット済みナレッジグラフと、
