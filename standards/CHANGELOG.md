@@ -1,5 +1,15 @@
 # Changelog
 
+## 未リリース
+- **ナレッジグラフを標準化**: Understand-Anything プラグイン(タグ `v2.9.8` 固定)を `.claude/settings.json` で有効化。
+  グラフは `.ua/` にコミットし、**PR ごとに PM が `/understand` で更新する**(`finish-task` 手順 8、
+  `docs/DEVELOPMENT_WORKFLOW.md`「ナレッジグラフ」)。`.gitignore` に `.ua/intermediate/` と `.ua/diff-overlay.json` を追加
+- **セキュリティ監査を標準化**: Cloudflare の security-audit スキルを `.claude/skills/security-audit/` に導入する
+  (コミット SHA 固定。手順は `docs/SETUP.md`)。`qa-engineer` に「セキュリティレビュー(必須)」を追加し全 PR で差分を確認、
+  PM は `main` 昇格前にフル監査を行う。`confirmed` の critical / high が残る間は昇格しない
+- PR テンプレートに「セキュリティレビュー済み」「ナレッジグラフ更新済み」の確認項目を追加
+- init-project に両者の導入手順と自己検証項目を追加
+
 ## v0.7.2
 - `docs/AGENTS.md` の PM(メインセッション)のモデルを固定バージョンから「Claude Fable(最新版)」へ変更。
   実行者がその時点で最新の Fable を選択する(バージョン番号はポリシーに固定しない)ことを原則に明記

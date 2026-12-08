@@ -2,6 +2,32 @@
 
 [English](CHANGELOG.md) | **日本語**
 
+## 未リリース
+
+タグは未発行。リリース番号と `docs/decisions-needed.md` の未決事項を先に確定する。
+標準に 2 つの運用を組み込んだ: PR ごとに更新するコミット済みナレッジグラフと、
+Cloudflare の security-audit スキルによるセキュリティレビュー。
+
+### Added
+
+- 標準: [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) プラグインを
+  `.claude/settings.json` で有効化(マーケットプレイスはタグ `v2.9.8` 固定)。グラフは `.ua/` に
+  コミットし、QA 合格後に PM が PR ごとに `/understand` で更新する(`finish-task` 手順 8)
+- 標準: Cloudflare の [security-audit](https://github.com/cloudflare/security-audit-skill)
+  スキルを `.claude/skills/security-audit/` にコミット SHA 固定で導入する(`docs/SETUP.md`)。
+  `qa-engineer` が全 PR の差分をレビューし、PM が `main` 昇格前にフル監査を行う。
+  `confirmed` の critical / high が残る間は昇格しない
+- baseline: `warn` ルール 4 本 — `knowledge-graph/plugin-enabled` /
+  `knowledge-graph/graph-committed` / `knowledge-graph/scratch-ignored` /
+  `security/audit-skill-installed`。既存の check 種別だけで書いてあるため、旧 CLI でも
+  プリセットを読める
+
+### Changed
+
+- baseline `drift/skills-sync` は `.claude/skills/security-audit/**` を走査しない
+  (標準にマスターを持たないサードパーティのスキル)
+- 標準の PR テンプレート: 「セキュリティレビュー済み」「ナレッジグラフ更新済み」の確認項目
+
 ## v0.7.2 (2026-11-11)
 
 標準の文言を直すリリース。Agent モデルポリシーが PM(メインセッション)のモデルを特定の

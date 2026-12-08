@@ -335,6 +335,11 @@ release's checklist lives in [docs/migration/](docs/migration/).
   of the standards/DESIGN.md template
 - [ponytail](https://github.com/DietrichGebert/ponytail) (MIT) — the over-implementation
   restraint plugin built into the standards
+- [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) (MIT) — the
+  knowledge-graph plugin the standards enable (not bundled; referenced by a pinned tag)
+- [security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT, Cloudflare) —
+  the skill behind the standards' security review and full audit (not bundled; each project
+  installs it pinned to a commit SHA)
 - With respect to the ecosystems the standards reference and recommend: shadcn/ui, Tremor,
   TanStack (Router/Query/Table), Tailwind CSS, cmdk — no code is bundled; each project
   adopts them under their own licenses

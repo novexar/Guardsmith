@@ -11,4 +11,7 @@ coverage/
 .guardsmith/
 .claude/settings.local.json
 .claude/worktrees/
+# ナレッジグラフ(.ua/)はコミットする。作業用の中間生成物だけ除外する(詳細: docs/DEVELOPMENT_WORKFLOW.md)
+.ua/intermediate/
+.ua/diff-overlay.json
 .DS_Store

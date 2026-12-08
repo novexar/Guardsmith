@@ -51,6 +51,8 @@ describe("guard new", () => {
       enabledPlugins?: Record<string, boolean>;
     };
     expect(settings.enabledPlugins?.["ponytail@ponytail"]).toBe(true);
+    // ナレッジグラフ用の Understand-Anything も有効化されている
+    expect(settings.enabledPlugins?.["understand-anything@understand-anything"]).toBe(true);
 
     // standards バージョンコメントが guardsmith 版へ書き換わっている
     const claudeMd = readFileSync(join(dest, "CLAUDE.md"), "utf8");

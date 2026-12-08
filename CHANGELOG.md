@@ -2,6 +2,33 @@
 
 **English** | [日本語](CHANGELOG.ja.md)
 
+## Unreleased
+
+Not tagged yet — the release number and the open points in `docs/decisions-needed.md` are
+settled first. The standards gain two built-in practices: a committed knowledge graph that
+is refreshed on every PR, and a security review backed by Cloudflare's security-audit skill.
+
+### Added
+
+- Standards: the [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything)
+  plugin is enabled in `.claude/settings.json` (marketplace pinned to tag `v2.9.8`). The graph
+  lives in `.ua/`, is committed, and the PM refreshes it with `/understand` on every PR after
+  QA passes (`finish-task` step 8)
+- Standards: Cloudflare's [security-audit](https://github.com/cloudflare/security-audit-skill)
+  skill is installed into `.claude/skills/security-audit/` pinned to a commit SHA
+  (`docs/SETUP.md`). `qa-engineer` reviews every PR's diff with it; the PM runs the full audit
+  before promoting to `main`, and a `confirmed` critical/high finding blocks the promotion
+- baseline: four `warn` rules — `knowledge-graph/plugin-enabled`,
+  `knowledge-graph/graph-committed`, `knowledge-graph/scratch-ignored` and
+  `security/audit-skill-installed`. They use existing check types only, so older CLIs still
+  parse the preset
+
+### Changed
+
+- baseline `drift/skills-sync` no longer scans `.claude/skills/security-audit/**` (a
+  third-party skill with no master in the standards)
+- Standards PR template: "security review done" and "knowledge graph updated" checkboxes
+
 ## v0.7.2 (2026-11-11)
 
 A standards-wording release. The agent model policy named a specific version for the PM

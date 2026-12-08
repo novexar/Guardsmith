@@ -115,7 +115,9 @@ rules:
       # マスターは guardsmith リポジトリの standards/ サブディレクトリ。
       # loadPolicy がタグのtarballを取得・キャッシュし file: に解決してから検査する
       source: github:novexar/guardsmith//standards@v0.7.2
-      paths: [".claude/skills/**"]
+      # security-audit はサードパーティ(Cloudflare)のスキルで、マスターを持たない。
+      # 版は PJ がコミット SHA で固定するため、乖離検知の対象から外す
+      paths: [".claude/skills/**", "!.claude/skills/security-audit/**"]
       allow_sections: ["## PJ固有手順"]
 
   # --- 標準本体のマスター追随 (3-way: PJ の編集を保ったまま標準の変更だけ取り込む) ---
@@ -162,6 +164,55 @@ rules:
       path: .claude/settings.json
       assert:
         - { query: "$.permissions.allow[*]", op: not-matches, value: 'rm -rf|curl .*\|.*sh' }
+
+  # --- セキュリティ監査スキル (docs/DEVELOPMENT_WORKFLOW.md「セキュリティ監査」) ---
+  # 全 PR の差分レビュー(qa-engineer)と main 昇格前のフル監査(PM)が前提にするスキル本体。
+  # 既存 PJ が導入するまでの猶予として warn。組織で必須化するなら overlay で error に上げる
+  - id: security/audit-skill-installed
+    severity: warn
+    description: Cloudflare security-audit スキルが .claude/skills/security-audit/ に導入されていること
+    check: file-exists
+    with:
+      paths:
+        - .claude/skills/security-audit/SKILL.md
+
+  # --- ナレッジグラフ (docs/DEVELOPMENT_WORKFLOW.md「ナレッジグラフ」) ---
+  # 注意: グラフが最新かどうか(meta.json の gitCommitHash と PR の対応)は検査しない。
+  #       判定には git 履歴が要り、既存の check では表現できないため PR テンプレートで確認する。
+  - id: knowledge-graph/plugin-enabled
+    severity: warn
+    description: Understand-Anything プラグインが有効化され、マーケットプレイスが ref(タグ/SHA)で固定されていること
+    check: json-path
+    with:
+      path: .claude/settings.json
+      # eq は結果 0 件でも通るため exists と対で書く
+      assert:
+        - { query: "$.enabledPlugins['understand-anything@understand-anything']", op: exists }
+        - {
+            query: "$.enabledPlugins['understand-anything@understand-anything']",
+            op: eq,
+            value: true,
+          }
+        - { query: "$.extraKnownMarketplaces['understand-anything'].source.ref", op: exists }
+
+  - id: knowledge-graph/graph-committed
+    severity: warn
+    description: ナレッジグラフ(.ua/)が生成・コミットされていること
+    check: file-exists
+    with:
+      paths:
+        - .ua/knowledge-graph.json
+        - .ua/meta.json
+
+  - id: knowledge-graph/scratch-ignored
+    severity: warn
+    description: ナレッジグラフの作業用中間生成物をコミットしない(.gitignore で除外されていること)
+    check: content-match
+    with:
+      path: .gitignore
+      must:
+        - '^\.ua/intermediate/'
+        - '^\.ua/diff-overlay\.json'
 
   # --- ハイジーン (GuardSmith ランタイム成果物のコミット防止) ---
   - id: hygiene/guardsmith-artifacts-ignored

@@ -324,6 +324,10 @@ v0.7.0 より前に作った PJ は `guard sync --init-vars` で生成します�
   standards/DESIGN.md テンプレートのベース
 - [ponytail](https://github.com/DietrichGebert/ponytail)(MIT)— 標準に組み込んでいる
   過剰実装抑制プラグイン
+- [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything)(MIT)— 標準が
+  有効化しているナレッジグラフ用プラグイン(同梱なし。タグ固定で参照)
+- [security-audit-skill](https://github.com/cloudflare/security-audit-skill)(MIT、Cloudflare)—
+  標準のセキュリティレビューとフル監査で使うスキル(同梱なし。各 PJ がコミット SHA 固定で導入)
 - 標準スタックとして参照・推奨しているエコシステムへの敬意: shadcn/ui、Tremor、
   TanStack(Router/Query/Table)、Tailwind CSS、cmdk — コードの同梱はなく、
   各 PJ が各自のライセンスで導入します

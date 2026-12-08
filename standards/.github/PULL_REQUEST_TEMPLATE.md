@@ -11,3 +11,5 @@ Closes #
 ## 確認事項
 - [ ] デバッグ出力・秘密情報の残置なし
 - [ ] 受け入れ条件を満たしている
+- [ ] セキュリティレビュー済み(`qa-engineer` が `security-audit` スキルで差分を確認。confirmed の high / critical なし)
+- [ ] ナレッジグラフ更新済み(`/understand` 実行後の `.ua/` をこの PR にコミット)
