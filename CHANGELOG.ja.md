@@ -2,9 +2,8 @@
 
 [English](CHANGELOG.md) | **日本語**
 
-## 未リリース
+## v0.8.0 (2026-12-08)
 
-タグは未発行。リリース番号と `docs/decisions-needed.md` の未決事項を先に確定する。
 標準に 2 つの運用を組み込んだ: PR ごとに更新するコミット済みナレッジグラフと、
 Cloudflare の security-audit スキルによるセキュリティレビュー。
 
@@ -27,6 +26,17 @@ Cloudflare の security-audit スキルによるセキュリティレビュー�
 - baseline `drift/skills-sync` は `.claude/skills/security-audit/**` を走査しない
   (標準にマスターを持たないサードパーティのスキル)
 - 標準の PR テンプレート: 「セキュリティレビュー済み」「ナレッジグラフ更新済み」の確認項目
+- リモート参照タグと生成物スタンプを v0.8.0 へ更新(baseline の drift source / `guard new` が
+  生成する policy / docs の例 / Action の `release-tag` 既定値)
+- npm: `@guardsmith/core` / `@guardsmith/cli` 0.7.0(Action の `cli-version` 既定値も 0.7.0)。
+  CLI の挙動に変更は無い。0.6.2 との差は `guard new` 用に同梱する標準と、刻印する v0.8.0 タグのみ。
+  v0.8.0 の baseline 自体は CLI 0.6.0 以上で読める
+
+### Migration
+
+`guard bump` だけでは揃わない。`.claude/settings.json`・`.gitignore`・security-audit スキル・
+初回のナレッジグラフ生成は 1 回限りの手作業になる。
+[docs/migration/v0.8.0.ja.md](docs/migration/v0.8.0.ja.md) を参照。
 
 ## v0.7.2 (2026-11-11)
 

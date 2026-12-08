@@ -1,6 +1,6 @@
 # Changelog
 
-## 未リリース
+## v0.8.0
 - **ナレッジグラフを標準化**: Understand-Anything プラグイン(タグ `v2.9.8` 固定)を `.claude/settings.json` で有効化。
   グラフは `.ua/` にコミットし、**PR ごとに PM が `/understand` で更新する**(`finish-task` 手順 8、
   `docs/DEVELOPMENT_WORKFLOW.md`「ナレッジグラフ」)。`.gitignore` に `.ua/intermediate/` と `.ua/diff-overlay.json` を追加
