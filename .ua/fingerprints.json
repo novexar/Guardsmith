@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "b0f4b8c5a8d876dc40e15e27e6e3b188bbcb899a",
-  "generatedAt": "2026-12-08T05:35:42.521Z",
+  "gitCommitHash": "bb13b178aa6c2b44751dcef318113ce1b96e5d03",
+  "generatedAt": "2026-12-08T14:52:18.324Z",
   "files": {
     ".claude/settings.json": {
       "filePath": ".claude/settings.json",
@@ -910,34 +910,24 @@
       "totalLines": 4,
       "hasStructuralAnalysis": false
     },
-    ".ua/config.json": {
-      "filePath": ".ua/config.json",
-      "contentHash": "4ee27f3804d35dccd88ac9c2ca3b8ba318a4ede1846b936649ff34cc8c7f28ad",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 2,
-      "hasStructuralAnalysis": false
-    },
     "CHANGELOG.ja.md": {
       "filePath": "CHANGELOG.ja.md",
-      "contentHash": "cbe632b3283da4cf421f200a8cccf80db01226fc38af5edd27ac1c9736308f56",
+      "contentHash": "7c18a5f0a64831f819c074f11eec24c2ac0cf3ef184a0c54cd33f9d875ccc802",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 404,
+      "totalLines": 489,
       "hasStructuralAnalysis": false
     },
     "CHANGELOG.md": {
       "filePath": "CHANGELOG.md",
-      "contentHash": "2756c215098be572ed2e406673e3f4dde0515516c71ab4cdadf08a04f5cc562c",
+      "contentHash": "331b077b1eb5db78e13a25040681302425fb8a0d4857f4bfda8a50b6049df8bf",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 459,
+      "totalLines": 559,
       "hasStructuralAnalysis": false
     },
     "CLAUDE.md": {
@@ -982,22 +972,22 @@
     },
     "README.ja.md": {
       "filePath": "README.ja.md",
-      "contentHash": "00411c9004355e38f90ef74fb6ed54e24a3f457bcc1b072c56b702485f7e6af6",
+      "contentHash": "edde0ab60c21c2d81653cdca99071a97c16d476ff0e002d86b1da7fedc213e1f",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 344,
+      "totalLines": 346,
       "hasStructuralAnalysis": false
     },
     "README.md": {
       "filePath": "README.md",
-      "contentHash": "065cb3ff0f5116bb7a9c0f00ddd6d23e8cbce6bbe98740210b8f940023eb8cfd",
+      "contentHash": "d71a4c9b3961c637b2c86d6ffea4460e4c510c57baa905c230126d98bc5709cf",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 356,
+      "totalLines": 358,
       "hasStructuralAnalysis": false
     },
     "SECURITY.ja.md": {
@@ -1022,12 +1012,12 @@
     },
     "action.yml": {
       "filePath": "action.yml",
-      "contentHash": "99bdf391b5525a39958a5ea256397bd7bea30472f203b4bccb7e861dd87956d4",
+      "contentHash": "d2f81a24a2335962dc4516720d885dfcb0eabc113ca479e7d1b726f45eca7700",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 155,
+      "totalLines": 184,
       "hasStructuralAnalysis": false
     },
     "docker/ci/Dockerfile": {
@@ -1052,7 +1042,7 @@
     },
     "docs/LAYERING.ja.md": {
       "filePath": "docs/LAYERING.ja.md",
-      "contentHash": "3cbc147d48978bea5390ea338180789236d8d6899f9c34a00f4bb929f865788f",
+      "contentHash": "14a7a8bf608de7919cf894afb715990c5ad2c0ae419407f2bfb5e47633197295",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1062,7 +1052,7 @@
     },
     "docs/LAYERING.md": {
       "filePath": "docs/LAYERING.md",
-      "contentHash": "296ed44361cc463813e45276dbd49ec41df05305966c679c600d6b0a33dcf746",
+      "contentHash": "ca05ad83162932fd0226d5b503b4cee4933c70eb23e69d8d4bd57e40fad0b3a3",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1212,22 +1202,42 @@
     },
     "docs/migration/v0.8.0.ja.md": {
       "filePath": "docs/migration/v0.8.0.ja.md",
-      "contentHash": "1e98973b780dcba5c7ed4c40f8b3c1dceee7ebcf30251f29b90e83e13d0d0e3d",
+      "contentHash": "eff6da68c2fbd405b3bc5366fe58df059b43aa600ead17fe38904497f854d130",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 146,
+      "totalLines": 148,
       "hasStructuralAnalysis": false
     },
     "docs/migration/v0.8.0.md": {
       "filePath": "docs/migration/v0.8.0.md",
-      "contentHash": "48689353a1ef228d65f9ba89bc7ff1cf1347cca30f1e78244a0442f5779c6f2d",
+      "contentHash": "f613f59c3806db9f3ec25ea1346d4bf96d2400a8c0d16cdcc5ef2fb01ce22d01",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 156,
+      "totalLines": 158,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.8.1.ja.md": {
+      "filePath": "docs/migration/v0.8.1.ja.md",
+      "contentHash": "91fea98e37abd164120fd6eeab70b07a9d701f558ee4774adc3af4731a8661a5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 120,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.8.1.md": {
+      "filePath": "docs/migration/v0.8.1.md",
+      "contentHash": "05e4cdd8e297b012ed8cf787a477b25cb176c356705a22340391544f23acb962",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 131,
       "hasStructuralAnalysis": false
     },
     "eslint.config.js": {
@@ -1281,7 +1291,7 @@
     },
     "packages/cli/README.ja.md": {
       "filePath": "packages/cli/README.ja.md",
-      "contentHash": "164cdc00c776b598e60b82d654117e69df3523f4306f6a33ccd63b95b684af9b",
+      "contentHash": "bcc95de999e672645256b0131fed5ebe3a1e01f760159e02c3159e089d656397",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1291,7 +1301,7 @@
     },
     "packages/cli/README.md": {
       "filePath": "packages/cli/README.md",
-      "contentHash": "5ceb8387cdfe310bfc39ddfa8faebe62a5643e73f1a501beed6135c254137353",
+      "contentHash": "742fca79623160a0887251113a0415b4357e6fb4ec8bdc98bd2d7e428c1fdb07",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1318,7 +1328,7 @@
     },
     "packages/cli/package.json": {
       "filePath": "packages/cli/package.json",
-      "contentHash": "f7dfbf557d554ef7917f3d119b75ba56dcfa3994b77e014a77e1e96f90b8723a",
+      "contentHash": "7b8a852f93364f2ae6da31ddf955788f30d499568af5dcd97aefcc9e6ab5d910",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1348,7 +1358,7 @@
     },
     "packages/core/package.json": {
       "filePath": "packages/core/package.json",
-      "contentHash": "ceca5dc064fd5579c8bba3afd3675c2a4e0c20c9ed43cbf17a139d8798c0bf2a",
+      "contentHash": "3658b69c66eb84c14af8e45e2da80aea3f66814e930cb639f27751f5240992d8",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1391,7 +1401,7 @@
     },
     "packages/core/src/atomic.ts": {
       "filePath": "packages/core/src/atomic.ts",
-      "contentHash": "1fab20f9474c43600756dc1349880b7426fc037a9e7275e4d33ea64b569dc49d",
+      "contentHash": "6c6e86280f030966cb2d81ccecaacc63a3357081d8ebed80ab2bb3f218ce199f",
       "functions": [
         {
           "name": "projectPath",
@@ -1401,7 +1411,18 @@
           ],
           "returnType": "string",
           "exported": true,
-          "lineCount": 7
+          "lineCount": 13
+        },
+        {
+          "name": "assertNoSymlink",
+          "params": [
+            "rootDir",
+            "target",
+            "file"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 14
         },
         {
           "name": "writeAtomically",
@@ -1421,7 +1442,7 @@
           ],
           "returnType": "Staged[]",
           "exported": false,
-          "lineCount": 22
+          "lineCount": 31
         },
         {
           "name": "rollback",
@@ -1449,6 +1470,7 @@
           "source": "node:fs",
           "specifiers": [
             "existsSync",
+            "lstatSync",
             "mkdirSync",
             "readFileSync",
             "renameSync",
@@ -1459,7 +1481,16 @@
         {
           "source": "node:path",
           "specifiers": [
-            "dirname"
+            "dirname",
+            "relative",
+            "resolve",
+            "sep"
+          ]
+        },
+        {
+          "source": "./glob.js",
+          "specifiers": [
+            "isGitInternal"
           ]
         },
         {
@@ -1474,12 +1505,12 @@
         "projectPath",
         "writeAtomically"
       ],
-      "totalLines": 103,
+      "totalLines": 150,
       "hasStructuralAnalysis": true
     },
     "packages/core/src/bump.ts": {
       "filePath": "packages/core/src/bump.ts",
-      "contentHash": "53e03b206a0fbe5e607d4379aad8ef5396eaec5f5763f2bd5e3479ea14094801",
+      "contentHash": "a7591b00839ec7c18fa87ee20047cd39c362b70ed8263634315b9ee86ff3889b",
       "functions": [
         {
           "name": "rewriteExtendsTag",
@@ -1558,6 +1589,12 @@
           ]
         },
         {
+          "source": "./printable.js",
+          "specifiers": [
+            "printable"
+          ]
+        },
+        {
           "source": "./sync.js",
           "specifiers": [
             "formatPlan",
@@ -1597,12 +1634,12 @@
         "rewriteExtendsTag",
         "runBump"
       ],
-      "totalLines": 269,
+      "totalLines": 270,
       "hasStructuralAnalysis": true
     },
     "packages/core/src/checks.ts": {
       "filePath": "packages/core/src/checks.ts",
-      "contentHash": "fc7d0fc205cc0d20e728ee88dc27ab7d55e1be0691bb76369867e4a30288c657",
+      "contentHash": "b969314316385b04347a7b3d262bf97386ae9a3143d5dd7ba30634655c5abfe0",
       "functions": [
         {
           "name": "checkFileAbsent",
@@ -1653,7 +1690,7 @@
           ],
           "returnType": "Promise<Finding[]>",
           "exported": true,
-          "lineCount": 64
+          "lineCount": 74
         },
         {
           "name": "checkDrift",
@@ -1709,6 +1746,7 @@
         {
           "source": "./glob.js",
           "specifiers": [
+            "createRootGuard",
             "globFiles",
             "GlobScope"
           ]
@@ -1736,12 +1774,12 @@
         "normalizeEol",
         "splitSections"
       ],
-      "totalLines": 272,
+      "totalLines": 282,
       "hasStructuralAnalysis": true
     },
     "packages/core/src/cli.ts": {
       "filePath": "packages/core/src/cli.ts",
-      "contentHash": "a49d9b63082af96534c25de63762757dd0e1a2014d6d83ed2bc1e961ffdd2414",
+      "contentHash": "98992fbcedb397eababcb1b04eea4f5cd9cd84e4b634a9ba2a86f408baedffec",
       "functions": [
         {
           "name": "main",
@@ -1797,7 +1835,7 @@
           ],
           "returnType": "Promise<Drift3Context | undefined>",
           "exported": false,
-          "lineCount": 25
+          "lineCount": 27
         },
         {
           "name": "warnSkippedDrift3",
@@ -1882,7 +1920,7 @@
           "params": [],
           "returnType": "Promise<void>",
           "exported": true,
-          "lineCount": 10
+          "lineCount": 11
         }
       ],
       "classes": [],
@@ -1904,6 +1942,13 @@
           "specifiers": [
             "join",
             "resolve"
+          ]
+        },
+        {
+          "source": "./printable.js",
+          "specifiers": [
+            "printable",
+            "printableLines"
           ]
         },
         {
@@ -1993,7 +2038,7 @@
         "restoreDotfiles",
         "runCli"
       ],
-      "totalLines": 502,
+      "totalLines": 506,
       "hasStructuralAnalysis": true
     },
     "packages/core/src/drift3.ts": {
@@ -2095,7 +2140,7 @@
     },
     "packages/core/src/glob.ts": {
       "filePath": "packages/core/src/glob.ts",
-      "contentHash": "493065f564b581718c932d75680f0f67a228283f70ee28d6ce3d86dfceb96928",
+      "contentHash": "e18bac50e33e4c9641ebd7cbf1ae82cc47cffff6d1d4d415aafae7a6665e04e7",
       "functions": [
         {
           "name": "createGlobScope",
@@ -2134,7 +2179,34 @@
           ],
           "returnType": "Promise<string[]>",
           "exported": true,
-          "lineCount": 13
+          "lineCount": 14
+        },
+        {
+          "name": "createRootGuard",
+          "params": [
+            "root"
+          ],
+          "returnType": "(relPath: string) => boolean",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "isGitInternal",
+          "params": [
+            "relPath"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "escapes",
+          "params": [
+            "rel"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 3
         },
         {
           "name": "collectNestedGitignoreFiles",
@@ -2247,13 +2319,17 @@
           "source": "node:fs",
           "specifiers": [
             "existsSync",
-            "readFileSync"
+            "readFileSync",
+            "realpathSync"
           ]
         },
         {
           "source": "node:path",
           "specifiers": [
-            "join"
+            "isAbsolute",
+            "join",
+            "relative",
+            "sep"
           ]
         },
         {
@@ -2279,9 +2355,11 @@
         "ALWAYS_IGNORED",
         "createGlobScope",
         "createIgnoreMatcher",
-        "globFiles"
+        "globFiles",
+        "createRootGuard",
+        "isGitInternal"
       ],
-      "totalLines": 298,
+      "totalLines": 349,
       "hasStructuralAnalysis": true
     },
     "packages/core/src/import-budget.ts": {
@@ -3186,7 +3264,7 @@
     },
     "packages/core/src/paths.ts": {
       "filePath": "packages/core/src/paths.ts",
-      "contentHash": "07e25c9a9213176dddbc98af0e66d566a7949840362513a0845a00072c8806c0",
+      "contentHash": "f514226d8538a2c3599c226ed33c8ef6ed4f8aa11bbcc874125b3079857e552b",
       "functions": [],
       "classes": [],
       "imports": [
@@ -3213,12 +3291,54 @@
       "exports": [
         "ASSET_ROOT"
       ],
-      "totalLines": 17,
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/printable.ts": {
+      "filePath": "packages/core/src/printable.ts",
+      "contentHash": "1efb620db18b1c94ef9b3a1246c3c371a2ef4ca086e2d6509f7779ce76bf027e",
+      "functions": [
+        {
+          "name": "printable",
+          "params": [
+            "text"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "printableLines",
+          "params": [
+            "text"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "hasControlChar",
+          "params": [
+            "text"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "printable",
+        "printableLines",
+        "hasControlChar"
+      ],
+      "totalLines": 34,
       "hasStructuralAnalysis": true
     },
     "packages/core/src/remote.ts": {
       "filePath": "packages/core/src/remote.ts",
-      "contentHash": "b99a9aa97bbf80ffe4f91bec302a417d9d3e7b096ff4a4b345ad5840f16b8619",
+      "contentHash": "b8ff58c85a0c2eb87bca4042c385024b183aab116bcc7c3ee77eed6586c71f45",
       "functions": [
         {
           "name": "parseGithubRef",
@@ -3254,7 +3374,18 @@
           ],
           "returnType": "Promise<string>",
           "exported": true,
-          "lineCount": 61
+          "lineCount": 10
+        },
+        {
+          "name": "fetchAndExtract",
+          "params": [
+            "ref",
+            "dest",
+            "opts"
+          ],
+          "returnType": "Promise<string>",
+          "exported": false,
+          "lineCount": 59
         },
         {
           "name": "assertSafeEntry",
@@ -3264,7 +3395,7 @@
           ],
           "returnType": "boolean",
           "exported": true,
-          "lineCount": 7
+          "lineCount": 9
         }
       ],
       "classes": [],
@@ -3295,6 +3426,12 @@
           ]
         },
         {
+          "source": "./printable.js",
+          "specifiers": [
+            "hasControlChar"
+          ]
+        },
+        {
           "source": "tar",
           "specifiers": [
             "extract"
@@ -3308,12 +3445,12 @@
         "ensureRepoCached",
         "assertSafeEntry"
       ],
-      "totalLines": 145,
+      "totalLines": 166,
       "hasStructuralAnalysis": true
     },
     "packages/core/src/resolver.ts": {
       "filePath": "packages/core/src/resolver.ts",
-      "contentHash": "b2ad05fbf235fda65d0eda1921f49ee12720cca0582f862e0005170ca5bf0d46",
+      "contentHash": "16772aa4a9fb89d024a0debf525bc3f08c2b666b6a88e89cac2003f43c479125",
       "functions": [
         {
           "name": "loadPolicy",
@@ -3341,22 +3478,34 @@
             "doc",
             "baseDir",
             "opts",
-            "seen"
+            "seen",
+            "remoteRoot"
           ],
           "returnType": "Promise<PolicyDocument>",
           "exported": false,
-          "lineCount": 30
+          "lineCount": 41
+        },
+        {
+          "name": "assertRemoteLayerIsSelfContained",
+          "params": [
+            "ref",
+            "doc"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 13
         },
         {
           "name": "loadRef",
           "params": [
             "ref",
             "baseDir",
-            "opts"
+            "opts",
+            "remoteRoot"
           ],
           "returnType": "Promise<LoadedRef>",
           "exported": false,
-          "lineCount": 35
+          "lineCount": 55
         },
         {
           "name": "resolveDriftSources",
@@ -3528,13 +3677,22 @@
         "resolveBaseMasters",
         "toSarif"
       ],
-      "totalLines": 414,
+      "totalLines": 466,
       "hasStructuralAnalysis": true
     },
     "packages/core/src/schema.ts": {
       "filePath": "packages/core/src/schema.ts",
-      "contentHash": "ab291079ab18590e4aa9e7403ee1ffc8725f360dc891525ebb808bb2763c1037",
+      "contentHash": "03a64f47a9a44423feda917bed30adcbed40cce5b23c8ce4559e3680f5db4a68",
       "functions": [
+        {
+          "name": "isRealDate",
+          "params": [
+            "text"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 4
+        },
         {
           "name": "hasParentSegment",
           "params": [
@@ -3543,6 +3701,15 @@
           "returnType": "boolean",
           "exported": false,
           "lineCount": 4
+        },
+        {
+          "name": "isRootAnchored",
+          "params": [
+            "pattern"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 6
         },
         {
           "name": "parsePolicy",
@@ -3584,12 +3751,12 @@
         "PolicyDocument",
         "parsePolicy"
       ],
-      "totalLines": 325,
+      "totalLines": 350,
       "hasStructuralAnalysis": true
     },
     "packages/core/src/sync.ts": {
       "filePath": "packages/core/src/sync.ts",
-      "contentHash": "4c82ad7bcb29a1fbb2cda603257555b9198341d0f2752d63ed87959c950013d9",
+      "contentHash": "4fdb165849a83af2dc0a6ab74fbbae6994baf138696764a4c7b652a84656ab32",
       "functions": [
         {
           "name": "planSync",
@@ -3630,7 +3797,7 @@
           ],
           "returnType": "string",
           "exported": true,
-          "lineCount": 30
+          "lineCount": 32
         },
         {
           "name": "mergeSections",
@@ -3675,6 +3842,12 @@
           ]
         },
         {
+          "source": "./printable.js",
+          "specifiers": [
+            "printable"
+          ]
+        },
+        {
           "source": "./checks.js",
           "specifiers": [
             "normalizeEol",
@@ -3695,12 +3868,12 @@
         "syncWrites",
         "formatPlan"
       ],
-      "totalLines": 186,
+      "totalLines": 189,
       "hasStructuralAnalysis": true
     },
     "packages/core/src/sync3.ts": {
       "filePath": "packages/core/src/sync3.ts",
-      "contentHash": "368de8599ad6f5aaacc64434aaeaa58086a27f3a84f2e67a49f2bc4f869962a2",
+      "contentHash": "b7172bc1feb5b6cfa63a2a08b3c3c68bfb8cccbfe59bb47582b1000081db105b",
       "functions": [
         {
           "name": "planSync3",
@@ -3773,7 +3946,7 @@
           ],
           "returnType": "string",
           "exported": true,
-          "lineCount": 18
+          "lineCount": 22
         },
         {
           "name": "planFile",
@@ -3898,7 +4071,7 @@
           ],
           "returnType": "string | null",
           "exported": false,
-          "lineCount": 18
+          "lineCount": 19
         },
         {
           "name": "summary",
@@ -3951,6 +4124,12 @@
           ]
         },
         {
+          "source": "./printable.js",
+          "specifiers": [
+            "printable"
+          ]
+        },
+        {
           "source": "./merge3.js",
           "specifiers": [
             "detectEol",
@@ -3985,12 +4164,12 @@
         "formatDowngrade",
         "formatSync3Plan"
       ],
-      "totalLines": 480,
+      "totalLines": 486,
       "hasStructuralAnalysis": true
     },
     "packages/core/src/vars.ts": {
       "filePath": "packages/core/src/vars.ts",
-      "contentHash": "c61a1426446e95723be46b77ca97e96e6458a76ee06b2096cc6be18c9a2a1dad",
+      "contentHash": "addd4594f7a47b0fc8be9877647d7198eca660b63468c365629309602f81286d",
       "functions": [
         {
           "name": "compareTags",
@@ -4125,8 +4304,13 @@
           "source": "node:fs",
           "specifiers": [
             "existsSync",
-            "readFileSync",
-            "writeFileSync"
+            "readFileSync"
+          ]
+        },
+        {
+          "source": "./atomic.js",
+          "specifiers": [
+            "writeAtomically"
           ]
         },
         {
@@ -4171,7 +4355,7 @@
         "resolveBaseTag",
         "readStampTag"
       ],
-      "totalLines": 202,
+      "totalLines": 203,
       "hasStructuralAnalysis": true
     },
     "packages/core/test/atomic.test.ts": {
@@ -4229,7 +4413,7 @@
     },
     "packages/core/test/baseline.test.ts": {
       "filePath": "packages/core/test/baseline.test.ts",
-      "contentHash": "70a507c94fe150c6194f06222c3a8710ed8954b3ab3abd72f8091ef36184627f",
+      "contentHash": "c8b03bd38ca32ffab986008828ccadf86f53c23c9d620507771047f6a9a34830",
       "functions": [
         {
           "name": "buildGood",
@@ -4622,7 +4806,7 @@
     },
     "packages/core/test/containment.test.ts": {
       "filePath": "packages/core/test/containment.test.ts",
-      "contentHash": "85743cc9b6ca6fa113c1dd640177858c8cd2a8f884e96dd06087fa8a4bed9e1e",
+      "contentHash": "577ad0ff874841eb25ec6866f8e6f06d19ba44e2f21ba9c9b4da220669919e73",
       "functions": [
         {
           "name": "fixtureDir",
@@ -4704,7 +4888,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 163,
+      "totalLines": 164,
       "hasStructuralAnalysis": true
     },
     "packages/core/test/downgrade.test.ts": {
@@ -5570,7 +5754,7 @@
     },
     "packages/core/test/new.test.ts": {
       "filePath": "packages/core/test/new.test.ts",
-      "contentHash": "6dc96990a627ac16094af2c81c5be276ae06ed8cc1f49503015df4017335c330",
+      "contentHash": "e3953fe9b517f6644f0875f5cd1a60ffe066cc11e8b5a43c9008000eb1ca9e35",
       "functions": [],
       "classes": [],
       "imports": [
@@ -5632,7 +5816,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 115,
+      "totalLines": 122,
       "hasStructuralAnalysis": true
     },
     "packages/core/test/normalize.test.ts": {
@@ -5717,7 +5901,7 @@
     },
     "packages/core/test/remote.test.ts": {
       "filePath": "packages/core/test/remote.test.ts",
-      "contentHash": "1adf8e2652a199b0807e0f513737a8139a331382c10fa3bf118f7fda6e8ab2ff",
+      "contentHash": "dd296d2a86b47088e26d9500459ff87cc4631fe0d9b2fc73676832000ac8b21b",
       "functions": [
         {
           "name": "tempDir",
@@ -5762,6 +5946,7 @@
           "specifiers": [
             "existsSync",
             "mkdirSync",
+            "readdirSync",
             "readFileSync",
             "rmSync"
           ]
@@ -5817,7 +6002,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 377,
+      "totalLines": 423,
       "hasStructuralAnalysis": true
     },
     "packages/core/test/resolver.test.ts": {
@@ -6022,6 +6207,170 @@
       ],
       "exports": [],
       "totalLines": 532,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/root-confinement.test.ts": {
+      "filePath": "packages/core/test/root-confinement.test.ts",
+      "contentHash": "5b02bd75ed66ce205672255eb6d7b0bbb4cda4ad0258a1c823e22fe3b095f8c6",
+      "functions": [
+        {
+          "name": "tempDir",
+          "params": [
+            "prefix"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "policyWith",
+          "params": [
+            "rule"
+          ],
+          "returnType": "unknown",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "makeTarball",
+          "params": [
+            "buildContents"
+          ],
+          "returnType": "Promise<Buffer>",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "makeFetch",
+          "params": [
+            "repos"
+          ],
+          "returnType": "typeof fetch",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "DRIFT_RULE",
+          "params": [
+            "source"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "loadWithRemote",
+          "params": [
+            "remoteFiles",
+            "localRules"
+          ],
+          "returnType": "Promise<unknown>",
+          "exported": false,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "mkdirSync",
+            "readFileSync",
+            "readdirSync",
+            "rmSync",
+            "symlinkSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterAll",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "tar",
+          "specifiers": [
+            "create"
+          ]
+        },
+        {
+          "source": "../src/atomic.js",
+          "specifiers": [
+            "projectPath",
+            "writeAtomically"
+          ]
+        },
+        {
+          "source": "../src/glob.js",
+          "specifiers": [
+            "createRootGuard",
+            "isGitInternal"
+          ]
+        },
+        {
+          "source": "../src/printable.js",
+          "specifiers": [
+            "printable"
+          ]
+        },
+        {
+          "source": "../src/remote.js",
+          "specifiers": [
+            "assertSafeEntry"
+          ]
+        },
+        {
+          "source": "../src/sync.js",
+          "specifiers": [
+            "formatPlan"
+          ]
+        },
+        {
+          "source": "../src/lint.js",
+          "specifiers": [
+            "runLint"
+          ]
+        },
+        {
+          "source": "../src/resolver.js",
+          "specifiers": [
+            "loadPolicy"
+          ]
+        },
+        {
+          "source": "../src/schema.js",
+          "specifiers": [
+            "PolicySchema"
+          ]
+        },
+        {
+          "source": "../src/vars.js",
+          "specifiers": [
+            "VARS_FILENAME",
+            "writeVars"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 499,
       "hasStructuralAnalysis": true
     },
     "packages/core/test/schema.test.ts": {
@@ -6336,7 +6685,7 @@
     },
     "presets/baseline.yaml": {
       "filePath": "presets/baseline.yaml",
-      "contentHash": "a71229ecd78fa43b0c2b7eceb7f8c8cf90ac871bf34699b43cd4d3759f05da6c",
+      "contentHash": "884720b226da159fad2c7d5273d2934f6a96765f5c27e476ec06b312188645b7",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -6495,7 +6844,7 @@
     },
     "standards/.claude/settings.json": {
       "filePath": "standards/.claude/settings.json",
-      "contentHash": "27fa10f04254efbaac020a16a84bc21f1a3f93c005e4e9b34ab998e0745db665",
+      "contentHash": "ece56e6d6c40eace0cdde30acd9732b05f682f6540755dafb70755098e079e90",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -6525,7 +6874,7 @@
     },
     "standards/.claude/skills/init-project/SKILL.md": {
       "filePath": "standards/.claude/skills/init-project/SKILL.md",
-      "contentHash": "62bf109bcb0089f7134dd2fb66d4beff1ff8245ea66b87fd1634f8d37e28780a",
+      "contentHash": "3f9fad748d8ec93867d2d8fdd1a6800752ebe2757c7e3aad147ebf7c96aa4244",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -6893,12 +7242,12 @@
     },
     "standards/CHANGELOG.md": {
       "filePath": "standards/CHANGELOG.md",
-      "contentHash": "08a16008f8bcf5e1c5b79bb73d40f51947ee9a7c4a818922c4e9c6d5b530688a",
+      "contentHash": "1bebb3e7fe8a61a3bcabd14cc02b72c12f6be7982857bf713b9b04dbb0397229",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 46,
+      "totalLines": 55,
       "hasStructuralAnalysis": false
     },
     "standards/CLAUDE.md": {
@@ -7053,12 +7402,12 @@
     },
     "standards/docs/SETUP.md": {
       "filePath": "standards/docs/SETUP.md",
-      "contentHash": "64ff31cca3cfb86a9a98db2cb7c8c7ea08af6c283f34b03b92b143ae05ee0aa1",
+      "contentHash": "4da5dd9cb31e6e6a60536a30602bd343670050979cd1a4f03ab319e8132da6cb",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 91,
+      "totalLines": 101,
       "hasStructuralAnalysis": false
     },
     "tsconfig.json": {
