@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "bb13b178aa6c2b44751dcef318113ce1b96e5d03",
-  "generatedAt": "2026-12-08T14:52:18.324Z",
+  "gitCommitHash": "978206a23eb5a829a5b21a2d3c799ded4d73d368",
+  "generatedAt": "2026-12-08T16:38:26.264Z",
   "files": {
     ".claude/settings.json": {
       "filePath": ".claude/settings.json",
@@ -992,7 +992,7 @@
     },
     "SECURITY.ja.md": {
       "filePath": "SECURITY.ja.md",
-      "contentHash": "c1c4762281356ac8f7e87ccc62cb25289150d97e7b3fa34df14c2d7164111d0f",
+      "contentHash": "b25d9b39489a182e6bbf83d9fc96763bdc50723156a7864ba30e8db6dce695c4",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1002,7 +1002,7 @@
     },
     "SECURITY.md": {
       "filePath": "SECURITY.md",
-      "contentHash": "998097a5a8fe1ecece971ea3dc41a28ef1199035439ccc00e5124aa562cce501",
+      "contentHash": "375154b2ecbf642b7eb3ff320d0c8414a7d812bf88ee61f82c236e0aae4b0246",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1022,7 +1022,7 @@
     },
     "docker/ci/Dockerfile": {
       "filePath": "docker/ci/Dockerfile",
-      "contentHash": "de0962f4360e779704322d62784b9670f184f9913d6689df43d45f8fcc5a23a8",
+      "contentHash": "0a82c936ca8a290bcf08d70d7d1d359bc035c45c75e5871e5aee56a0391dd815",
       "functions": [],
       "classes": [],
       "imports": [],

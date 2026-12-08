@@ -1,7 +1,7 @@
-# GuardSmith 自身のローカル CI 用イメージ(Node 22 + pnpm 10)
+# GuardSmith 自身のローカル CI 用イメージ(Node 24 + pnpm 10)
 # ビルド時に依存導入まで済ませ、各 CI ジョブ(lint / typecheck / test / guard lint)は
 # `docker run` で実行する(Makefile の make ci が入口。CONTRIBUTING.md の CI 節を参照)
-FROM node:22-slim
+FROM node:24-slim
 
 # GitHub Actions(pnpm/action-setup version: 10)と同じく pnpm v10 系の最新を使う。
 # corepack はバージョン完全固定が必要になるため npm の dist-tag 解決で v10 に追随する
