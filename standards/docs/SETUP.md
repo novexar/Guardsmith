@@ -1,4 +1,4 @@
-<!-- gen: 初回セットアップ手順の雛形。PJ で使わない節(ponytail / hooks)は節ごと削除してよい。完成後 gen: コメントと {{ を全削除。 -->
+<!-- gen: 初回セットアップ手順の雛形。PJ で使わない節(ponytail / hooks)は節ごと削除してよい(Understand-Anything / security-audit の節は標準。削除しない)。完成後 gen: コメントと {{ を全削除。 -->
 # 初回セットアップ — {{PROJECT_NAME}}
 
 > **対象**: リポジトリを初めて開く人・環境を管理する人。
@@ -17,6 +17,54 @@
 - 仕様確認の根拠(確認日 2026-09-16):
   [settings-reference](https://code.claude.com/docs/en/settings-reference) /
   [discover-plugins](https://code.claude.com/docs/en/discover-plugins)
+
+## Understand-Anything プラグイン(ナレッジグラフ)
+
+役割と運用は `docs/DEVELOPMENT_WORKFLOW.md`「ナレッジグラフ」を参照。ここでは導入だけを扱う。
+
+- `.claude/settings.json` がマーケットプレイス(`Egonex-AI/Understand-Anything`、タグ `v2.9.8` 固定)を登録し、
+  プラグインを有効化している。ただし**有効化の宣言だけではプラグイン本体は取得されない**。
+  クローンごとに 1 回、次を実行する:
+  ```
+  claude plugin install understand-anything@understand-anything --scope project
+  ```
+  (セッション内なら `/plugin install understand-anything@understand-anything`)
+- グラフは `.ua/` にあり、コミット済み。**閲覧だけなら生成は不要**(`/understand-dashboard` または
+  `/understand-chat` をそのまま使える)。
+- `.ua/` が無い PJ(導入直後)は `/understand --language ja` で初回生成する。全ファイルを解析するため
+  トークン消費が大きい。巨大なモノレポはサブディレクトリ単位で実行できる(`/understand <dir>`)。
+- プラグインは SessionStart / PostToolUse の hook を持つ。自動更新(`autoUpdate`)を有効にしない限り、
+  hook は何も起動しない(標準では無効のまま使う)。
+- タグを上げるときは `.claude/settings.json` の `ref` を書き換える(更新内容を確認してから。`ref` を外さない)。
+- 仕様確認の根拠(確認日 2026-12-08):
+  [plugin marketplaces](https://code.claude.com/docs/en/plugins/marketplace-reference) /
+  [Understand-Anything README](https://github.com/Egonex-AI/Understand-Anything/blob/v2.9.8/README.md)
+
+## security-audit スキル(セキュリティ監査)
+
+役割と運用は `docs/DEVELOPMENT_WORKFLOW.md`「セキュリティ監査」を参照。ここでは導入だけを扱う。
+
+スキルは `.claude/skills/security-audit/` に置いて**コミットする**(チーム全員と `qa-engineer` が同じ版を使う)。
+配布元にリリースタグが無いため、**コミット SHA を固定して取得する**。PJ への導入は 1 回だけでよい。
+
+```bash
+# 固定するコミット(確認日 2026-12-08 時点の main)
+SAS_COMMIT=c1c8a8c1471069fb0e188eeaff69b8e8db6564a8
+tmp="$(mktemp -d)"
+git clone --quiet https://github.com/cloudflare/security-audit-skill "$tmp"
+git -C "$tmp" checkout --quiet "$SAS_COMMIT"
+mkdir -p .claude/skills
+cp -r "$tmp/skills/security-audit" .claude/skills/
+cp "$tmp/LICENSE" .claude/skills/security-audit/LICENSE   # MIT。ライセンス文を同梱する
+rm -rf "$tmp"
+```
+
+- 導入したコミット SHA を PR 本文に書く。**版を上げるときも同じ手順で SHA を明示**し、差分をレビューしてからコミットする
+  (監査の判断基準そのものが変わるため、無確認で追随しない)。
+- 配布元の公式手順は Skills CLI(`npx skills add cloudflare/security-audit-skill@<SHA> --skill security-audit`)。
+  npm レジストリへの接続と利用統計の送信を伴うため、標準では上の git による取得を使う。
+- 検証スクリプト(`validate-findings.cjs` / `validate-coverage-ledger.cjs`)の実行に Node.js が必要。
+- フル監査の出力先は既定でリポジトリの外(`~/security-audit-skill/<repo>/run-<N>`)。変更しない。
 
 ## 外部ツール連携(hooks)
 
