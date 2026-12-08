@@ -37,8 +37,8 @@
  *   - ネストした .gitignore の探索自体もルート .gitignore 由来の枝刈りパターンで行う。
  *     git も除外済みディレクトリには降りず、その配下の .gitignore を読まないため挙動は一致する。
  */
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { isAbsolute, join, relative, sep } from "node:path";
 import fg from "fast-glob";
 import ignoreFactory from "ignore";
 import micromatch from "micromatch";
@@ -128,7 +128,58 @@ export async function globFiles(
     ignore: [...scope.fgIgnore],
     ...(options.onlyFiles === undefined ? {} : { onlyFiles: options.onlyFiles }),
   });
-  return hits.filter((p) => !scope.isIgnored(p));
+  const inside = createRootGuard(scope.root);
+  return hits.filter((p) => inside(p) && !scope.isIgnored(p));
+}
+
+/**
+ * root 相対パスが「文字列上も実体としても」root の配下にあるかを判定する関数を作る。
+ *
+ * スキーマは `..` や絶対パスのパターンを落とすが、`{/etc/passwd,x}` のようなブレース展開や、
+ * ツリー内のリンクは文字列検査をすり抜ける。policy は remote extends から継承されうるので、
+ * 走査結果の側でも root の外を指すものを必ず捨てる(lint の読み取りと sync の書き込みの両方に効く)。
+ */
+export function createRootGuard(root: string): (relPath: string) => boolean {
+  let realRoot: string | undefined;
+  return (relPath) => {
+    if (isAbsolute(relPath) || escapes(relPath) || isGitInternal(relPath)) return false;
+    try {
+      realRoot ??= realpathSync(root);
+      const rel = relative(realRoot, realpathSync(join(root, relPath)));
+      // 実体側でも判定する(ルート内のリンクが `.git` を指している場合を拾う)
+      return !isAbsolute(rel) && !escapes(rel) && !isGitInternal(rel);
+    } catch {
+      return false; // 実体を確かめられないもの(壊れたリンク等)は対象にしない
+    }
+  };
+}
+
+/**
+ * パスのどこかに git の管理ディレクトリ(`.git`)に当たる要素があるか。
+ *
+ * ALWAYS_IGNORED の glob 除外は書き方に依存する(`.git/./config` は一致しない)うえ、
+ * 大文字小文字を区別しないボリュームでは `.GIT`、8.3 短縮名が有効なら `GIT~1`、Windows では
+ * 末尾のドットや空白を落とした `.git.` も同じディレクトリを指す。`.git/hooks` への書き込みは
+ * 次の git 操作でのコード実行になるため、名前を正規化して判定し、読み取りも書き込みも拒否する。
+ */
+export function isGitInternal(relPath: string): boolean {
+  return relPath.split(/[\\/]/).some((segment) => {
+    // NTFS の代替データストリーム(`.git::$INDEX_ALLOCATION`)は `:` の前が実体
+    // macOS(HFS+ / APFS)は無視可能なコードポイント(ZWNJ 等)を落とし、互換文字(全角ピリオド等)を
+    // 畳んで比較するため、同じ正規化を先にかける
+    const name = segment
+      .split(":")[0]
+      .normalize("NFKC")
+      .replace(/\p{Default_Ignorable_Code_Point}/gu, "")
+      .replace(/[. ]+$/, "")
+      .toLowerCase();
+    return name === ".git" || /^git~\d+$/.test(name);
+  });
+}
+
+/** 相対パスが親ディレクトリへ出るか(`..foo` という名前は出ない) */
+function escapes(rel: string): boolean {
+  return rel === ".." || rel.startsWith("../") || rel.startsWith(`..${sep}`);
 }
 
 /* ---------- .gitignore の収集 ---------- */

@@ -11,6 +11,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { buildDrift3Sources, Drift3PolicyError, loadPolicyWithMeta } from "./resolver.js";
 import { writeAtomically } from "./atomic.js";
+import { printable } from "./printable.js";
 import { formatPlan, planSync, syncWrites, type SyncPlan } from "./sync.js";
 import {
   applySync3,
@@ -219,7 +220,7 @@ the files and ${VARS_FILENAME} are at ${tag}, but ` +
   console.log(formatSync3Plan(plan, true));
   if (sectionPlan.actions.length > 0) console.log(formatPlan(sectionPlan, true));
   for (const r of rewrite.rewritten) {
-    console.log(`POLICY   ${r.from} → ${r.to}  (${r.line})`);
+    console.log(`POLICY   ${printable(r.from)} → ${printable(r.to)}  (${printable(r.line)})`);
   }
   const merged = plan.actions.filter((a) => a.kind === "merge" || a.kind === "create").length;
   console.log(
@@ -246,7 +247,7 @@ function reportDryRun(
   console.log(formatSync3Plan(plan, false, null));
   if (sectionPlan.actions.length > 0) console.log(formatPlan(sectionPlan, false, null));
   for (const r of ref.rewritten) {
-    console.log(`POLICY   ${r.from} → ${r.to}  (${r.line})`);
+    console.log(`POLICY   ${printable(r.from)} → ${printable(r.to)}  (${printable(r.line)})`);
   }
   console.log(DRY_RUN_FOOTER);
   if (plan.conflicted.length === 0) return 0;
