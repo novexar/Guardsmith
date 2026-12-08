@@ -44,7 +44,7 @@ import {
 import { loadVars, resolveBaseTag, VARS_FILENAME, writeVars, type VarsDocument } from "./vars.js";
 import type { PolicyDocument } from "./schema.js";
 
-const VERSION = "0.7.0";
+const VERSION = "0.7.1";
 
 /**
  * guard new が参照する標準(standards/ + baseline)のタグ。
