@@ -6,7 +6,7 @@
 
 | Version | Supported |
 | ------- | --------- |
-| 0.6.x   | ✅        |
+| 0.7.x   | ✅        |
 
 ## Reporting a Vulnerability
 
