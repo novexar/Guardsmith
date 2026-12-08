@@ -5,12 +5,14 @@
     "languages": [
       "css",
       "dockerfile",
+      "example",
       "javascript",
       "json",
       "makefile",
       "markdown",
       "shell",
       "typescript",
+      "unknown",
       "yaml"
     ],
     "frameworks": [
@@ -19,8 +21,8 @@
       "GitHub Actions"
     ],
     "description": "AI支援開発のためのガバナンス linter と標準配布ツールキット。AIコーディング標準(CLAUDE.md / agents / skills)を各リポジトリへ配布し、YAML policy に基づいて遵守状況を機械検証する。",
-    "analyzedAt": "2026-12-08T14:52:08.447Z",
-    "gitCommitHash": "bb13b178aa6c2b44751dcef318113ce1b96e5d03"
+    "analyzedAt": "2026-12-08T16:38:26.217Z",
+    "gitCommitHash": "978206a23eb5a829a5b21a2d3c799ded4d73d368"
   },
   "nodes": [
     {
@@ -4335,40 +4337,6 @@
       "complexity": "moderate"
     },
     {
-      "id": "service:docker/ci/Dockerfile",
-      "type": "service",
-      "name": "Dockerfile",
-      "filePath": "docker/ci/Dockerfile",
-      "summary": "GuardSmith 自身のローカル CI 用イメージ(node:22-slim + pnpm 10)。ビルド時に lockfile 固定で依存導入まで済ませ、lint / typecheck / test / guard lint の各ジョブを docker run で実行する土台となる。",
-      "tags": [
-        "containerization",
-        "infrastructure",
-        "ci-cd",
-        "pnpm",
-        "ローカルci"
-      ],
-      "complexity": "simple",
-      "languageNotes": "package.json と lockfile だけを先に COPY して pnpm install を行い、依存レイヤーをキャッシュさせる定番の構成。"
-    },
-    {
-      "id": "service:docker/ci/Dockerfile:node",
-      "type": "service",
-      "name": "node",
-      "filePath": "docker/ci/Dockerfile",
-      "summary": "node:22-slim をベースに pnpm 10 を導入し、/repo にワークスペース一式を配置して既定で pnpm test を実行する単一ステージ。",
-      "tags": [
-        "containerization",
-        "build-stage",
-        "node",
-        "pnpm"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        4,
-        21
-      ]
-    },
-    {
       "id": "pipeline:.github/workflows/ci.yml",
       "type": "pipeline",
       "name": "ci.yml",
@@ -4764,32 +4732,6 @@
         "getting-started"
       ],
       "complexity": "complex"
-    },
-    {
-      "id": "document:SECURITY.ja.md",
-      "type": "document",
-      "name": "SECURITY.ja.md",
-      "filePath": "SECURITY.ja.md",
-      "summary": "セキュリティポリシー(日本語版)。サポート対象バージョン、脆弱性の非公開報告手順、tarball 展開のパストラバーサル対策や import-budget・secret-scan のスコープに関する補足を記載する。",
-      "tags": [
-        "documentation",
-        "security",
-        "vulnerability-reporting"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "document:SECURITY.md",
-      "type": "document",
-      "name": "SECURITY.md",
-      "filePath": "SECURITY.md",
-      "summary": "セキュリティポリシー(英語版)。サポート対象バージョン、Private vulnerability reporting による報告手順、リモート tarball 展開の保護、import-budget が走査ルート外を読まないこと、secret-scan が .gitignore に従う範囲であることを説明する。",
-      "tags": [
-        "documentation",
-        "security",
-        "vulnerability-reporting"
-      ],
-      "complexity": "simple"
     },
     {
       "id": "config:action.yml",
@@ -6245,6 +6187,70 @@
       ],
       "complexity": "simple",
       "languageNotes": "process.chdir() を使う CLI テストは worker threads では動かせないため、pool を forks に明示している。"
+    },
+    {
+      "id": "service:docker/ci/Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "docker/ci/Dockerfile",
+      "summary": "GuardSmith 自身のローカル CI 用イメージ(Node 24 + pnpm 10)を定義する Dockerfile。ビルド時に依存導入まで済ませ、lint / typecheck / test / guard lint の各ジョブを `docker run` で実行できるようにする(入口は Makefile の make ci)。",
+      "tags": [
+        "containerization",
+        "infrastructure",
+        "ci-cd",
+        "ローカルci",
+        "pnpm"
+      ],
+      "complexity": "simple",
+      "languageNotes": "package.json と lockfile だけを先に COPY して `pnpm install --frozen-lockfile` を実行し、lockfile が変わらない限り依存レイヤーのキャッシュを再利用する構成。pnpm は corepack ではなく npm の dist-tag 解決(pnpm@10)で v10 系の最新に追随する。"
+    },
+    {
+      "id": "service:docker/ci/Dockerfile:node",
+      "type": "service",
+      "name": "node",
+      "filePath": "docker/ci/Dockerfile",
+      "lineRange": [
+        4,
+        21
+      ],
+      "summary": "`node:24-slim` をベースとする単一ビルドステージ。pnpm v10 をグローバル導入し、/repo に workspace のマニフェストとソース一式をコピーして依存を凍結インストールする。既定コマンドは `pnpm test`。",
+      "tags": [
+        "containerization",
+        "ビルドステージ",
+        "node-24",
+        "pnpm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:SECURITY.ja.md",
+      "type": "document",
+      "name": "SECURITY.ja.md",
+      "filePath": "SECURITY.ja.md",
+      "summary": "セキュリティポリシーの日本語版。サポート対象バージョン(0.7.x)と GitHub の Private vulnerability reporting による非公開の報告手順(7 日以内の一次回答目標)を示す。スコープ補足として、リモート tarball 展開のパストラバーサル・リンク対策、import-budget が走査ルート外を読まないこと、.gitignore 追従による secret-scan の対象範囲とベストエフォートである旨を説明する。",
+      "tags": [
+        "documentation",
+        "security",
+        "脆弱性報告",
+        "サポートポリシー",
+        "日本語版"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:SECURITY.md",
+      "type": "document",
+      "name": "SECURITY.md",
+      "filePath": "SECURITY.md",
+      "summary": "セキュリティポリシーの英語版(正本)。サポート対象バージョン(0.7.x)と、公開 Issue ではなく GitHub の Private vulnerability reporting で報告する手順(7 日以内の一次回答目標)を定める。スコープ補足として、github: 参照の tarball 展開におけるパストラバーサル・リンク対策と //path のキャッシュルート封じ込め、import-budget のルート封じ込め(realpath 検証)、.gitignore 追従で secret-scan がコミットされうるファイルに限定されること、secret-scan が専用ツールの代替ではないことを記す。",
+      "tags": [
+        "documentation",
+        "security",
+        "脆弱性報告",
+        "サポートポリシー",
+        "path-traversal"
+      ],
+      "complexity": "simple"
     }
   ],
   "edges": [
@@ -11024,62 +11030,6 @@
       "weight": 0.8
     },
     {
-      "source": "service:docker/ci/Dockerfile",
-      "target": "service:docker/ci/Dockerfile:node",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "service:docker/ci/Dockerfile",
-      "target": "config:package.json",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "service:docker/ci/Dockerfile",
-      "target": "config:pnpm-workspace.yaml",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "service:docker/ci/Dockerfile",
-      "target": "config:packages/core/package.json",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "service:docker/ci/Dockerfile",
-      "target": "config:packages/cli/package.json",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "service:docker/ci/Dockerfile",
-      "target": "file:packages/core/src/index.ts",
-      "type": "deploys",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "service:docker/ci/Dockerfile",
-      "target": "file:docker/ci/run-ci.sh",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "service:docker/ci/Dockerfile",
-      "target": "pipeline:Makefile",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "pipeline:.github/workflows/ci.yml",
       "target": "config:package.json",
       "type": "depends_on",
@@ -11120,13 +11070,6 @@
       "type": "triggers",
       "direction": "forward",
       "weight": 0.6
-    },
-    {
-      "source": "pipeline:.github/workflows/ci.yml",
-      "target": "service:docker/ci/Dockerfile",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "document:.claude/skills/security-audit/AI-AND-LLM.md",
@@ -11472,29 +11415,8 @@
       "weight": 0.5
     },
     {
-      "source": "document:SECURITY.md",
-      "target": "document:SECURITY.ja.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "service:.dockerignore",
-      "target": "service:docker/ci/Dockerfile",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
       "source": "pipeline:Makefile",
       "target": "file:docker/ci/run-ci.sh",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "pipeline:Makefile",
-      "target": "service:docker/ci/Dockerfile",
       "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
@@ -11941,13 +11863,6 @@
       "weight": 0.5
     },
     {
-      "source": "document:CONTRIBUTING.md",
-      "target": "service:docker/ci/Dockerfile",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "document:CONTRIBUTING.ja.md",
       "target": "pipeline:Makefile",
       "type": "documents",
@@ -11971,55 +11886,6 @@
     {
       "source": "document:CONTRIBUTING.ja.md",
       "target": "pipeline:.github/workflows/ci.yml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CONTRIBUTING.ja.md",
-      "target": "service:docker/ci/Dockerfile",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:SECURITY.md",
-      "target": "file:packages/core/src/remote.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:SECURITY.md",
-      "target": "file:packages/core/src/import-budget.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:SECURITY.md",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:SECURITY.ja.md",
-      "target": "file:packages/core/src/remote.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:SECURITY.ja.md",
-      "target": "file:packages/core/src/import-budget.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:SECURITY.ja.md",
-      "target": "file:packages/core/src/glob.ts",
       "type": "documents",
       "direction": "forward",
       "weight": 0.5
@@ -13697,6 +13563,153 @@
       "direction": "forward",
       "weight": 0.7,
       "recoveredFromImportMap": true
+    },
+    {
+      "source": "service:docker/ci/Dockerfile",
+      "target": "service:docker/ci/Dockerfile:node",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:SECURITY.ja.md",
+      "target": "document:SECURITY.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.md",
+      "target": "document:SECURITY.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "service:docker/ci/Dockerfile",
+      "target": "config:package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker/ci/Dockerfile",
+      "target": "config:pnpm-workspace.yaml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker/ci/Dockerfile",
+      "target": "config:packages/core/package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker/ci/Dockerfile",
+      "target": "config:packages/cli/package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker/ci/Dockerfile",
+      "target": "file:packages/core/src/index.ts",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:docker/ci/Dockerfile",
+      "target": "file:docker/ci/run-ci.sh",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "service:docker/ci/Dockerfile",
+      "target": "pipeline:Makefile",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "service:docker/ci/Dockerfile",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "service:.dockerignore",
+      "target": "service:docker/ci/Dockerfile",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:Makefile",
+      "target": "service:docker/ci/Dockerfile",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "service:docker/ci/Dockerfile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.ja.md",
+      "target": "service:docker/ci/Dockerfile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.md",
+      "target": "file:packages/core/src/remote.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.md",
+      "target": "file:packages/core/src/import-budget.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.md",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.ja.md",
+      "target": "file:packages/core/src/remote.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.ja.md",
+      "target": "file:packages/core/src/import-budget.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.ja.md",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
     }
   ],
   "layers": [
