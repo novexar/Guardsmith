@@ -22,6 +22,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, relative, resolve, sep } from "node:path";
+import { isGitInternal } from "./glob.js";
 import { containedJoin } from "./remote.js";
 
 /** 一時ファイルの接尾辞。2 相適用の途中結果であることが名前で分かるようにする */
@@ -35,11 +36,17 @@ export interface PendingWrite {
 
 /** glob の結果・計画上のパスを PJ ルート配下に封じ込める */
 export function projectPath(rootDir: string, file: string): string {
+  let abs: string;
   try {
-    return containedJoin(rootDir, file);
+    abs = containedJoin(rootDir, file);
   } catch {
     throw new Error(`refusing to touch '${file}': it resolves outside the project root`);
   }
+  // 正規化後のパスで判定する(`.git/./hooks/x` のような書き方を取りこぼさない)
+  if (isGitInternal(relative(resolve(rootDir), abs))) {
+    throw new Error(`refusing to touch '${file}': it is inside the git directory`);
+  }
+  return abs;
 }
 
 /**

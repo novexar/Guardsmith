@@ -142,7 +142,7 @@ export async function globFiles(
 export function createRootGuard(root: string): (relPath: string) => boolean {
   let realRoot: string | undefined;
   return (relPath) => {
-    if (isAbsolute(relPath) || escapes(relPath)) return false;
+    if (isAbsolute(relPath) || escapes(relPath) || isGitInternal(relPath)) return false;
     try {
       realRoot ??= realpathSync(root);
       const rel = relative(realRoot, realpathSync(join(root, relPath)));
@@ -151,6 +151,25 @@ export function createRootGuard(root: string): (relPath: string) => boolean {
       return false; // 実体を確かめられないもの(壊れたリンク等)は対象にしない
     }
   };
+}
+
+/**
+ * パスのどこかに git の管理ディレクトリ(`.git`)に当たる要素があるか。
+ *
+ * ALWAYS_IGNORED の glob 除外は書き方に依存する(`.git/./config` は一致しない)うえ、
+ * 大文字小文字を区別しないボリュームでは `.GIT`、8.3 短縮名が有効なら `GIT~1`、Windows では
+ * 末尾のドットや空白を落とした `.git.` も同じディレクトリを指す。`.git/hooks` への書き込みは
+ * 次の git 操作でのコード実行になるため、名前を正規化して判定し、読み取りも書き込みも拒否する。
+ */
+export function isGitInternal(relPath: string): boolean {
+  return relPath.split(/[\\/]/).some((segment) => {
+    // NTFS の代替データストリーム(`.git::$INDEX_ALLOCATION`)は `:` の前が実体
+    const name = segment
+      .split(":")[0]
+      .replace(/[. ]+$/, "")
+      .toLowerCase();
+    return name === ".git" || /^git~\d+$/.test(name);
+  });
 }
 
 /** 相対パスが親ディレクトリへ出るか(`..foo` という名前は出ない) */

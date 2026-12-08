@@ -10,6 +10,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { projectPath, writeAtomically, type PendingWrite } from "./atomic.js";
 import { createGlobScope, globFiles } from "./glob.js";
+import { printable } from "./printable.js";
 import { normalizeEol, splitSections } from "./checks.js";
 import type { PolicyDocument } from "./schema.js";
 
@@ -127,13 +128,15 @@ export function formatPlan(
   const lines: string[] = [];
   for (const a of plan.actions) {
     if (a.kind === "create") {
-      lines.push(`CREATE   ${a.file} (missing locally — copied from master)`);
+      lines.push(`CREATE   ${printable(a.file)} (missing locally — copied from master)`);
     } else {
-      lines.push(`RESTORE  ${a.file} — sections: ${a.sections.join(", ")}`);
+      lines.push(
+        `RESTORE  ${printable(a.file)} — sections: ${a.sections.map(printable).join(", ")}`,
+      );
     }
   }
   for (const f of plan.localOnly) {
-    lines.push(`KEEP     ${f} (project-local, not in master)`);
+    lines.push(`KEEP     ${printable(f)} (project-local, not in master)`);
   }
   const creates = plan.actions.filter((a) => a.kind === "create").length;
   const restores = plan.actions.length - creates;

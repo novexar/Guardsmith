@@ -9,6 +9,7 @@
 import { existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { isAbsolute, join, relative, resolve } from "node:path";
+import { hasControlChar } from "./printable.js";
 import { extract } from "tar";
 
 export interface GithubRef {
@@ -155,6 +156,8 @@ async function fetchAndExtract(ref: GithubRef, dest: string, opts: RemoteOptions
  */
 export function assertSafeEntry(path: string, type: string): boolean {
   if (type === "SymbolicLink" || type === "Link") return false;
+  // 制御文字(改行・CR・ESC 等)を含む名前は標準配布物に不要。計画表示の偽装に使えるため展開しない
+  if (hasControlChar(path)) return false;
   if (isAbsolute(path) || path.split(/[\\/]/).includes("..")) {
     throw new Error(`tar entry escapes extraction dir (path traversal): ${path}`);
   }

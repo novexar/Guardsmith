@@ -6,6 +6,7 @@
 - `.gitignore` に `.ua/.trash-*/` と `.ua/tmp/` を追加(`/understand` が残す作業用フォルダ)
 - `docs/SETUP.md`: security-audit の検証スクリプトは Windows ネイティブの Node.js で動かないことと、
   WSL / コンテナでの実行例を追記
+- `.claude/settings.json`: `ponytail` マーケットプレイスをタグ固定(`ref: v5.3.3`)。`docs/SETUP.md` に `ref` を外さない旨を追記
 - policy / vars の例のタグを `@v0.8.1` へ更新
 
 ## v0.8.0

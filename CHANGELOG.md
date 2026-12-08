@@ -4,10 +4,12 @@
 
 ## v0.8.1 (2026-12-08)
 
-A security and correction release: CLI 0.7.2 closes three low-severity path-confinement
-issues found by the first full security audit of GuardSmith itself (quick profile; no
-critical, high or medium finding), the Action stops resolving the CLI from the linted
-workspace, and the v0.8.0 setup instructions are corrected.
+A security and correction release. Two full security audits of GuardSmith itself (a quick
+pass, then a standard pass on the fixed source) found no critical, high or medium issue.
+CLI 0.7.2 closes the three low-severity path-confinement issues from the first pass and the
+leads from the second that could be closed in code; the Action no longer lets the linted
+workspace choose the CLI or redirect its report files; the v0.8.0 setup instructions are
+corrected.
 
 ### Security
 
@@ -36,6 +38,31 @@ workspace, and the v0.8.0 setup instructions are corrected.
   pinned version is now installed into the runner's temp directory and invoked by absolute
   path. `cli-version` must be an exact version and `release-tag` must be `vX.Y.Z`; workflow
   expressions are passed through `env` instead of being interpolated into scripts
+
+- **Nothing is read from or written into the git directory.** The only guard was the glob
+  `**/.git/**`, which a path spelled `.git/./hooks/pre-commit` did not match, and which is
+  case-sensitive while Windows and default macOS volumes are not. Any path with a `.git`
+  component — including `.GIT`, the 8.3 alias `GIT~1`, and `.git.` — is now refused by
+  writes and skipped by every lint check, `json-path` included
+- **Brace-wrapped absolute patterns are rejected.** `{/etc/x,a}` or `{//host/share/x,a}`
+  passed the schema; nothing outside the root was read, but the filesystem was probed
+  there first (on Windows a UNC form could open an outbound connection)
+- **Built-in presets and templates are looked up next to the CLI first.** The lookup started
+  three directories above the code — the consumer's `node_modules` for an npm install, or
+  the directories above an extracted release bundle — so an unrelated `presets/` directory
+  there silently replaced the baseline and the `guard new` template
+- **Plan output cannot be forged by file names.** `guard sync`, `guard bump --dry-run` and
+  `guard explain` printed file names, headings and rule descriptions from the master or an
+  inherited layer verbatim; a name containing a newline, carriage return or escape
+  sequence could hide or fake a line in the listing reviewed before a write. Control
+  characters are now shown as `\xNN`, and tarball entries with such names are not extracted
+- **Action: report files are written outside the workspace.** The report, SARIF and comment
+  files had fixed names inside the linted checkout and were written through symbolic links
+  found there. They now go to a fresh directory under the runner's temp directory. The
+  `sarif-file` output is therefore an absolute path
+- **An exemption's `expires` must be a real date.** `2026-13-01` never expired
+- Standards template: the `ponytail` plugin marketplace is pinned (`ref: v5.3.3`); it was
+  the one remote reference shipped without a pin
 
 ### Changed
 

@@ -12,6 +12,8 @@
   自動登録される(初回はフォルダ trust の確認プロンプトが出る)。
 - ただしプラグイン本体は個別インストールが必要な場合がある。有効にならないときは
   `/plugin marketplace add DietrichGebert/ponytail` → `/plugin install ponytail@ponytail` を実行する。
+- マーケットプレイスは `.claude/settings.json` の `ref` でタグ固定している(`v5.3.3`)。サードパーティのコードが
+  エージェントのセッションに読み込まれるため、**`ref` を外さない**。上げるときは更新内容を確認してから書き換える。
 - Node.js が非対話シェルの PATH に必要。
 - 既定強度の変更は環境変数 `PONYTAIL_DEFAULT_MODE`(lite / full / ultra)。
 - 仕様確認の根拠(確認日 2026-09-16):

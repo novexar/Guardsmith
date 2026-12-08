@@ -14,6 +14,7 @@ import { join } from "node:path";
 import { projectPath, writeAtomically, type PendingWrite } from "./atomic.js";
 import { DEFAULT_APPLY_HINT, type ApplyHint } from "./sync.js";
 import { createGlobScope, globFiles, type GlobScope } from "./glob.js";
+import { printable } from "./printable.js";
 import { detectEol, merge3, type ConflictRegion } from "./merge3.js";
 import { STAMP_RE, normalizeMaster, stampFor } from "./normalize.js";
 import {
@@ -260,11 +261,15 @@ export function formatSync3Plan(
     const line = formatAction(a);
     if (line !== null) lines.push(line);
     if (a.unresolvedVars.length > 0) {
-      lines.push(`INFO     ${a.file} — unresolved vars: ${a.unresolvedVars.join(", ")}`);
+      lines.push(
+        `INFO     ${printable(a.file)} — unresolved vars: ${a.unresolvedVars.map(printable).join(", ")}`,
+      );
     }
-    if (a.note !== undefined) lines.push(`INFO     ${a.file} — ${a.note}`);
+    if (a.note !== undefined) lines.push(`INFO     ${printable(a.file)} — ${printable(a.note)}`);
   }
-  for (const f of plan.localOnly) lines.push(`KEEP     ${f} (project-local, not in master)`);
+  for (const f of plan.localOnly) {
+    lines.push(`KEEP     ${printable(f)} (project-local, not in master)`);
+  }
   lines.push("", summary(plan, write, applyHint));
   return lines.join("\n");
 }
@@ -442,19 +447,20 @@ function withStamp(files: PendingWrite[], rootDir: string, tag: string): Pending
 /* ---------- 表示 ---------- */
 
 function formatAction(a: Readonly<Sync3Action>): string | null {
+  const file = printable(a.file);
   switch (a.kind) {
     case "merge":
-      return `MERGE    ${a.file} (standards change applied cleanly)`;
+      return `MERGE    ${file} (standards change applied cleanly)`;
     case "create":
-      return `CREATE   ${a.file} (new in master)`;
+      return `CREATE   ${file} (new in master)`;
     case "conflict":
-      return `CONFLICT ${a.file} — ${a.conflicts.length} region(s) at line ${a.conflicts
+      return `CONFLICT ${file} — ${a.conflicts.length} region(s) at line ${a.conflicts
         .map((c) => c.startLine + 1)
         .join(", ")}`;
     case "skip-deleted":
-      return `SKIP     ${a.file} (deleted in project — standards change not applied)`;
+      return `SKIP     ${file} (deleted in project — standards change not applied)`;
     case "removed":
-      return `REMOVED  ${a.file} (gone from master — left in place, delete manually if unused)`;
+      return `REMOVED  ${file} (gone from master — left in place, delete manually if unused)`;
     case "unchanged":
       return null;
   }

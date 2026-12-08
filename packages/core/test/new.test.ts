@@ -49,8 +49,15 @@ describe("guard new", () => {
     expect(existsSync(settingsPath)).toBe(true);
     const settings = JSON.parse(readFileSync(settingsPath, "utf8")) as {
       enabledPlugins?: Record<string, boolean>;
+      extraKnownMarketplaces?: Record<string, { source?: { ref?: string } }>;
     };
     expect(settings.enabledPlugins?.["ponytail@ponytail"]).toBe(true);
+    // 配布するマーケットプレイスはすべて ref で固定されている(サードパーティのコードを固定せずに配らない)
+    const marketplaces = Object.entries(settings.extraKnownMarketplaces ?? {});
+    expect(marketplaces.length).toBeGreaterThan(0);
+    for (const [name, m] of marketplaces) {
+      expect(m.source?.ref, `marketplace '${name}' must pin a ref`).toMatch(/^v\d+\.\d+\.\d+$/);
+    }
     // ナレッジグラフ用の Understand-Anything も有効化されている
     expect(settings.enabledPlugins?.["understand-anything@understand-anything"]).toBe(true);
 

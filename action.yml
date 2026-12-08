@@ -58,8 +58,10 @@ outputs:
     description: "guard lint exit code (0 = pass, 1 = errors found)"
     value: ${{ steps.lint.outputs.exit-code }}
   sarif-file:
-    description: "Path to the generated SARIF report in the workspace"
-    value: "guardsmith.sarif"
+    description: >-
+      Absolute path to the generated SARIF report. It is written to a fresh
+      directory under the runner's temp directory, not into the workspace.
+    value: ${{ steps.lint.outputs.sarif }}
 
 runs:
   using: "composite"
@@ -115,17 +117,25 @@ runs:
       run: |
         set +e
         root="$GITHUB_WORKSPACE/$LINT_ROOT"
+        # Reports go to a fresh directory outside the workspace. Fixed file names
+        # inside the linted checkout could be pre-created there as symbolic links.
+        out="$(mktemp -d "$RUNNER_TEMP/guardsmith-out.XXXXXX")"
+        {
+          echo "report=$out/guardsmith-report.txt"
+          echo "sarif=$out/guardsmith.sarif"
+          echo "comment=$out/guardsmith-comment.md"
+        } >> "$GITHUB_OUTPUT"
         node "$GUARD_ENTRY" lint \
-          --root "$root" --policy "$LINT_POLICY" | tee "$GITHUB_WORKSPACE/guardsmith-report.txt"
+          --root "$root" --policy "$LINT_POLICY" | tee "$out/guardsmith-report.txt"
         code=${PIPESTATUS[0]}
         node "$GUARD_ENTRY" lint \
           --root "$root" --policy "$LINT_POLICY" \
-          --format sarif --out "$GITHUB_WORKSPACE/guardsmith.sarif" > /dev/null
+          --format sarif --out "$out/guardsmith.sarif" > /dev/null
         echo "exit-code=$code" >> "$GITHUB_OUTPUT"
         {
           echo "## 🛡️ GuardSmith lint"
           echo '```'
-          cat "$GITHUB_WORKSPACE/guardsmith-report.txt"
+          cat "$out/guardsmith-report.txt"
           echo '```'
         } >> "$GITHUB_STEP_SUMMARY"
         exit 0
@@ -134,14 +144,14 @@ runs:
       if: ${{ always() && inputs.upload-sarif == 'true' }}
       uses: github/codeql-action/upload-sarif@v3
       with:
-        sarif_file: guardsmith.sarif
+        sarif_file: ${{ steps.lint.outputs.sarif }}
 
     - name: Upload SARIF artifact
       if: ${{ always() }}
       uses: actions/upload-artifact@v4
       with:
         name: guardsmith-sarif
-        path: guardsmith.sarif
+        path: ${{ steps.lint.outputs.sarif }}
 
     - name: Comment on PR
       if: ${{ inputs.pr-comment == 'true' && github.event_name == 'pull_request' && steps.lint.outputs.exit-code != '0' }}
@@ -150,19 +160,21 @@ runs:
         GH_TOKEN: ${{ inputs.github-token }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
         REPOSITORY: ${{ github.repository }}
+        REPORT_FILE: ${{ steps.lint.outputs.report }}
+        COMMENT_FILE: ${{ steps.lint.outputs.comment }}
       run: |
         {
           echo "### 🛡️ GuardSmith lint failed"
           echo
           echo '```'
-          tail -n 40 "$GITHUB_WORKSPACE/guardsmith-report.txt"
+          tail -n 40 "$REPORT_FILE"
           echo '```'
           echo
           echo "_Fix the findings above, or add a time-boxed exemption in \`guard.policy.yaml\` (expires + approved_by required)._"
-        } > "$GITHUB_WORKSPACE/guardsmith-comment.md"
+        } > "$COMMENT_FILE"
         gh pr comment "$PR_NUMBER" \
           --repo "$REPOSITORY" \
-          --body-file "$GITHUB_WORKSPACE/guardsmith-comment.md"
+          --body-file "$COMMENT_FILE"
 
     - name: Fail on lint errors
       shell: bash

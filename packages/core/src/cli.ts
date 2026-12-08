@@ -20,6 +20,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
+import { printable } from "./printable.js";
 import { pathToFileURL } from "node:url";
 import { runBump } from "./bump.js";
 import type { Drift3Context } from "./drift3.js";
@@ -468,7 +469,7 @@ async function explain(ruleId?: string): Promise<number> {
       return 2;
     }
     console.log(`${rule.id} [${rule.severity}] (check: ${rule.check})`);
-    console.log(rule.description ?? "(no description)");
+    console.log(printable(rule.description ?? "(no description)"));
     return 0;
   } catch (e) {
     console.error((e as Error).message);
