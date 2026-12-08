@@ -20,7 +20,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
-import { printable } from "./printable.js";
+import { printable, printableLines } from "./printable.js";
 import { pathToFileURL } from "node:url";
 import { runBump } from "./bump.js";
 import type { Drift3Context } from "./drift3.js";
@@ -260,7 +260,9 @@ async function drift3Context(
   } catch (e) {
     // policy の不整合は検査結果を歪めるので落とす。取得失敗は lint 全体を止めない
     if (e instanceof Drift3PolicyError) throw e;
-    console.error(`warning: could not resolve the standards master: ${(e as Error).message}`);
+    console.error(
+      `warning: could not resolve the standards master: ${printableLines((e as Error).message)}`,
+    );
     return { sources: new Map(), vars };
   }
 }
@@ -491,7 +493,8 @@ export function runCli(): Promise<void> {
       process.exitCode = code;
     })
     .catch((e: unknown) => {
-      console.error(`error: ${(e as Error).message}`);
+      // メッセージには policy 層が決める参照文字列やファイル名が入りうる
+      console.error(`error: ${printableLines((e as Error).message)}`);
       process.exitCode = 2;
     });
 }

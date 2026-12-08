@@ -146,7 +146,8 @@ export function createRootGuard(root: string): (relPath: string) => boolean {
     try {
       realRoot ??= realpathSync(root);
       const rel = relative(realRoot, realpathSync(join(root, relPath)));
-      return !isAbsolute(rel) && !escapes(rel);
+      // 実体側でも判定する(ルート内のリンクが `.git` を指している場合を拾う)
+      return !isAbsolute(rel) && !escapes(rel) && !isGitInternal(rel);
     } catch {
       return false; // 実体を確かめられないもの(壊れたリンク等)は対象にしない
     }
@@ -164,8 +165,12 @@ export function createRootGuard(root: string): (relPath: string) => boolean {
 export function isGitInternal(relPath: string): boolean {
   return relPath.split(/[\\/]/).some((segment) => {
     // NTFS の代替データストリーム(`.git::$INDEX_ALLOCATION`)は `:` の前が実体
+    // macOS(HFS+ / APFS)は無視可能なコードポイント(ZWNJ 等)を落とし、互換文字(全角ピリオド等)を
+    // 畳んで比較するため、同じ正規化を先にかける
     const name = segment
       .split(":")[0]
+      .normalize("NFKC")
+      .replace(/\p{Default_Ignorable_Code_Point}/gu, "")
       .replace(/[. ]+$/, "")
       .toLowerCase();
     return name === ".git" || /^git~\d+$/.test(name);

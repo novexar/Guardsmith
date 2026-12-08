@@ -84,7 +84,8 @@ function hasParentSegment(pattern: string): boolean {
 function isRootAnchored(pattern: string): boolean {
   const body = pattern.startsWith("!") ? pattern.slice(1) : pattern;
   // ブレース展開・extglob の選択肢(`{/etc/x,a}`、`@(C:/x|a)`)の先頭も同じ規則で見る
-  return /(^|[{,(|])!?([\\/~]|[A-Za-z]:)/.test(body);
+  // 選択肢の側は区切り文字まで見る(`{a,~b}` のような通常の名前を巻き込まないため)
+  return /^([\\/~]|[A-Za-z]:)/.test(body) || /[{,(|]!?([\\/]|~[\\/]|[A-Za-z]:[\\/])/.test(body);
 }
 
 const PathPattern = NonEmpty.refine((p) => !hasParentSegment(p), {

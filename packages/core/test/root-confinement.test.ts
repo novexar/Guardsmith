@@ -137,6 +137,11 @@ describe("走査結果は root の外を返さない(スキーマをすり抜け
       const doc = policyWith({ check: "max-lines", with: { path: p, limit: 1 } });
       expect(PolicySchema.safeParse(doc).success, p).toBe(false);
     }
+    // `~` や `:` を含むだけの通常の名前は巻き込まない
+    for (const p of ["src/{a,~b}/*.md", "docs/{x,C:y}.md", "docs/a(,~)b.md"]) {
+      const doc = policyWith({ check: "max-lines", with: { path: p, limit: 1 } });
+      expect(PolicySchema.safeParse(doc).success, p).toBe(true);
+    }
     // 通常のブレース展開は使える
     const ok = policyWith({ check: "max-lines", with: { path: "docs/{a,b}/*.md", limit: 1 } });
     expect(PolicySchema.safeParse(ok).success).toBe(true);
@@ -376,6 +381,9 @@ describe(".git 相当のパスは読み書きしない", () => {
     ".git /config",
     ".git::$INDEX_ALLOCATION/config",
     ".git\\hooks\\pre-commit",
+    // macOS が同一視する形: 無視可能なコードポイント(ZWNJ)と全角ピリオド
+    ".g‌it/config",
+    "．git/config",
   ];
 
   it("isGitInternal は別名・大文字小文字・末尾ドットを同じ扱いにする", () => {
@@ -399,6 +407,17 @@ describe(".git 相当のパスは読み書きしない", () => {
       );
       expect(readdirSync(root), p).toEqual([]);
     }
+  });
+
+  it.skipIf(!CAN_LINK)("ルート内のリンクが .git を指していても lint は読まない", async () => {
+    const root = tempDir("gs-git-root");
+    write(root, ".git/config", "token = DUMMY-TOKEN-VIA-LINK\n");
+    symlinkSync(join(root, ".git"), join(root, "docs"), "junction");
+    const policy = PolicySchema.parse(
+      policyWith({ check: "content-match", with: { path: "docs/*", must_not: ["DUMMY-TOKEN"] } }),
+    );
+    const result = await runLint(policy, root);
+    expect(result.findings.filter((f) => f.severity === "error")).toEqual([]);
   });
 
   it("projectPath は通常のパスを通す", () => {

@@ -18,6 +18,14 @@ export function printable(text: string): string {
   });
 }
 
+/**
+ * 複数行のメッセージ用。行の区切り(LF)は保ち、各行の中の制御文字だけを置き換える。
+ * エラーメッセージは自前で改行を入れることがあるため、`printable` をそのまま当てると読めなくなる。
+ */
+export function printableLines(text: string): string {
+  return text.split("\n").map(printable).join("\n");
+}
+
 /** 制御文字を含むか(tar エントリ名の検査用) */
 export function hasControlChar(text: string): boolean {
   CONTROL.lastIndex = 0;
