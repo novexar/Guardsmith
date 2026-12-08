@@ -15,3 +15,8 @@ release/
 .claude/settings.local.json
 # Claude Code エージェントの一時 worktree
 .claude/worktrees/
+# ナレッジグラフ(.ua/)はコミットする。作業用の中間生成物だけ除外する
+.ua/intermediate/
+.ua/diff-overlay.json
+.ua/.trash-*/
+.ua/tmp/

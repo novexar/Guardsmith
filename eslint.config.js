@@ -3,7 +3,18 @@ import tseslint from "typescript-eslint";
 import prettier from "eslint-config-prettier";
 
 export default tseslint.config(
-  { ignores: ["**/node_modules/", "**/coverage/", "**/dist/", "standards/", "release/"] },
+  {
+    ignores: [
+      "**/node_modules/",
+      "**/coverage/",
+      "**/dist/",
+      "standards/",
+      "release/",
+      // サードパーティのスキル(原本のまま保持)とナレッジグラフの生成物
+      ".claude/skills/security-audit/",
+      ".ua/",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   prettier,

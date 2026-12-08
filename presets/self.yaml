@@ -98,6 +98,50 @@ rules:
       assert:
         - { query: "$.permissions.allow[*]", op: not-matches, value: 'rm -rf|curl .*\|.*sh' }
 
+  # --- セキュリティ監査スキル / ナレッジグラフ (baseline と同じ 4 ルールを本リポジトリにも適用) ---
+  - id: security/audit-skill-installed
+    severity: warn
+    description: Cloudflare security-audit スキルが .claude/skills/security-audit/ に導入されていること
+    check: file-exists
+    with:
+      paths:
+        - .claude/skills/security-audit/SKILL.md
+
+  - id: knowledge-graph/plugin-enabled
+    severity: warn
+    description: Understand-Anything プラグインが有効化され、マーケットプレイスが ref(タグ/SHA)で固定されていること
+    check: json-path
+    with:
+      path: .claude/settings.json
+      # eq は結果 0 件でも通るため exists と対で書く
+      assert:
+        - { query: "$.enabledPlugins['understand-anything@understand-anything']", op: exists }
+        - {
+            query: "$.enabledPlugins['understand-anything@understand-anything']",
+            op: eq,
+            value: true,
+          }
+        - { query: "$.extraKnownMarketplaces['understand-anything'].source.ref", op: exists }
+
+  - id: knowledge-graph/graph-committed
+    severity: warn
+    description: ナレッジグラフ(.ua/)が生成・コミットされていること
+    check: file-exists
+    with:
+      paths:
+        - .ua/knowledge-graph.json
+        - .ua/meta.json
+
+  - id: knowledge-graph/scratch-ignored
+    severity: warn
+    description: ナレッジグラフの作業用中間生成物をコミットしない(.gitignore で除外されていること)
+    check: content-match
+    with:
+      path: .gitignore
+      must:
+        - '^\.ua/intermediate/'
+        - '^\.ua/diff-overlay\.json'
+
   - id: hygiene/no-env-file
     severity: error
     description: .envファイルのコミット禁止(秘密情報は環境変数管理)
