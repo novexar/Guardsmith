@@ -2,6 +2,88 @@
 
 **English** | [日本語](CHANGELOG.ja.md)
 
+## v0.8.1 (2026-12-08)
+
+A security and correction release. Two full security audits of GuardSmith itself (a quick
+pass, then a standard pass on the fixed source) found no critical, high or medium issue.
+CLI 0.7.2 closes the three low-severity path-confinement issues from the first pass and the
+leads from the second that could be closed in code; the Action no longer lets the linted
+workspace choose the CLI or redirect its report files; the v0.8.0 setup instructions are
+corrected.
+
+### Security
+
+- **Policy `path` fields are confined to the repository root.** The single `path` of
+  `json-path`, `content-match`, `max-lines` and `import-budget` accepted `..`, so a policy
+  layer inherited through `extends` could make `guard lint` read a file outside the lint
+  root, and `json-path` put its values into the report. Every path pattern (`path` and
+  `paths`) now rejects `..` segments and absolute, drive-letter, UNC and `~` forms, and
+  file listings drop anything that is, or really lives, outside the root — so a
+  brace-wrapped absolute pattern or a link inside the tree is not read either. A pattern may
+  no longer start with `` or `~`
+- **A remote policy layer can no longer name a local drift source.** A layer loaded through
+  `extends: github:...` could declare `source: file:<dir>`, and `guard sync --write` then
+  copied files from that directory on the operator's machine (including `.git`) into the
+  project. `file:` drift sources are now rejected in remote layers, and a remote layer's
+  `file:` extends cannot leave its own repository. The project's own policy is unaffected
+- **`guard sync --write` / `guard bump` no longer write through symbolic links.** Write
+  confinement was a string check, so a link in the project tree — a linked parent directory,
+  or a link named `<file>.guardsmith.tmp` — redirected the write outside the project. Every
+  path component is now checked before anything is written, the staging file is created
+  exclusively, and the whole batch is validated first, so a refusal can no longer leave an
+  earlier write behind. `guardsmith.vars.yaml` is written through the same path
+- **Action: the CLI is installed outside the workspace.** With `source: npm` the Action ran
+  `npx` inside the checked-out repository, so a tree that shipped a matching
+  `node_modules/@guardsmith/cli` (or an `.npmrc`) decided which code ran with the token. The
+  pinned version is now installed into the runner's temp directory and invoked by absolute
+  path. `cli-version` must be an exact version and `release-tag` must be `vX.Y.Z`; workflow
+  expressions are passed through `env` instead of being interpolated into scripts
+
+- **Nothing is read from or written into the git directory.** The only guard was the glob
+  `**/.git/**`, which a path spelled `.git/./hooks/pre-commit` did not match, and which is
+  case-sensitive while Windows and default macOS volumes are not. Any path with a `.git`
+  component — including `.GIT`, the 8.3 alias `GIT~1`, and `.git.` — is now refused by
+  writes and skipped by every lint check, `json-path` included
+- **Brace-wrapped absolute patterns are rejected.** `{/etc/x,a}` or `{//host/share/x,a}`
+  passed the schema; nothing outside the root was read, but the filesystem was probed
+  there first (on Windows a UNC form could open an outbound connection)
+- **Built-in presets and templates are looked up next to the CLI first.** The lookup started
+  three directories above the code — the consumer's `node_modules` for an npm install, or
+  the directories above an extracted release bundle — so an unrelated `presets/` directory
+  there silently replaced the baseline and the `guard new` template
+- **Plan output cannot be forged by file names.** `guard sync`, `guard bump --dry-run` and
+  `guard explain` printed file names, headings and rule descriptions from the master or an
+  inherited layer verbatim; a name containing a newline, carriage return or escape
+  sequence could hide or fake a line in the listing reviewed before a write. Control
+  characters are now shown as `\xNN`, and tarball entries with such names are not extracted
+- **Action: report files are written outside the workspace.** The report, SARIF and comment
+  files had fixed names inside the linted checkout and were written through symbolic links
+  found there. They now go to a fresh directory under the runner's temp directory. The
+  `sarif-file` output is therefore an absolute path
+- **An exemption's `expires` must be a real date.** `2026-13-01` never expired
+- Standards template: the `ponytail` plugin marketplace is pinned (`ref: v5.3.3`); it was
+  the one remote reference shipped without a pin
+
+### Changed
+
+- **Breaking for policies that relied on the old behaviour**: see the three rejections above
+  and step 1 of the migration guide. Presets shipped with GuardSmith are unaffected
+- npm: `@guardsmith/core` / `@guardsmith/cli` 0.7.2. The Action's `cli-version` default is
+  0.7.2 and `release-tag` is v0.8.1
+
+### Fixed (standards)
+
+- `docs/SETUP.md`: the Understand-Anything install order. Installing before the marketplace
+  has been fetched fails with "not found in marketplace"; open the repository root in Claude
+  Code and trust the folder first
+- `.gitignore` template: `.ua/.trash-*/` and `.ua/tmp/`, scratch folders `/understand` can
+  leave behind
+- `docs/SETUP.md`: both security-audit validators need WSL or a container on Windows
+
+### Migration
+
+[docs/migration/v0.8.1.md](docs/migration/v0.8.1.md)
+
 ## CLI 0.7.1 (2026-12-08)
 
 An npm-only patch. The standards and the tag are unchanged (still v0.8.0).

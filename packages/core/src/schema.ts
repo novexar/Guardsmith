@@ -59,6 +59,12 @@ export const DriftSource = z.union([
 
 const NonEmpty = z.string().min(1);
 
+/** YYYY-MM-DD が暦に存在する日付か */
+function isRealDate(text: string): boolean {
+  const date = new Date(`${text}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === text;
+}
+
 /**
  * 走査パターンに `..` セグメントを許さない。
  * `guard sync` はマッチしたパスへ**書き込む**ため、`../**\/*.md` のようなパターンは
@@ -71,8 +77,22 @@ function hasParentSegment(pattern: string): boolean {
   return body.split(/[\\/]/).includes("..");
 }
 
+/**
+ * ルート相対でないパターン(絶対パス、ドライブレター、UNC、`~`)も許さない。
+ * lint の読み取りも policy 経由で継承されうるため、PJ ルートの外を指す指定はすべて落とす。
+ */
+function isRootAnchored(pattern: string): boolean {
+  const body = pattern.startsWith("!") ? pattern.slice(1) : pattern;
+  // ブレース展開・extglob の選択肢(`{/etc/x,a}`、`@(C:/x|a)`)の先頭も同じ規則で見る
+  // 選択肢の側は区切り文字まで見る(`{a,~b}` のような通常の名前を巻き込まないため)
+  return /^([\\/~]|[A-Za-z]:)/.test(body) || /[{,(|]!?([\\/]|~[\\/]|[A-Za-z]:[\\/])/.test(body);
+}
+
 const PathPattern = NonEmpty.refine((p) => !hasParentSegment(p), {
   message: "path pattern must not contain a '..' segment (it would escape the repository root)",
+}).refine((p) => !isRootAnchored(p), {
+  message:
+    "path pattern must be relative to the repository root (no absolute, drive, UNC or '~' path)",
 });
 
 const Paths = z.array(PathPattern).min(1);
@@ -117,7 +137,7 @@ const ContentMatch = z
     check: z.literal("content-match"),
     with: z
       .object({
-        path: NonEmpty, // glob可
+        path: PathPattern, // glob可
         must: z.array(NonEmpty).optional(),
         must_not: z.array(NonEmpty).optional(),
       })
@@ -132,7 +152,7 @@ const MaxLines = z
   .object({
     ...RULE_BASE,
     check: z.literal("max-lines"),
-    with: z.object({ path: NonEmpty, limit: z.number().int().positive() }).strict(),
+    with: z.object({ path: PathPattern, limit: z.number().int().positive() }).strict(),
   })
   .strict();
 
@@ -146,7 +166,7 @@ const ImportBudget = z
     check: z.literal("import-budget"),
     with: z
       .object({
-        path: NonEmpty, // glob可(通常は CLAUDE.md)
+        path: PathPattern, // glob可(通常は CLAUDE.md)
         /** 本体 + インポート先の合計文字数の上限。超過で rule の severity の finding */
         max_chars: z.number().int().positive().optional(),
         /** 再帰インポートを追う深さの上限(省略時 4) */
@@ -179,7 +199,7 @@ const JsonPath = z
     check: z.literal("json-path"),
     with: z
       .object({
-        path: NonEmpty,
+        path: PathPattern,
         assert: z
           .array(
             z
@@ -269,7 +289,12 @@ export const Exemption = z
   .object({
     rule: RULE_ID,
     reason: NonEmpty,
-    expires: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "expires must be YYYY-MM-DD"),
+    expires: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, "expires must be YYYY-MM-DD")
+      // 2026-13-01 や 2026-02-30 のような実在しない日付は、期限切れ判定をすり抜けたり
+      // 別の日として解釈されたりする。暦に存在する日付だけを受け付ける
+      .refine(isRealDate, { message: "expires must be a real calendar date" }),
     approved_by: NonEmpty,
   })
   .strict();

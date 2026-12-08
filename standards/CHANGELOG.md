@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.8.1
+- `docs/SETUP.md`: Understand-Anything の導入手順を訂正(リポジトリのルートでセッションを開いてフォルダを
+  信頼してからインストールする。v0.8.0 の手順だけでは「marketplace に無い」と失敗する)
+- `.gitignore` に `.ua/.trash-*/` と `.ua/tmp/` を追加(`/understand` が残す作業用フォルダ)
+- `docs/SETUP.md`: security-audit の検証スクリプトは Windows ネイティブの Node.js で動かないことと、
+  WSL / コンテナでの実行例を追記
+- `.claude/settings.json`: `ponytail` マーケットプレイスをタグ固定(`ref: v5.3.3`)。`docs/SETUP.md` に `ref` を外さない旨を追記
+- policy / vars の例のタグを `@v0.8.1` へ更新
+
 ## v0.8.0
 - **ナレッジグラフを標準化**: Understand-Anything プラグイン(タグ `v2.9.8` 固定)を `.claude/settings.json` で有効化。
   グラフは `.ua/` にコミットし、**PR ごとに PM が `/understand` で更新する**(`finish-task` 手順 8、

@@ -81,20 +81,31 @@ async function resolveDoc(
   baseDir: string,
   opts: PolicyLoadOptions,
   seen: Set<string>,
+  /** doc が github: 由来の層なら、その取得済みリポジトリのルート(ローカル層は undefined) */
+  remoteRoot?: string,
 ): Promise<PolicyDocument> {
   const merged = new Map<string, Rule>();
   const exemptions: Exemption[] = [];
   const ignore: string[] = [];
 
   for (const ref of doc.extends ?? []) {
-    const loaded = await loadRef(ref, baseDir, opts);
+    const loaded = await loadRef(ref, baseDir, opts, remoteRoot);
     if (seen.has(loaded.key)) throw new Error(`circular extends detected: ${ref}`);
     if (loaded.doc.target !== doc.target) {
       throw new Error(
         `extends '${ref}' targets '${loaded.doc.target}' but policy targets '${doc.target}'`,
       );
     }
-    const base = await resolveDoc(loaded.doc, loaded.baseDir, opts, new Set([...seen, loaded.key]));
+    // リモート層の中では、その先の層もすべて同じリポジトリの外へ出られない
+    const layerRoot = loaded.remoteRoot ?? remoteRoot;
+    if (layerRoot !== undefined) assertRemoteLayerIsSelfContained(ref, loaded.doc);
+    const base = await resolveDoc(
+      loaded.doc,
+      loaded.baseDir,
+      opts,
+      new Set([...seen, loaded.key]),
+      layerRoot,
+    );
     for (const r of base.rules) merged.set(r.id, r);
     exemptions.push(...base.exemptions);
     ignore.push(...base.ignore);
@@ -113,9 +124,35 @@ interface LoadedRef {
   baseDir: string;
   /** 循環検出用の正規化キー */
   key: string;
+  /** github: で取得した層のとき、そのリポジトリのルート */
+  remoteRoot?: string;
 }
 
-async function loadRef(ref: string, baseDir: string, opts: PolicyLoadOptions): Promise<LoadedRef> {
+/**
+ * github: 由来の層は「取得したリポジトリの中身」だけを参照できる。
+ * `file:` の drift source は利用者のマシン上の任意ディレクトリをマスターに指定できてしまい、
+ * `guard sync --write` がその中身を PJ へコピーする。上流の層にその権限は与えない。
+ */
+function assertRemoteLayerIsSelfContained(ref: string, doc: PolicyDocument): void {
+  for (const rule of doc.rules) {
+    if (
+      (rule.check === "drift" || rule.check === "drift3") &&
+      rule.with.source.startsWith("file:")
+    ) {
+      throw new Error(
+        `extends '${ref}': rule '${rule.id}' uses a local drift source ('${rule.with.source}'). ` +
+          `A remote policy layer may only use github: sources`,
+      );
+    }
+  }
+}
+
+async function loadRef(
+  ref: string,
+  baseDir: string,
+  opts: PolicyLoadOptions,
+  remoteRoot?: string,
+): Promise<LoadedRef> {
   if (ref.startsWith("preset:")) {
     const name = ref.slice("preset:".length);
     const candidates = [
@@ -128,6 +165,16 @@ async function loadRef(ref: string, baseDir: string, opts: PolicyLoadOptions): P
   }
   if (ref.startsWith("file:")) {
     const found = resolve(baseDir, ref.slice("file:".length));
+    if (remoteRoot !== undefined) {
+      // リモート層の file: は同じリポジトリの中だけ。外の YAML を読ませない
+      try {
+        containedJoin(remoteRoot, found);
+      } catch {
+        throw new Error(
+          `extends '${ref}': a remote policy layer cannot reference a file outside its repository`,
+        );
+      }
+    }
     return { doc: parseFile(found), baseDir: dirname(found), key: `file:${found}` };
   }
   if (ref.startsWith("github:")) {
@@ -146,7 +193,12 @@ async function loadRef(ref: string, baseDir: string, opts: PolicyLoadOptions): P
           `${gh.owner}/${gh.repo}@${gh.tag}`,
       );
     }
-    return { doc: parseFile(file), baseDir: dirname(file), key: `file:${file}` };
+    return {
+      doc: parseFile(file),
+      baseDir: dirname(file),
+      key: `file:${file}`,
+      remoteRoot: repoDir,
+    };
   }
   throw new Error(`unsupported extends ref: ${ref} (use preset: / file: / github:)`);
 }
@@ -380,7 +432,7 @@ export function toSarif(result: LintResult, policy: PolicyDocument): string {
           driver: {
             name: "guardsmith",
             informationUri: "https://github.com/novexar/Guardsmith",
-            version: "0.7.1",
+            version: "0.7.2",
             rules: ruleIds.map((id) => {
               const rule = policy.rules.find((r) => r.id === id);
               return {

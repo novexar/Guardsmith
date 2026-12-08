@@ -20,6 +20,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
+import { printable, printableLines } from "./printable.js";
 import { pathToFileURL } from "node:url";
 import { runBump } from "./bump.js";
 import type { Drift3Context } from "./drift3.js";
@@ -44,13 +45,13 @@ import {
 import { loadVars, resolveBaseTag, VARS_FILENAME, writeVars, type VarsDocument } from "./vars.js";
 import type { PolicyDocument } from "./schema.js";
 
-const VERSION = "0.7.1";
+const VERSION = "0.7.2";
 
 /**
  * guard new が参照する標準(standards/ + baseline)のタグ。
  * npm パッケージ版(VERSION)とは独立に、標準の内容が変わったリリースでのみ上げる。
  */
-const STANDARDS_TAG = "0.8.0";
+const STANDARDS_TAG = "0.8.1";
 
 /** 既定の標準配布元。guard bump がタグを書き換える対象 */
 const STANDARDS_REPO = "novexar/guardsmith";
@@ -259,7 +260,9 @@ async function drift3Context(
   } catch (e) {
     // policy の不整合は検査結果を歪めるので落とす。取得失敗は lint 全体を止めない
     if (e instanceof Drift3PolicyError) throw e;
-    console.error(`warning: could not resolve the standards master: ${(e as Error).message}`);
+    console.error(
+      `warning: could not resolve the standards master: ${printableLines((e as Error).message)}`,
+    );
     return { sources: new Map(), vars };
   }
 }
@@ -468,7 +471,7 @@ async function explain(ruleId?: string): Promise<number> {
       return 2;
     }
     console.log(`${rule.id} [${rule.severity}] (check: ${rule.check})`);
-    console.log(rule.description ?? "(no description)");
+    console.log(printable(rule.description ?? "(no description)"));
     return 0;
   } catch (e) {
     console.error((e as Error).message);
@@ -490,7 +493,8 @@ export function runCli(): Promise<void> {
       process.exitCode = code;
     })
     .catch((e: unknown) => {
-      console.error(`error: ${(e as Error).message}`);
+      // メッセージには policy 層が決める参照文字列やファイル名が入りうる
+      console.error(`error: ${printableLines((e as Error).message)}`);
       process.exitCode = 2;
     });
 }

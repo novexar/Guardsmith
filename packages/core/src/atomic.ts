@@ -12,8 +12,17 @@
  * 書き込み、policy は remote extends から継承されうるため、`..` を含むパターンは
  * リポジトリ外への書き込み経路になる。
  */
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, relative, resolve, sep } from "node:path";
+import { isGitInternal } from "./glob.js";
 import { containedJoin } from "./remote.js";
 
 /** 一時ファイルの接尾辞。2 相適用の途中結果であることが名前で分かるようにする */
@@ -27,10 +36,39 @@ export interface PendingWrite {
 
 /** glob の結果・計画上のパスを PJ ルート配下に封じ込める */
 export function projectPath(rootDir: string, file: string): string {
+  let abs: string;
   try {
-    return containedJoin(rootDir, file);
+    abs = containedJoin(rootDir, file);
   } catch {
     throw new Error(`refusing to touch '${file}': it resolves outside the project root`);
+  }
+  // 正規化後のパスで判定する(`.git/./hooks/x` のような書き方を取りこぼさない)
+  if (isGitInternal(relative(resolve(rootDir), abs))) {
+    throw new Error(`refusing to touch '${file}': it is inside the git directory`);
+  }
+  return abs;
+}
+
+/**
+ * 書き込み先までの経路にシンボリックリンク(Windows のジャンクションを含む)が無いことを確かめる。
+ *
+ * `projectPath` は文字列上の封じ込めなので、ツリー内のリンクは検出できない。リンクになった
+ * 親ディレクトリや、`<file>.guardsmith.tmp` という名前のリンクがあると、書き込みが PJ の外へ
+ * 届く。PJ ツリーは他者のコミットを含みうるため、リンクを辿らずに拒否する。
+ * ルート自身がリンクであることは利用者の選択なので対象外。
+ */
+function assertNoSymlink(rootDir: string, target: string, file: string): void {
+  const root = resolve(rootDir);
+  let current = root;
+  for (const segment of relative(root, target).split(sep)) {
+    current = resolve(current, segment);
+    const stat = lstatSync(current, { throwIfNoEntry: false });
+    if (stat === undefined) return; // ここから先はまだ存在しない
+    if (stat.isSymbolicLink()) {
+      throw new Error(
+        `refusing to touch '${file}': '${relative(root, current)}' is a symbolic link`,
+      );
+    }
   }
 }
 
@@ -59,14 +97,23 @@ export function writeAtomically(rootDir: string, writes: readonly PendingWrite[]
 function stage(rootDir: string, writes: readonly PendingWrite[]): Staged[] {
   const staged: Staged[] = [];
   try {
-    for (const w of writes) {
+    // 1 バイトも書く前に全件を検証する。途中の拒否で先行分の書き込みを残さないため
+    const targets = writes.map((w) => {
       const final = projectPath(rootDir, w.file);
-      mkdirSync(dirname(final), { recursive: true });
-      // 巻き戻し用に元の中身を先に控える(バイナリでも壊さないよう Buffer で持つ)
-      const before = existsSync(final) ? readFileSync(final) : undefined;
       const tmp = `${final}${TMP_SUFFIX}`;
-      writeFileSync(tmp, w.content);
-      staged.push({ tmp, final, before });
+      assertNoSymlink(rootDir, final, w.file);
+      assertNoSymlink(rootDir, tmp, w.file);
+      return { final, tmp, content: w.content };
+    });
+    for (const t of targets) {
+      mkdirSync(dirname(t.final), { recursive: true });
+      // 巻き戻し用に元の中身を先に控える(バイナリでも壊さないよう Buffer で持つ)
+      const before = existsSync(t.final) ? readFileSync(t.final) : undefined;
+      // 前回の中断で残った tmp は捨てる。排他作成(wx)なので、検証後に差し込まれた
+      // リンクや別ファイルを辿って書くことはない
+      rmSync(t.tmp, { force: true });
+      writeFileSync(t.tmp, t.content, { flag: "wx" });
+      staged.push({ tmp: t.tmp, final: t.final, before });
     }
     return staged;
   } catch (e) {
