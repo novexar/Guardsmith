@@ -121,6 +121,65 @@ describe("policy の単一 path フィールドは root 相対のみ", () => {
   });
 });
 
+describe("走査結果は root の外を返さない(スキーマをすり抜ける形の保険)", () => {
+  it("ブレースで包んだ絶対パスは読まれない", async () => {
+    const root = tempDir("gs-rg-root");
+    const outside = tempDir("gs-rg-outside");
+    write(outside, "secret.txt", "a\nb\nc\n");
+    write(root, "ok.txt", "a\n");
+    const abs = join(outside, "secret.txt").replaceAll("\\", "/");
+    const policy = PolicySchema.parse(
+      policyWith({ check: "max-lines", with: { path: `{${abs},ok.txt}`, limit: 2 } }),
+    );
+    const result = await runLint(policy, root);
+    expect(result.findings).toEqual([]);
+  });
+
+  it.skipIf(!CAN_LINK)("content-match はリンク経由で root の外にある実体を読まない", async () => {
+    const root = tempDir("gs-rg-root");
+    const outside = tempDir("gs-rg-outside");
+    write(outside, "secret.md", "FORBIDDEN-WORD");
+    write(root, "docs/ok.md", "fine");
+    symlinkSync(outside, join(root, "link"), "junction");
+    const policy = PolicySchema.parse(
+      policyWith({
+        check: "content-match",
+        with: { path: "**/*.md", must_not: ["FORBIDDEN-WORD"] },
+      }),
+    );
+    const result = await runLint(policy, root);
+    expect(result.findings).toEqual([]);
+  });
+
+  it.skipIf(!CAN_LINK)("root の中に留まるリンクは従来どおり対象になる", async () => {
+    const root = tempDir("gs-rg-root");
+    write(root, "docs/real.md", "FORBIDDEN-WORD");
+    symlinkSync(join(root, "docs"), join(root, "link"), "junction");
+    const policy = PolicySchema.parse(
+      policyWith({
+        check: "content-match",
+        with: { path: "link/*.md", must_not: ["FORBIDDEN-WORD"] },
+      }),
+    );
+    const result = await runLint(policy, root);
+    expect(result.findings.map((f) => f.file)).toEqual(["link/real.md"]);
+  });
+
+  it("`..` で始まる名前のディレクトリは root の中として扱う", async () => {
+    const root = tempDir("gs-rg-root");
+    write(root, "..data/settings.json", JSON.stringify({ a: 1 }));
+    const policy = PolicySchema.parse(
+      policyWith({
+        check: "json-path",
+        with: { path: "..data/settings.json", assert: [{ query: "$.a", op: "eq", value: 2 }] },
+      }),
+    );
+    const result = await runLint(policy, root);
+    expect(result.findings).toHaveLength(1);
+    expect(result.findings[0].severity).toBe("error");
+  });
+});
+
 /* ---------- リモート層 ---------- */
 
 async function makeTarball(buildContents: (dir: string) => void): Promise<Buffer> {

@@ -37,8 +37,8 @@
  *   - ネストした .gitignore の探索自体もルート .gitignore 由来の枝刈りパターンで行う。
  *     git も除外済みディレクトリには降りず、その配下の .gitignore を読まないため挙動は一致する。
  */
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { isAbsolute, join, relative, sep } from "node:path";
 import fg from "fast-glob";
 import ignoreFactory from "ignore";
 import micromatch from "micromatch";
@@ -128,7 +128,34 @@ export async function globFiles(
     ignore: [...scope.fgIgnore],
     ...(options.onlyFiles === undefined ? {} : { onlyFiles: options.onlyFiles }),
   });
-  return hits.filter((p) => !scope.isIgnored(p));
+  const inside = createRootGuard(scope.root);
+  return hits.filter((p) => inside(p) && !scope.isIgnored(p));
+}
+
+/**
+ * root 相対パスが「文字列上も実体としても」root の配下にあるかを判定する関数を作る。
+ *
+ * スキーマは `..` や絶対パスのパターンを落とすが、`{/etc/passwd,x}` のようなブレース展開や、
+ * ツリー内のリンクは文字列検査をすり抜ける。policy は remote extends から継承されうるので、
+ * 走査結果の側でも root の外を指すものを必ず捨てる(lint の読み取りと sync の書き込みの両方に効く)。
+ */
+export function createRootGuard(root: string): (relPath: string) => boolean {
+  let realRoot: string | undefined;
+  return (relPath) => {
+    if (isAbsolute(relPath) || escapes(relPath)) return false;
+    try {
+      realRoot ??= realpathSync(root);
+      const rel = relative(realRoot, realpathSync(join(root, relPath)));
+      return !isAbsolute(rel) && !escapes(rel);
+    } catch {
+      return false; // 実体を確かめられないもの(壊れたリンク等)は対象にしない
+    }
+  };
+}
+
+/** 相対パスが親ディレクトリへ出るか(`..foo` という名前は出ない) */
+function escapes(rel: string): boolean {
+  return rel === ".." || rel.startsWith("../") || rel.startsWith(`..${sep}`);
 }
 
 /* ---------- .gitignore の収集 ---------- */

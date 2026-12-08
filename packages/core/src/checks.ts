@@ -2,11 +2,10 @@
  * aidev-guard checks v0.1 — 残り5種の実装
  * file-absent / max-lines / frontmatter / json-path / drift
  */
-import { readFileSync, existsSync, realpathSync } from "node:fs";
-import { isAbsolute, relative } from "node:path";
+import { readFileSync, existsSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 import { JSONPath } from "jsonpath-plus";
-import { globFiles, type GlobScope } from "./glob.js";
+import { createRootGuard, globFiles, type GlobScope } from "./glob.js";
 import type { Rule } from "./schema.js";
 import type { Finding } from "./lint.js";
 
@@ -136,8 +135,7 @@ export async function checkJsonPath(
   }
   // スキーマは `..` と絶対パスを落とすが、ツリー内のリンクは文字列では分からない。
   // 実体が root の外にあるファイルは読まない(値がレポートに載るため)
-  const rel = relative(realpathSync(root), realpathSync(path));
-  if (rel.startsWith("..") || isAbsolute(rel)) {
+  if (!createRootGuard(root)(rule.with.path)) {
     findings.push({
       ruleId: rule.id,
       severity: "info",

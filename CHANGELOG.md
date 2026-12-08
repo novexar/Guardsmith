@@ -16,8 +16,9 @@ workspace, and the v0.8.0 setup instructions are corrected.
   layer inherited through `extends` could make `guard lint` read a file outside the lint
   root, and `json-path` put its values into the report. Every path pattern (`path` and
   `paths`) now rejects `..` segments and absolute, drive-letter, UNC and `~` forms, and
-  `json-path` does not read a file whose real location is outside the root (reached through
-  a link)
+  file listings drop anything that is, or really lives, outside the root — so a
+  brace-wrapped absolute pattern or a link inside the tree is not read either. A pattern may
+  no longer start with `` or `~`
 - **A remote policy layer can no longer name a local drift source.** A layer loaded through
   `extends: github:...` could declare `source: file:<dir>`, and `guard sync --write` then
   copied files from that directory on the operator's machine (including `.git`) into the

@@ -102,7 +102,8 @@ describe("実行時: root 外のパスへは書き込まない", () => {
         },
       ],
     };
-    await expect(planSync(policy, esc.root)).rejects.toThrow(/outside the project root/);
+    // 走査の段階で root 外のヒットは捨てられ、計画に載らない
+    await expect(planSync(policy, esc.root)).resolves.toMatchObject({ actions: [] });
     expect(readFileSync(esc.outside, "utf8")).toBe("触ってはいけない\n");
 
     // 計画を偽造して適用だけ呼んでも書けない
@@ -130,7 +131,7 @@ describe("実行時: root 外のパスへは書き込まない", () => {
       baseTag: "v0.6.0",
       headTag: "v0.7.0",
     };
-    await expect(planSync3([source], esc.root, vars)).rejects.toThrow(/outside the project root/);
+    await expect(planSync3([source], esc.root, vars)).resolves.toMatchObject({ actions: [] });
     expect(readFileSync(esc.outside, "utf8")).toBe("触ってはいけない\n");
 
     expect(() =>
