@@ -5,3 +5,7 @@ coverage/
 dist/
 pnpm-lock.yaml
 release/
+# サードパーティのスキル(Cloudflare security-audit。コミット SHA 固定で取り込んだ原本を整形しない)
+.claude/skills/security-audit/
+# ナレッジグラフ(Understand-Anything の生成物)
+.ua/
