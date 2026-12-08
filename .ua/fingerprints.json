@@ -1,0 +1,7092 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "b0f4b8c5a8d876dc40e15e27e6e3b188bbcb899a",
+  "generatedAt": "2026-12-08T05:35:42.521Z",
+  "files": {
+    ".claude/settings.json": {
+      "filePath": ".claude/settings.json",
+      "contentHash": "9694315106cb53eacf37baf5d2d1049ac53921b8f883caa120b8df2f260f91ed",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/AI-AND-LLM.md": {
+      "filePath": ".claude/skills/security-audit/AI-AND-LLM.md",
+      "contentHash": "7335a95c43554eadefcf03ece639291bb0e038c398a179299e3887ffe06bd2ef",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 84,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/ATTACK-CLASSES.md": {
+      "filePath": ".claude/skills/security-audit/ATTACK-CLASSES.md",
+      "contentHash": "3ee4f00c6e8c9dcf6dd02dd5ac2a4ceb322e2085f3e9fbe79cf0c6330bc7ef83",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 131,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/CLIENT-SIDE.md": {
+      "filePath": ".claude/skills/security-audit/CLIENT-SIDE.md",
+      "contentHash": "613f6b98f86083e045525c5b60154ffdab122bac35f1e05eb17488e6e453370c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 84,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/CLOUD-AND-DEPLOYMENT.md": {
+      "filePath": ".claude/skills/security-audit/CLOUD-AND-DEPLOYMENT.md",
+      "contentHash": "3c80f3088be22345e07b057c056d6ed99fe2b0304f794398964f7ccd5a496ca3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 87,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md": {
+      "filePath": ".claude/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+      "contentHash": "307dcb3e24d292715c4a041190e7bb135646a37eb6187619ae01d000a634a4ad",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 85,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md": {
+      "filePath": ".claude/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+      "contentHash": "58eae8ee0ca6a46611c501ec5a3ab47fdff88dd7db0d8d74789bbf8bb19d8cb2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 90,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/HUNTING.md": {
+      "filePath": ".claude/skills/security-audit/HUNTING.md",
+      "contentHash": "71c121decea1322c47c718f6e110f1a892980bb4266bd7ac55ef043a213ade09",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 252,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/MEMORY-SAFETY-AND-BINARY.md": {
+      "filePath": ".claude/skills/security-audit/MEMORY-SAFETY-AND-BINARY.md",
+      "contentHash": "7c8b0dccfb35315cca2455509674d49632b2fe37e1f3aac16c1a496a7e9924a7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 102,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md": {
+      "filePath": ".claude/skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md",
+      "contentHash": "8b73816fa5b3697c9c40977f0c836b40f01d6e81929ff2720fe83ce089e9a619",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 82,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/RECONNAISSANCE.md": {
+      "filePath": ".claude/skills/security-audit/RECONNAISSANCE.md",
+      "contentHash": "02ca887aca84de8ae137f1891bd2f0a54f28d3fa6da92a27f54734382b3381a2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 157,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md": {
+      "filePath": ".claude/skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+      "contentHash": "4326fab5c92a0b4c420a70196254040105cd794026562130b59bf1a6db3e4baa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 79,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/SKILL.md": {
+      "filePath": ".claude/skills/security-audit/SKILL.md",
+      "contentHash": "5e3e96a1e438d8f35fef0a1e38f02d4f00e2bdf910401b7dfe00e6779c6dac85",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 193,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md": {
+      "filePath": ".claude/skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md",
+      "contentHash": "f372e919940e335468ba1ae09f99026c3986a345f7fe26f8068f132e199f52a5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 74,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/VALIDATION-AND-REPORTING.md": {
+      "filePath": ".claude/skills/security-audit/VALIDATION-AND-REPORTING.md",
+      "contentHash": "b892470cb89bb31f33403e050d4bdfbe2cdaef940ade1496fa65e32b2e129449",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 187,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/WEB-PROTOCOL-AND-AUTH.md": {
+      "filePath": ".claude/skills/security-audit/WEB-PROTOCOL-AND-AUTH.md",
+      "contentHash": "4f3066dffa23c5635859187be9b96c32f2aff29a688186b91ff0c63e47d62b5c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 106,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/report-schema.json": {
+      "filePath": ".claude/skills/security-audit/report-schema.json",
+      "contentHash": "6575c9de4a62255699ea052ebf9a49ebfb373a32891bcd89af6f55cc84b35519",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 462,
+      "hasStructuralAnalysis": false
+    },
+    ".claude/skills/security-audit/validate-coverage-ledger.cjs": {
+      "filePath": ".claude/skills/security-audit/validate-coverage-ledger.cjs",
+      "contentHash": "2eb280bd2e33c002916f86db9b29f9edfedb6454e5db973c766290465b868ac8",
+      "functions": [
+        {
+          "name": "hasOwn",
+          "params": [
+            "value",
+            "key"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "escapeUnsafeDiagnosticCharacters",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "safeQuote",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "createErrorList",
+          "params": [],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "isObject",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "preflightJsonText",
+          "params": [
+            "contents"
+          ],
+          "exported": false,
+          "lineCount": 135
+        },
+        {
+          "name": "preflightDocument",
+          "params": [
+            "root"
+          ],
+          "exported": false,
+          "lineCount": 43
+        },
+        {
+          "name": "hasValidUnicodeScalarValues",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "hasVisibleProse",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "isVisibleText",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "isCanonicalRef",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "encodeCanonicalRef",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "canonicalCoverageId",
+          "params": [
+            "refs"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "isSafeRelativePath",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "isSafeAgentId",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "isOwnedArtifactPath",
+          "params": [
+            "value",
+            "agentId"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "validateStringArray",
+          "params": [
+            "value",
+            "location",
+            "errors"
+          ],
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "validateChecks",
+          "params": [
+            "value",
+            "location",
+            "errors"
+          ],
+          "exported": false,
+          "lineCount": 31
+        },
+        {
+          "name": "validateReviewedPathOwnership",
+          "params": [
+            "unit",
+            "base",
+            "errors"
+          ],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "validateExcludedBlocks",
+          "params": [
+            "value",
+            "location",
+            "errors"
+          ],
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "semanticKey",
+          "params": [
+            "unit"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "hasValidSemanticFields",
+          "params": [
+            "unit"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "requireEmptyArray",
+          "params": [
+            "unit",
+            "field",
+            "base",
+            "errors"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "requireNonemptyArray",
+          "params": [
+            "unit",
+            "field",
+            "base",
+            "errors"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "validateStateInvariants",
+          "params": [
+            "unit",
+            "base",
+            "errors"
+          ],
+          "exported": false,
+          "lineCount": 49
+        },
+        {
+          "name": "validateAttempts",
+          "params": [
+            "value",
+            "unit",
+            "base",
+            "errors"
+          ],
+          "exported": false,
+          "lineCount": 77
+        },
+        {
+          "name": "collectUnitErrors",
+          "params": [
+            "unit",
+            "index"
+          ],
+          "exported": false,
+          "lineCount": 74
+        },
+        {
+          "name": "readFileWithinLimit",
+          "params": [
+            "file"
+          ],
+          "exported": false,
+          "lineCount": 39
+        },
+        {
+          "name": "validateDocument",
+          "params": [
+            "ledger"
+          ],
+          "exported": false,
+          "lineCount": 46
+        },
+        {
+          "name": "run",
+          "params": [
+            "file"
+          ],
+          "exported": false,
+          "lineCount": 46
+        }
+      ],
+      "classes": [
+        {
+          "name": "JsonStructureError",
+          "methods": [],
+          "properties": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "SafeInputError",
+          "methods": [],
+          "properties": [],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "imports": [],
+      "exports": [],
+      "totalLines": 873,
+      "hasStructuralAnalysis": true
+    },
+    ".claude/skills/security-audit/validate-coverage-ledger.test.cjs": {
+      "filePath": ".claude/skills/security-audit/validate-coverage-ledger.test.cjs",
+      "contentHash": "cfb9df26b03469a4279a70e7664a2a5434dd6f8c2c204e91f9b0aeb9dd71e648",
+      "functions": [
+        {
+          "name": "unit",
+          "params": [],
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "errorsFor",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "runCli",
+          "params": [
+            "contents"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "cliOutput",
+          "params": [
+            "result"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "assertNoInjectedControlBytes",
+          "params": [
+            "output"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "sourceCheck",
+          "params": [],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "localCheck",
+          "params": [],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "archivedAttempt",
+          "params": [],
+          "exported": false,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 741,
+      "hasStructuralAnalysis": true
+    },
+    ".claude/skills/security-audit/validate-findings.cjs": {
+      "filePath": ".claude/skills/security-audit/validate-findings.cjs",
+      "contentHash": "e85f232e36bfac0f866f244da50376692d6b45c690beadcb00608b0e6c8b5283",
+      "functions": [
+        {
+          "name": "hasOwn",
+          "params": [
+            "value",
+            "key"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "escapeUnsafeDiagnosticCharacters",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "safeQuote",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "propertyPath",
+          "params": [
+            "base",
+            "key"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "createErrorList",
+          "params": [],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "typeOf",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "deepEqual",
+          "params": [
+            "left",
+            "right"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "codePointLength",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "hasValidUnicodeScalarValues",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "hasVisibleProse",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "canonicalKey",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 46
+        },
+        {
+          "name": "collectDataLimitErrors",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 39
+        },
+        {
+          "name": "collectSchemaErrors",
+          "params": [
+            "schema"
+          ],
+          "exported": false,
+          "lineCount": 102
+        },
+        {
+          "name": "findDiscriminator",
+          "params": [
+            "schema"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "validate",
+          "params": [
+            "value",
+            "schema",
+            "p",
+            "errors"
+          ],
+          "exported": false,
+          "lineCount": 99
+        },
+        {
+          "name": "collectUnchecked",
+          "params": [
+            "value",
+            "schema",
+            "p"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "collect",
+          "params": [
+            "value",
+            "schema"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "isSafeRelativeSourcePath",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "collectFindingSemanticErrors",
+          "params": [
+            "findings"
+          ],
+          "exported": false,
+          "lineCount": 99
+        },
+        {
+          "name": "validateDocument",
+          "params": [
+            "findings",
+            "schema"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "loadSchema",
+          "params": [
+            "schemaPath"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "readFileWithinLimit",
+          "params": [
+            "file"
+          ],
+          "exported": false,
+          "lineCount": 46
+        },
+        {
+          "name": "enforceJsonTextLimits",
+          "params": [
+            "contents"
+          ],
+          "exported": false,
+          "lineCount": 51
+        },
+        {
+          "name": "run",
+          "params": [
+            "file"
+          ],
+          "exported": false,
+          "lineCount": 55
+        }
+      ],
+      "classes": [
+        {
+          "name": "JsonStructureError",
+          "methods": [],
+          "properties": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "SafeInputError",
+          "methods": [],
+          "properties": [],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "imports": [],
+      "exports": [],
+      "totalLines": 774,
+      "hasStructuralAnalysis": true
+    },
+    ".claude/skills/security-audit/validate-findings.test.cjs": {
+      "filePath": ".claude/skills/security-audit/validate-findings.test.cjs",
+      "contentHash": "b92001117a92c4161d43777a0ba2fa182a8a4d97f2304cc8c0cee5331497b73b",
+      "functions": [
+        {
+          "name": "source",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "evidence",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "confirmed",
+          "params": [],
+          "exported": false,
+          "lineCount": 26
+        },
+        {
+          "name": "needsValidation",
+          "params": [],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "rejected",
+          "params": [],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "errorsFor",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "runCli",
+          "params": [
+            "contents"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "cliOutput",
+          "params": [
+            "result"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "assertNoInjectedControlBytes",
+          "params": [
+            "output"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "producerShapedFindings",
+          "params": [],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "rejectMutation",
+          "params": [
+            "factory",
+            "mutate"
+          ],
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 653,
+      "hasStructuralAnalysis": true
+    },
+    ".dockerignore": {
+      "filePath": ".dockerignore",
+      "contentHash": "aa9b009079f7e4de6e1f610fec25740b42ea12f63e25ac4434c8adbebb484414",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    ".gitattributes": {
+      "filePath": ".gitattributes",
+      "contentHash": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    ".github/ISSUE_TEMPLATE/bug_report.md": {
+      "filePath": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "contentHash": "0bbb89d84682b511d4729314ed3cca93ea562254204ce23df29415ae9322128a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    ".github/ISSUE_TEMPLATE/feature_request.md": {
+      "filePath": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "contentHash": "d0baec93862281d06d83f0a4103aa651bd93d0b4b0e855a963ba33a1edb4199e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "712e8b2051917d33e06a316f6dad8fb65e5e263fce95f28c318d92df9de2fcaf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": false
+    },
+    ".prettierignore": {
+      "filePath": ".prettierignore",
+      "contentHash": "9a1c3da0a43189c00a2bec7851729f7b71ade6c00852c72e0eee64454d2aab8e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    ".prettierrc.json": {
+      "filePath": ".prettierrc.json",
+      "contentHash": "6b380994ae171521d31a3e92447de7e80a8cfdff7ced1e4787a26ce98dcfe6ae",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/config.json": {
+      "filePath": ".ua/config.json",
+      "contentHash": "4ee27f3804d35dccd88ac9c2ca3b8ba318a4ede1846b936649ff34cc8c7f28ad",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "CHANGELOG.ja.md": {
+      "filePath": "CHANGELOG.ja.md",
+      "contentHash": "cbe632b3283da4cf421f200a8cccf80db01226fc38af5edd27ac1c9736308f56",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 404,
+      "hasStructuralAnalysis": false
+    },
+    "CHANGELOG.md": {
+      "filePath": "CHANGELOG.md",
+      "contentHash": "2756c215098be572ed2e406673e3f4dde0515516c71ab4cdadf08a04f5cc562c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 459,
+      "hasStructuralAnalysis": false
+    },
+    "CLAUDE.md": {
+      "filePath": "CLAUDE.md",
+      "contentHash": "e837b180aef7456ec9ee15920e97135221c90680a21d00a4e96b4ffc5f05cafc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": false
+    },
+    "CONTRIBUTING.ja.md": {
+      "filePath": "CONTRIBUTING.ja.md",
+      "contentHash": "d730dbeb1e567ffc003a2f0fe9580025c758b16d554b234c6fb40a107dca2648",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": false
+    },
+    "CONTRIBUTING.md": {
+      "filePath": "CONTRIBUTING.md",
+      "contentHash": "577a5207756487711f3b1cd652827ef8d1ece0ae1a60117161a3a4bd567f4066",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 56,
+      "hasStructuralAnalysis": false
+    },
+    "Makefile": {
+      "filePath": "Makefile",
+      "contentHash": "4316d0d403ecf5659f4709e4ab27f3abd858e2e9af24f07c98e420b1037ae1cd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "README.ja.md": {
+      "filePath": "README.ja.md",
+      "contentHash": "00411c9004355e38f90ef74fb6ed54e24a3f457bcc1b072c56b702485f7e6af6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 344,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "065cb3ff0f5116bb7a9c0f00ddd6d23e8cbce6bbe98740210b8f940023eb8cfd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 356,
+      "hasStructuralAnalysis": false
+    },
+    "SECURITY.ja.md": {
+      "filePath": "SECURITY.ja.md",
+      "contentHash": "c1c4762281356ac8f7e87ccc62cb25289150d97e7b3fa34df14c2d7164111d0f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": false
+    },
+    "SECURITY.md": {
+      "filePath": "SECURITY.md",
+      "contentHash": "998097a5a8fe1ecece971ea3dc41a28ef1199035439ccc00e5124aa562cce501",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": false
+    },
+    "action.yml": {
+      "filePath": "action.yml",
+      "contentHash": "99bdf391b5525a39958a5ea256397bd7bea30472f203b4bccb7e861dd87956d4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 155,
+      "hasStructuralAnalysis": false
+    },
+    "docker/ci/Dockerfile": {
+      "filePath": "docker/ci/Dockerfile",
+      "contentHash": "de0962f4360e779704322d62784b9670f184f9913d6689df43d45f8fcc5a23a8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "docker/ci/run-ci.sh": {
+      "filePath": "docker/ci/run-ci.sh",
+      "contentHash": "0eda60b6caba8798281d1315824e6922112beecc116c22f7a2152ed73ec7da83",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 101,
+      "hasStructuralAnalysis": false
+    },
+    "docs/LAYERING.ja.md": {
+      "filePath": "docs/LAYERING.ja.md",
+      "contentHash": "3cbc147d48978bea5390ea338180789236d8d6899f9c34a00f4bb929f865788f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 125,
+      "hasStructuralAnalysis": false
+    },
+    "docs/LAYERING.md": {
+      "filePath": "docs/LAYERING.md",
+      "contentHash": "296ed44361cc463813e45276dbd49ec41df05305966c679c600d6b0a33dcf746",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 137,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.5.0.ja.md": {
+      "filePath": "docs/migration/v0.5.0.ja.md",
+      "contentHash": "4a5ff20f7f7158d13ae82a9c53d6c9f03affd5f70f2e7a97cabe1723f45fe579",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 115,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.5.0.md": {
+      "filePath": "docs/migration/v0.5.0.md",
+      "contentHash": "5f499b3287587917a791b4a0a3209ac26e1dec9823f2928ce9d6c1701a1bde08",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 130,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.5.1.ja.md": {
+      "filePath": "docs/migration/v0.5.1.ja.md",
+      "contentHash": "b081ef3990f34101d6af14e52248303c68b2a22a0c7e1bdff02373d001a51e69",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.5.1.md": {
+      "filePath": "docs/migration/v0.5.1.md",
+      "contentHash": "2c593c5a29be986e0ec1b6630e8a2c6906c62094dbfe088415238c8bc2cacc7e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 42,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.5.2.ja.md": {
+      "filePath": "docs/migration/v0.5.2.ja.md",
+      "contentHash": "f9d6d281739a36d468ab79b69d89dc665d8dcab46a98d0586aedecfdc5a90bba",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 121,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.5.2.md": {
+      "filePath": "docs/migration/v0.5.2.md",
+      "contentHash": "01bb8098779d827eb97670660238c5ae102e83547b4720b5efbcfe240b7563e8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 127,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.6.0.ja.md": {
+      "filePath": "docs/migration/v0.6.0.ja.md",
+      "contentHash": "1491425085ec41238db5adbb8fe97da048236a28270f5dcb6096c624b067e2ad",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 192,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.6.0.md": {
+      "filePath": "docs/migration/v0.6.0.md",
+      "contentHash": "6555af6468398ec2a5eb51b4eea9abbe5b5b8c51124e73eb3e6848e605c3b0b5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 208,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.7.0.ja.md": {
+      "filePath": "docs/migration/v0.7.0.ja.md",
+      "contentHash": "4c982ddd58e43f1b499b910998c4a2afc86ab11ee401b98b222cb48efaea68c0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 227,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.7.0.md": {
+      "filePath": "docs/migration/v0.7.0.md",
+      "contentHash": "d9c0a416bc9a09b02b386ca95172bc904b9c0efa08b3cdeac080859f9d2da157",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 241,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.7.1.ja.md": {
+      "filePath": "docs/migration/v0.7.1.ja.md",
+      "contentHash": "7ffa0a0aa28290116c803fa95aedb01f68a2761bc2872efc52804beaf7340b46",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 44,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.7.1.md": {
+      "filePath": "docs/migration/v0.7.1.md",
+      "contentHash": "525b31f0a752c6202e8e51309e381690f6f00a61dca5864a30ead38cdd6cda0f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.7.2.ja.md": {
+      "filePath": "docs/migration/v0.7.2.ja.md",
+      "contentHash": "5d80de700d49a88cfc4864d8adb491636d4d06949ff1c1a52e5a90b4b79afe4b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 51,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.7.2.md": {
+      "filePath": "docs/migration/v0.7.2.md",
+      "contentHash": "01d57181922a949ffada0468b58ea5b6661ba3408b719094386e2a30a09bd6a2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.8.0.ja.md": {
+      "filePath": "docs/migration/v0.8.0.ja.md",
+      "contentHash": "1e98973b780dcba5c7ed4c40f8b3c1dceee7ebcf30251f29b90e83e13d0d0e3d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 146,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.8.0.md": {
+      "filePath": "docs/migration/v0.8.0.md",
+      "contentHash": "48689353a1ef228d65f9ba89bc7ff1cf1347cca30f1e78244a0442f5779c6f2d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 156,
+      "hasStructuralAnalysis": false
+    },
+    "eslint.config.js": {
+      "filePath": "eslint.config.js",
+      "contentHash": "d6e62807fcfcb0fe42a29bcffe1682aa2c5fd0e37bc35a8210151e2c8e82ff21",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@eslint/js",
+          "specifiers": [
+            "js"
+          ]
+        },
+        {
+          "source": "typescript-eslint",
+          "specifiers": [
+            "tseslint"
+          ]
+        },
+        {
+          "source": "eslint-config-prettier",
+          "specifiers": [
+            "prettier"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "guard.policy.yaml": {
+      "filePath": "guard.policy.yaml",
+      "contentHash": "f701ce54416cfb8d600e8dbe8ae63e894fab271254304b40638f1775de75250e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "package.json": {
+      "filePath": "package.json",
+      "contentHash": "827e314547a3877876541e0e69179283858f7f96793a915c37a26c0a6b2c457a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "packages/cli/README.ja.md": {
+      "filePath": "packages/cli/README.ja.md",
+      "contentHash": "164cdc00c776b598e60b82d654117e69df3523f4306f6a33ccd63b95b684af9b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 153,
+      "hasStructuralAnalysis": false
+    },
+    "packages/cli/README.md": {
+      "filePath": "packages/cli/README.md",
+      "contentHash": "5ceb8387cdfe310bfc39ddfa8faebe62a5643e73f1a501beed6135c254137353",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 156,
+      "hasStructuralAnalysis": false
+    },
+    "packages/cli/bin/guard.js": {
+      "filePath": "packages/cli/bin/guard.js",
+      "contentHash": "a03f22f1df2c4a9d218ac5df2e7ccf3efeebb5b4da9c575fec08f66510de4379",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@guardsmith/core/cli",
+          "specifiers": [
+            "runCli"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "packages/cli/package.json": {
+      "filePath": "packages/cli/package.json",
+      "contentHash": "f7dfbf557d554ef7917f3d119b75ba56dcfa3994b77e014a77e1e96f90b8723a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": false
+    },
+    "packages/core/README.ja.md": {
+      "filePath": "packages/core/README.ja.md",
+      "contentHash": "1581b20450db8256903e4a0a675f9388c151e3335891f3e9601888e794dde81f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 96,
+      "hasStructuralAnalysis": false
+    },
+    "packages/core/README.md": {
+      "filePath": "packages/core/README.md",
+      "contentHash": "dc0da36d700b890595f8155a404c2ff3d622428b5dd48c2d8a1c20ff58243581",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 98,
+      "hasStructuralAnalysis": false
+    },
+    "packages/core/package.json": {
+      "filePath": "packages/core/package.json",
+      "contentHash": "ceca5dc064fd5579c8bba3afd3675c2a4e0c20c9ed43cbf17a139d8798c0bf2a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": false
+    },
+    "packages/core/scripts/copy-assets.mjs": {
+      "filePath": "packages/core/scripts/copy-assets.mjs",
+      "contentHash": "de2a3fff02da320cbf928d4b381ccd25cdb7f4c0fc9702fc05e5b1de3cf627e1",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "cpSync",
+            "existsSync",
+            "renameSync",
+            "rmSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname",
+            "resolve"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/atomic.ts": {
+      "filePath": "packages/core/src/atomic.ts",
+      "contentHash": "1fab20f9474c43600756dc1349880b7426fc037a9e7275e4d33ea64b569dc49d",
+      "functions": [
+        {
+          "name": "projectPath",
+          "params": [
+            "rootDir",
+            "file"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "writeAtomically",
+          "params": [
+            "rootDir",
+            "writes"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "stage",
+          "params": [
+            "rootDir",
+            "writes"
+          ],
+          "returnType": "Staged[]",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "rollback",
+          "params": [
+            "staged",
+            "done"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "discard",
+          "params": [
+            "staged"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "mkdirSync",
+            "readFileSync",
+            "renameSync",
+            "rmSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname"
+          ]
+        },
+        {
+          "source": "./remote.js",
+          "specifiers": [
+            "containedJoin"
+          ]
+        }
+      ],
+      "exports": [
+        "TMP_SUFFIX",
+        "projectPath",
+        "writeAtomically"
+      ],
+      "totalLines": 103,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/bump.ts": {
+      "filePath": "packages/core/src/bump.ts",
+      "contentHash": "53e03b206a0fbe5e607d4379aad8ef5396eaec5f5763f2bd5e3479ea14094801",
+      "functions": [
+        {
+          "name": "rewriteExtendsTag",
+          "params": [
+            "yamlText",
+            "owner",
+            "repo",
+            "tag"
+          ],
+          "returnType": "RewriteResult",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "runBump",
+          "params": [
+            "opts"
+          ],
+          "returnType": "Promise<number>",
+          "exported": true,
+          "lineCount": 140
+        },
+        {
+          "name": "reportDryRun",
+          "params": [
+            "plan",
+            "sectionPlan",
+            "ref"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "lineAt",
+          "params": [
+            "text",
+            "offset"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "escapeRegExp",
+          "params": [
+            "text"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "./resolver.js",
+          "specifiers": [
+            "buildDrift3Sources",
+            "Drift3PolicyError",
+            "loadPolicyWithMeta"
+          ]
+        },
+        {
+          "source": "./atomic.js",
+          "specifiers": [
+            "writeAtomically"
+          ]
+        },
+        {
+          "source": "./sync.js",
+          "specifiers": [
+            "formatPlan",
+            "planSync",
+            "syncWrites",
+            "SyncPlan"
+          ]
+        },
+        {
+          "source": "./sync3.js",
+          "specifiers": [
+            "applySync3",
+            "formatDowngrade",
+            "formatSync3Plan",
+            "planSync3",
+            "sync3Writes",
+            "varsBlockingWrite",
+            "Sync3Plan"
+          ]
+        },
+        {
+          "source": "./vars.js",
+          "specifiers": [
+            "loadVars",
+            "TAG_RE",
+            "VARS_FILENAME"
+          ]
+        },
+        {
+          "source": "./remote.js",
+          "specifiers": [
+            "RemoteOptions"
+          ]
+        }
+      ],
+      "exports": [
+        "rewriteExtendsTag",
+        "runBump"
+      ],
+      "totalLines": 269,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/checks.ts": {
+      "filePath": "packages/core/src/checks.ts",
+      "contentHash": "fc7d0fc205cc0d20e728ee88dc27ab7d55e1be0691bb76369867e4a30288c657",
+      "functions": [
+        {
+          "name": "checkFileAbsent",
+          "params": [
+            "rule",
+            "scope"
+          ],
+          "returnType": "Promise<Finding[]>",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "checkMaxLines",
+          "params": [
+            "rule",
+            "root",
+            "scope"
+          ],
+          "returnType": "Promise<Finding[]>",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "extractFrontmatter",
+          "params": [
+            "text"
+          ],
+          "returnType": "Record<string, unknown> | null",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "checkFrontmatter",
+          "params": [
+            "rule",
+            "root",
+            "scope"
+          ],
+          "returnType": "Promise<Finding[]>",
+          "exported": true,
+          "lineCount": 42
+        },
+        {
+          "name": "checkJsonPath",
+          "params": [
+            "rule",
+            "root"
+          ],
+          "returnType": "Promise<Finding[]>",
+          "exported": true,
+          "lineCount": 64
+        },
+        {
+          "name": "checkDrift",
+          "params": [
+            "rule",
+            "root",
+            "scope"
+          ],
+          "returnType": "Promise<Finding[]>",
+          "exported": true,
+          "lineCount": 54
+        },
+        {
+          "name": "normalizeEol",
+          "params": [
+            "text"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "splitSections",
+          "params": [
+            "text"
+          ],
+          "returnType": "Map<string, string>",
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readFileSync",
+            "existsSync"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "parseYaml"
+          ]
+        },
+        {
+          "source": "jsonpath-plus",
+          "specifiers": [
+            "JSONPath"
+          ]
+        },
+        {
+          "source": "./glob.js",
+          "specifiers": [
+            "globFiles",
+            "GlobScope"
+          ]
+        },
+        {
+          "source": "./schema.js",
+          "specifiers": [
+            "Rule"
+          ]
+        },
+        {
+          "source": "./lint.js",
+          "specifiers": [
+            "Finding"
+          ]
+        }
+      ],
+      "exports": [
+        "checkFileAbsent",
+        "checkMaxLines",
+        "extractFrontmatter",
+        "checkFrontmatter",
+        "checkJsonPath",
+        "checkDrift",
+        "normalizeEol",
+        "splitSections"
+      ],
+      "totalLines": 272,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/cli.ts": {
+      "filePath": "packages/core/src/cli.ts",
+      "contentHash": "a49d9b63082af96534c25de63762757dd0e1a2014d6d83ed2bc1e961ffdd2414",
+      "functions": [
+        {
+          "name": "main",
+          "params": [
+            "argv"
+          ],
+          "returnType": "Promise<number>",
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "rejectDryRun",
+          "params": [
+            "args"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "init",
+          "params": [],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "parseFlags",
+          "params": [
+            "args",
+            "allowDryRun"
+          ],
+          "returnType": "Flags",
+          "exported": false,
+          "lineCount": 34
+        },
+        {
+          "name": "lint",
+          "params": [
+            "f"
+          ],
+          "returnType": "Promise<number>",
+          "exported": false,
+          "lineCount": 29
+        },
+        {
+          "name": "drift3Context",
+          "params": [
+            "policy",
+            "driftOrigins",
+            "root",
+            "f"
+          ],
+          "returnType": "Promise<Drift3Context | undefined>",
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "warnSkippedDrift3",
+          "params": [
+            "skipped",
+            "repo"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "warnStampMismatch",
+          "params": [
+            "stampTag",
+            "tag"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "sync",
+          "params": [
+            "f"
+          ],
+          "returnType": "Promise<number>",
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "syncThreeWay",
+          "params": [
+            "policy",
+            "driftOrigins",
+            "root",
+            "f",
+            "sections"
+          ],
+          "returnType": "Promise<number>",
+          "exported": false,
+          "lineCount": 58
+        },
+        {
+          "name": "bump",
+          "params": [
+            "args"
+          ],
+          "returnType": "Promise<number>",
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "newProject",
+          "params": [
+            "dir"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 39
+        },
+        {
+          "name": "restoreDotfiles",
+          "params": [
+            "dest"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "explain",
+          "params": [
+            "ruleId"
+          ],
+          "returnType": "Promise<number>",
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "runCli",
+          "params": [],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "cpSync",
+            "existsSync",
+            "readFileSync",
+            "readdirSync",
+            "renameSync",
+            "rmSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join",
+            "resolve"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "pathToFileURL"
+          ]
+        },
+        {
+          "source": "./bump.js",
+          "specifiers": [
+            "runBump"
+          ]
+        },
+        {
+          "source": "./drift3.js",
+          "specifiers": [
+            "Drift3Context"
+          ]
+        },
+        {
+          "source": "./initvars.js",
+          "specifiers": [
+            "runInitVars"
+          ]
+        },
+        {
+          "source": "./lint.js",
+          "specifiers": [
+            "formatConsole",
+            "runLint"
+          ]
+        },
+        {
+          "source": "./paths.js",
+          "specifiers": [
+            "ASSET_ROOT"
+          ]
+        },
+        {
+          "source": "./resolver.js",
+          "specifiers": [
+            "buildDrift3Sources",
+            "Drift3PolicyError",
+            "loadPolicyWithMeta",
+            "toSarif",
+            "SkippedDrift3"
+          ]
+        },
+        {
+          "source": "./sync.js",
+          "specifiers": [
+            "applySync",
+            "formatPlan",
+            "planSync"
+          ]
+        },
+        {
+          "source": "./sync3.js",
+          "specifiers": [
+            "applySync3",
+            "formatDowngrade",
+            "formatSync3Plan",
+            "planSync3",
+            "varsBlockingWrite"
+          ]
+        },
+        {
+          "source": "./vars.js",
+          "specifiers": [
+            "loadVars",
+            "resolveBaseTag",
+            "VARS_FILENAME",
+            "writeVars",
+            "VarsDocument"
+          ]
+        },
+        {
+          "source": "./schema.js",
+          "specifiers": [
+            "PolicyDocument"
+          ]
+        }
+      ],
+      "exports": [
+        "main",
+        "restoreDotfiles",
+        "runCli"
+      ],
+      "totalLines": 502,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/drift3.ts": {
+      "filePath": "packages/core/src/drift3.ts",
+      "contentHash": "8ccec323d9788be33625a6916f03769f7295b2969bcb6b476752573aa2d365a7",
+      "functions": [
+        {
+          "name": "checkDrift3",
+          "params": [
+            "rule",
+            "root",
+            "scope",
+            "ctx"
+          ],
+          "returnType": "Promise<Finding[]>",
+          "exported": true,
+          "lineCount": 51
+        },
+        {
+          "name": "sectionFallback",
+          "params": [
+            "rule",
+            "root",
+            "scope"
+          ],
+          "returnType": "Promise<Finding[]>",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "summarize",
+          "params": [
+            "rule",
+            "plan"
+          ],
+          "returnType": "Finding[]",
+          "exported": false,
+          "lineCount": 45
+        },
+        {
+          "name": "info",
+          "params": [
+            "ruleId",
+            "message"
+          ],
+          "returnType": "Finding",
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./glob.js",
+          "specifiers": [
+            "GlobScope"
+          ]
+        },
+        {
+          "source": "./schema.js",
+          "specifiers": [
+            "Rule"
+          ]
+        },
+        {
+          "source": "./lint.js",
+          "specifiers": [
+            "Finding"
+          ]
+        },
+        {
+          "source": "./checks.js",
+          "specifiers": [
+            "checkDrift"
+          ]
+        },
+        {
+          "source": "./sync3.js",
+          "specifiers": [
+            "planSync3",
+            "Drift3Source",
+            "Sync3Plan"
+          ]
+        },
+        {
+          "source": "./vars.js",
+          "specifiers": [
+            "compareTags",
+            "VARS_FILENAME",
+            "VarsDocument"
+          ]
+        }
+      ],
+      "exports": [
+        "checkDrift3"
+      ],
+      "totalLines": 149,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/glob.ts": {
+      "filePath": "packages/core/src/glob.ts",
+      "contentHash": "493065f564b581718c932d75680f0f67a228283f70ee28d6ce3d86dfceb96928",
+      "functions": [
+        {
+          "name": "createGlobScope",
+          "params": [
+            "root",
+            "options"
+          ],
+          "returnType": "Promise<GlobScope>",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "createIgnoreMatcher",
+          "params": [
+            "files"
+          ],
+          "returnType": "(relPath: string) => boolean",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "baseDepth",
+          "params": [
+            "base"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "globFiles",
+          "params": [
+            "scope",
+            "patterns",
+            "options"
+          ],
+          "returnType": "Promise<string[]>",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "collectNestedGitignoreFiles",
+          "params": [
+            "root",
+            "discoveryIgnore"
+          ],
+          "returnType": "Promise<GitignoreFile[]>",
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "readGitignore",
+          "params": [
+            "path"
+          ],
+          "returnType": "string[]",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "rebaseLine",
+          "params": [
+            "line",
+            "base"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "isAnchored",
+          "params": [
+            "body"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "derivePrunePatterns",
+          "params": [
+            "files"
+          ],
+          "returnType": "string[]",
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "isSelfOrDescendant",
+          "params": [
+            "candidate",
+            "ancestor"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "finalSegment",
+          "params": [
+            "pattern"
+          ],
+          "returnType": "Segment",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "isLiteralSegment",
+          "params": [
+            "seg"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "unescapeGitignore",
+          "params": [
+            "seg"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "segmentsCollide",
+          "params": [
+            "target",
+            "negation"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "toFastGlobIgnore",
+          "params": [
+            "line",
+            "base"
+          ],
+          "returnType": "PrunePattern | null",
+          "exported": false,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "fast-glob",
+          "specifiers": [
+            "fg"
+          ]
+        },
+        {
+          "source": "ignore",
+          "specifiers": [
+            "ignoreFactory"
+          ]
+        },
+        {
+          "source": "micromatch",
+          "specifiers": [
+            "micromatch"
+          ]
+        }
+      ],
+      "exports": [
+        "ALWAYS_IGNORED",
+        "createGlobScope",
+        "createIgnoreMatcher",
+        "globFiles"
+      ],
+      "totalLines": 298,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/import-budget.ts": {
+      "filePath": "packages/core/src/import-budget.ts",
+      "contentHash": "aafddd871cf0d4414a8811856af408cbeb727af8d70df122772dd271f7407753",
+      "functions": [
+        {
+          "name": "isPathShaped",
+          "params": [
+            "ref"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "extractImportRefs",
+          "params": [
+            "text"
+          ],
+          "returnType": "ImportRef[]",
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "isClosingFence",
+          "params": [
+            "marker",
+            "rest",
+            "open"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "collectChunk",
+          "params": [
+            "lines",
+            "startLine",
+            "out"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "refsInLine",
+          "params": [
+            "line"
+          ],
+          "returnType": "string[]",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "blankOut",
+          "params": [
+            "text"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "maskCodeSpans",
+          "params": [
+            "text"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "runLength",
+          "params": [
+            "text",
+            "start"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "findClosingRun",
+          "params": [
+            "text",
+            "from",
+            "n"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "resolveImportRef",
+          "params": [
+            "ref",
+            "fromRel"
+          ],
+          "returnType": "string | null",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "normalizeRelative",
+          "params": [
+            "path"
+          ],
+          "returnType": "string | null",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "canonical",
+          "params": [
+            "abs"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "realRoot",
+          "params": [
+            "root"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "isInsideRoot",
+          "params": [
+            "rootReal",
+            "abs"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "resolveInsideRoot",
+          "params": [
+            "rootReal",
+            "rel"
+          ],
+          "returnType": "Found",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "readTextFile",
+          "params": [
+            "abs"
+          ],
+          "returnType": "string | null",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "info",
+          "params": [
+            "ruleId",
+            "message",
+            "file",
+            "line"
+          ],
+          "returnType": "Finding",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "note",
+          "params": [
+            "w",
+            "message",
+            "file",
+            "line"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "noteUnresolved",
+          "params": [
+            "w",
+            "ref",
+            "where",
+            "file",
+            "line"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "walk",
+          "params": [
+            "w",
+            "fromRel",
+            "body",
+            "depth",
+            "stack"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "visitRef",
+          "params": [
+            "w",
+            "fromRel",
+            "ref",
+            "line",
+            "depth",
+            "stack"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 39
+        },
+        {
+          "name": "checkImportBudget",
+          "params": [
+            "rule",
+            "root",
+            "scope"
+          ],
+          "returnType": "Promise<Finding[]>",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "measureEntry",
+          "params": [
+            "rule",
+            "rootReal",
+            "entry"
+          ],
+          "returnType": "Finding[]",
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "buildFindings",
+          "params": [
+            "rule",
+            "entry",
+            "w"
+          ],
+          "returnType": "Finding[]",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "formatBreakdown",
+          "params": [
+            "w"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readFileSync",
+            "realpathSync",
+            "statSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join",
+            "resolve",
+            "sep"
+          ]
+        },
+        {
+          "source": "./glob.js",
+          "specifiers": [
+            "globFiles",
+            "GlobScope"
+          ]
+        },
+        {
+          "source": "./schema.js",
+          "specifiers": [
+            "Rule"
+          ]
+        },
+        {
+          "source": "./lint.js",
+          "specifiers": [
+            "Finding"
+          ]
+        }
+      ],
+      "exports": [
+        "DEFAULT_IMPORT_MAX_DEPTH",
+        "isPathShaped",
+        "extractImportRefs",
+        "maskCodeSpans",
+        "resolveImportRef",
+        "realRoot",
+        "isInsideRoot",
+        "checkImportBudget"
+      ],
+      "totalLines": 498,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/index.ts": {
+      "filePath": "packages/core/src/index.ts",
+      "contentHash": "f182248dca8be73513bd9363fdda092760700dc5fce07d509d8c49bb4d26fc5b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/initvars.ts": {
+      "filePath": "packages/core/src/initvars.ts",
+      "contentHash": "92ade7eba022f6bba006e4164f4d4ee92ad9de2febd495e18f005520bd32d7ff",
+      "functions": [
+        {
+          "name": "inferVars",
+          "params": [
+            "masterFiles",
+            "localFiles"
+          ],
+          "returnType": "InferredVars",
+          "exported": true,
+          "lineCount": 44
+        },
+        {
+          "name": "inferFromFile",
+          "params": [
+            "master",
+            "local"
+          ],
+          "returnType": "Map<string, string[]>",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "collectLine",
+          "params": [
+            "out",
+            "masterLine",
+            "localLine"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "buildTemplate",
+          "params": [
+            "masterLine"
+          ],
+          "returnType": "LineTemplate | null",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "rankByFrequency",
+          "params": [
+            "values"
+          ],
+          "returnType": "string[]",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "looksSecret",
+          "params": [
+            "value"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "escapeRegExp",
+          "params": [
+            "text"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "runInitVars",
+          "params": [
+            "opts"
+          ],
+          "returnType": "Promise<number>",
+          "exported": true,
+          "lineCount": 66
+        },
+        {
+          "name": "extendsTagMismatch",
+          "params": [
+            "policyText",
+            "stampTag"
+          ],
+          "returnType": "string[]",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "header",
+          "params": [
+            "inferred",
+            "stampTag",
+            "mismatch"
+          ],
+          "returnType": "string[]",
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "keyNotes",
+          "params": [
+            "inferred"
+          ],
+          "returnType": "Record<string, string[]>",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "report",
+          "params": [
+            "inferred",
+            "stampTag",
+            "mismatch"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "./glob.js",
+          "specifiers": [
+            "createGlobScope",
+            "globFiles"
+          ]
+        },
+        {
+          "source": "./lint.js",
+          "specifiers": [
+            "DEFAULT_SECRET_PATTERNS"
+          ]
+        },
+        {
+          "source": "./merge3.js",
+          "specifiers": [
+            "diffChunks",
+            "toLines"
+          ]
+        },
+        {
+          "source": "./normalize.js",
+          "specifiers": [
+            "PLACEHOLDER_RE",
+            "extractPlaceholderKeys",
+            "normalizeMaster",
+            "stampFor"
+          ]
+        },
+        {
+          "source": "./resolver.js",
+          "specifiers": [
+            "loadPolicyWithMeta",
+            "resolveBaseMasters"
+          ]
+        },
+        {
+          "source": "./vars.js",
+          "specifiers": [
+            "readStampTag",
+            "TODO_VALUE",
+            "VARS_FILENAME",
+            "writeVars",
+            "VarsDocument"
+          ]
+        },
+        {
+          "source": "./remote.js",
+          "specifiers": [
+            "RemoteOptions"
+          ]
+        }
+      ],
+      "exports": [
+        "inferVars",
+        "inferFromFile",
+        "runInitVars"
+      ],
+      "totalLines": 297,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/lint.ts": {
+      "filePath": "packages/core/src/lint.ts",
+      "contentHash": "2fe43f7c3b0b6830c8fcd50af0d2acec3b0d019071ca39a397d4afea577b0bd9",
+      "functions": [
+        {
+          "name": "runLint",
+          "params": [
+            "policy",
+            "rootDir",
+            "now",
+            "options"
+          ],
+          "returnType": "Promise<LintResult>",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "runRule",
+          "params": [
+            "rule",
+            "root",
+            "scope",
+            "options"
+          ],
+          "returnType": "Promise<Finding[]>",
+          "exported": false,
+          "lineCount": 29
+        },
+        {
+          "name": "checkFileExists",
+          "params": [
+            "rule",
+            "scope",
+            "paths"
+          ],
+          "returnType": "Promise<Finding[]>",
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "checkContentMatch",
+          "params": [
+            "rule",
+            "root",
+            "scope"
+          ],
+          "returnType": "Promise<Finding[]>",
+          "exported": false,
+          "lineCount": 43
+        },
+        {
+          "name": "checkSecretScan",
+          "params": [
+            "rule",
+            "root",
+            "scope"
+          ],
+          "returnType": "Promise<Finding[]>",
+          "exported": false,
+          "lineCount": 29
+        },
+        {
+          "name": "applyExemptions",
+          "params": [
+            "findings",
+            "exemptions",
+            "now"
+          ],
+          "returnType": "Finding[]",
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "lineOf",
+          "params": [
+            "text",
+            "index"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "formatConsole",
+          "params": [
+            "result"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readFileSync"
+          ]
+        },
+        {
+          "source": "./glob.js",
+          "specifiers": [
+            "createGlobScope",
+            "globFiles",
+            "GlobScope"
+          ]
+        },
+        {
+          "source": "./schema.js",
+          "specifiers": [
+            "PolicyDocument",
+            "Rule",
+            "Severity",
+            "Exemption"
+          ]
+        },
+        {
+          "source": "./import-budget.js",
+          "specifiers": [
+            "checkImportBudget"
+          ]
+        },
+        {
+          "source": "./checks.js",
+          "specifiers": [
+            "checkFileAbsent",
+            "checkMaxLines",
+            "checkFrontmatter",
+            "checkJsonPath",
+            "checkDrift"
+          ]
+        },
+        {
+          "source": "./drift3.js",
+          "specifiers": [
+            "checkDrift3",
+            "Drift3Context"
+          ]
+        }
+      ],
+      "exports": [
+        "DEFAULT_SECRET_PATTERNS",
+        "runLint",
+        "formatConsole"
+      ],
+      "totalLines": 269,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/merge3.ts": {
+      "filePath": "packages/core/src/merge3.ts",
+      "contentHash": "130d19961910ef0b02bef77b4b5c369a798a7c80cc8e1afe92744a2abda198ea",
+      "functions": [
+        {
+          "name": "merge3",
+          "params": [
+            "ours",
+            "base",
+            "theirs",
+            "opts"
+          ],
+          "returnType": "Merge3Result",
+          "exported": true,
+          "lineCount": 48
+        },
+        {
+          "name": "collectConflicts",
+          "params": [
+            "regions"
+          ],
+          "returnType": "ConflictRegion[]",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "toDiff3Label",
+          "params": [
+            "labels"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "detectEol",
+          "params": [
+            "text"
+          ],
+          "returnType": "Eol",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "toLines",
+          "params": [
+            "text"
+          ],
+          "returnType": "string[]",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "endsWithNewline",
+          "params": [
+            "text"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "padTrailingBlank",
+          "params": [
+            "text"
+          ],
+          "returnType": "string[]",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "diffChunks",
+          "params": [
+            "left",
+            "right"
+          ],
+          "returnType": "DiffChunk[]",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node-diff3",
+          "specifiers": [
+            "diff3Merge",
+            "diffIndices",
+            "mergeDiff3",
+            "MergeRegion"
+          ]
+        }
+      ],
+      "exports": [
+        "merge3",
+        "detectEol",
+        "toLines",
+        "endsWithNewline",
+        "diffChunks"
+      ],
+      "totalLines": 164,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/normalize.ts": {
+      "filePath": "packages/core/src/normalize.ts",
+      "contentHash": "821c19931eba238c172107329fe9768e8c76985167d4371e015342c03e6567c9",
+      "functions": [
+        {
+          "name": "normalizeMaster",
+          "params": [
+            "text",
+            "opts"
+          ],
+          "returnType": "NormalizeResult",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "stampFor",
+          "params": [
+            "tag"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "stripGenComments",
+          "params": [
+            "text"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "findCommentClose",
+          "params": [
+            "text",
+            "from"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "inCodeSpan",
+          "params": [
+            "text",
+            "index"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "collapseBlankRuns",
+          "params": [
+            "text"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "stripUninitializedWarning",
+          "params": [
+            "text"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "rewriteStamp",
+          "params": [
+            "text",
+            "stamp"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "renderPlaceholders",
+          "params": [
+            "text",
+            "vars"
+          ],
+          "returnType": "NormalizeResult",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "extractPlaceholderKeys",
+          "params": [
+            "text"
+          ],
+          "returnType": "string[]",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./checks.js",
+          "specifiers": [
+            "normalizeEol"
+          ]
+        }
+      ],
+      "exports": [
+        "PLACEHOLDER_RE",
+        "STAMP_RE",
+        "STAMP_CAPTURE_RE",
+        "STANDARDS_STAMP_REPO",
+        "normalizeMaster",
+        "stampFor",
+        "stripGenComments",
+        "stripUninitializedWarning",
+        "rewriteStamp",
+        "renderPlaceholders",
+        "extractPlaceholderKeys"
+      ],
+      "totalLines": 174,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/paths.ts": {
+      "filePath": "packages/core/src/paths.ts",
+      "contentHash": "07e25c9a9213176dddbc98af0e66d566a7949840362513a0845a00072c8806c0",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname",
+            "resolve"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        }
+      ],
+      "exports": [
+        "ASSET_ROOT"
+      ],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/remote.ts": {
+      "filePath": "packages/core/src/remote.ts",
+      "contentHash": "b99a9aa97bbf80ffe4f91bec302a417d9d3e7b096ff4a4b345ad5840f16b8619",
+      "functions": [
+        {
+          "name": "parseGithubRef",
+          "params": [
+            "ref"
+          ],
+          "returnType": "GithubRef",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "defaultCacheDir",
+          "params": [],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "containedJoin",
+          "params": [
+            "root",
+            "sub"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "ensureRepoCached",
+          "params": [
+            "ref",
+            "opts"
+          ],
+          "returnType": "Promise<string>",
+          "exported": true,
+          "lineCount": 61
+        },
+        {
+          "name": "assertSafeEntry",
+          "params": [
+            "path",
+            "type"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "mkdirSync",
+            "renameSync",
+            "rmSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "homedir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "isAbsolute",
+            "join",
+            "relative",
+            "resolve"
+          ]
+        },
+        {
+          "source": "tar",
+          "specifiers": [
+            "extract"
+          ]
+        }
+      ],
+      "exports": [
+        "parseGithubRef",
+        "defaultCacheDir",
+        "containedJoin",
+        "ensureRepoCached",
+        "assertSafeEntry"
+      ],
+      "totalLines": 145,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/resolver.ts": {
+      "filePath": "packages/core/src/resolver.ts",
+      "contentHash": "b2ad05fbf235fda65d0eda1921f49ee12720cca0582f862e0005170ca5bf0d46",
+      "functions": [
+        {
+          "name": "loadPolicy",
+          "params": [
+            "policyPath",
+            "opts"
+          ],
+          "returnType": "Promise<PolicyDocument>",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "loadPolicyWithMeta",
+          "params": [
+            "policyPath",
+            "opts"
+          ],
+          "returnType": "Promise<PolicyWithMeta>",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "resolveDoc",
+          "params": [
+            "doc",
+            "baseDir",
+            "opts",
+            "seen"
+          ],
+          "returnType": "Promise<PolicyDocument>",
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "loadRef",
+          "params": [
+            "ref",
+            "baseDir",
+            "opts"
+          ],
+          "returnType": "Promise<LoadedRef>",
+          "exported": false,
+          "lineCount": 35
+        },
+        {
+          "name": "resolveDriftSources",
+          "params": [
+            "rules",
+            "opts"
+          ],
+          "returnType": "Promise<Rule[]>",
+          "exported": false,
+          "lineCount": 23
+        },
+        {
+          "name": "buildDrift3Sources",
+          "params": [
+            "policy",
+            "driftOrigins",
+            "baseTag",
+            "opts"
+          ],
+          "returnType": "Promise<Drift3Resolution>",
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "targetsRepo",
+          "params": [
+            "origin",
+            "repo"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "resolveBaseMasters",
+          "params": [
+            "driftOrigins",
+            "baseTag",
+            "opts"
+          ],
+          "returnType": "Promise<Map<string, string>>",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "resolveMasterPair",
+          "params": [
+            "origin",
+            "baseTag",
+            "opts"
+          ],
+          "returnType": "Promise<{ baseRoot: string; headRoot: string; baseTag: string; headTag: string }>",
+          "exported": false,
+          "lineCount": 31
+        },
+        {
+          "name": "masterRoot",
+          "params": [
+            "gh",
+            "opts"
+          ],
+          "returnType": "Promise<string>",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "parseLocalDriftSource",
+          "params": [
+            "source"
+          ],
+          "returnType": "{ root: (tag: string) => string; tag?: string }",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "parseFile",
+          "params": [
+            "path"
+          ],
+          "returnType": "PolicyDocument",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "toSarif",
+          "params": [
+            "result",
+            "policy"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 44
+        }
+      ],
+      "classes": [
+        {
+          "name": "Drift3PolicyError",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname",
+            "resolve"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "parseYaml"
+          ]
+        },
+        {
+          "source": "./schema.js",
+          "specifiers": [
+            "parsePolicy",
+            "Exemption",
+            "PolicyDocument",
+            "Rule"
+          ]
+        },
+        {
+          "source": "./remote.js",
+          "specifiers": [
+            "containedJoin",
+            "ensureRepoCached",
+            "parseGithubRef",
+            "GithubRef",
+            "RemoteOptions"
+          ]
+        },
+        {
+          "source": "./paths.js",
+          "specifiers": [
+            "ASSET_ROOT"
+          ]
+        },
+        {
+          "source": "./vars.js",
+          "specifiers": [
+            "TAG_RE"
+          ]
+        },
+        {
+          "source": "./lint.js",
+          "specifiers": [
+            "LintResult"
+          ]
+        }
+      ],
+      "exports": [
+        "DEFAULT_STANDARDS_REPO",
+        "loadPolicy",
+        "loadPolicyWithMeta",
+        "Drift3PolicyError",
+        "buildDrift3Sources",
+        "resolveBaseMasters",
+        "toSarif"
+      ],
+      "totalLines": 414,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/schema.ts": {
+      "filePath": "packages/core/src/schema.ts",
+      "contentHash": "ab291079ab18590e4aa9e7403ee1ffc8725f360dc891525ebb808bb2763c1037",
+      "functions": [
+        {
+          "name": "hasParentSegment",
+          "params": [
+            "pattern"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "parsePolicy",
+          "params": [
+            "data"
+          ],
+          "returnType": "ParseResult",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "findDuplicateRuleIds",
+          "params": [
+            "rules"
+          ],
+          "returnType": "string[]",
+          "exported": false,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        }
+      ],
+      "exports": [
+        "RULE_ID",
+        "Severity",
+        "Target",
+        "ExtendsRef",
+        "DriftSource",
+        "Rule",
+        "Exemption",
+        "OutputFormat",
+        "PolicyDocument",
+        "parsePolicy"
+      ],
+      "totalLines": 325,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/sync.ts": {
+      "filePath": "packages/core/src/sync.ts",
+      "contentHash": "4c82ad7bcb29a1fbb2cda603257555b9198341d0f2752d63ed87959c950013d9",
+      "functions": [
+        {
+          "name": "planSync",
+          "params": [
+            "policy",
+            "rootDir",
+            "options"
+          ],
+          "returnType": "Promise<SyncPlan>",
+          "exported": true,
+          "lineCount": 56
+        },
+        {
+          "name": "applySync",
+          "params": [
+            "plan",
+            "rootDir"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "syncWrites",
+          "params": [
+            "plan"
+          ],
+          "returnType": "PendingWrite[]",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "formatPlan",
+          "params": [
+            "plan",
+            "write",
+            "applyHint"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "mergeSections",
+          "params": [
+            "master",
+            "local",
+            "allow"
+          ],
+          "returnType": "{ content: string; restored: string[] }",
+          "exported": false,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "./atomic.js",
+          "specifiers": [
+            "projectPath",
+            "writeAtomically",
+            "PendingWrite"
+          ]
+        },
+        {
+          "source": "./glob.js",
+          "specifiers": [
+            "createGlobScope",
+            "globFiles"
+          ]
+        },
+        {
+          "source": "./checks.js",
+          "specifiers": [
+            "normalizeEol",
+            "splitSections"
+          ]
+        },
+        {
+          "source": "./schema.js",
+          "specifiers": [
+            "PolicyDocument"
+          ]
+        }
+      ],
+      "exports": [
+        "planSync",
+        "applySync",
+        "DEFAULT_APPLY_HINT",
+        "syncWrites",
+        "formatPlan"
+      ],
+      "totalLines": 186,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/sync3.ts": {
+      "filePath": "packages/core/src/sync3.ts",
+      "contentHash": "368de8599ad6f5aaacc64434aaeaa58086a27f3a84f2e67a49f2bc4f869962a2",
+      "functions": [
+        {
+          "name": "planSync3",
+          "params": [
+            "sources",
+            "rootDir",
+            "vars",
+            "options"
+          ],
+          "returnType": "Promise<Sync3Plan>",
+          "exported": true,
+          "lineCount": 57
+        },
+        {
+          "name": "applySync3",
+          "params": [
+            "plan",
+            "rootDir",
+            "vars"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "sync3Writes",
+          "params": [
+            "plan",
+            "rootDir",
+            "vars"
+          ],
+          "returnType": "PendingWrite[]",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "varsBlockingWrite",
+          "params": [
+            "plan",
+            "vars"
+          ],
+          "returnType": "string | null",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "findDowngrade",
+          "params": [
+            "sources"
+          ],
+          "returnType": "Sync3Downgrade | undefined",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "formatDowngrade",
+          "params": [
+            "d"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "formatSync3Plan",
+          "params": [
+            "plan",
+            "write",
+            "applyHint"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "planFile",
+          "params": [
+            "file",
+            "source",
+            "rootDir",
+            "vars",
+            "options"
+          ],
+          "returnType": "Sync3Action | null",
+          "exported": false,
+          "lineCount": 31
+        },
+        {
+          "name": "planMissingLocal",
+          "params": [
+            "file",
+            "head",
+            "base"
+          ],
+          "returnType": "Sync3Action | null",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "addUntrackedNote",
+          "params": [
+            "action",
+            "base"
+          ],
+          "returnType": "Sync3Action",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "planThreeWay",
+          "params": [
+            "file",
+            "local",
+            "base",
+            "head",
+            "source",
+            "markdown",
+            "options"
+          ],
+          "returnType": "Sync3Action",
+          "exported": false,
+          "lineCount": 41
+        },
+        {
+          "name": "withNote",
+          "params": [
+            "action",
+            "file",
+            "markdown",
+            "head"
+          ],
+          "returnType": "Sync3Action",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "readMaster",
+          "params": [
+            "path",
+            "tag",
+            "vars",
+            "markdown"
+          ],
+          "returnType": "MasterText",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "bare",
+          "params": [
+            "file",
+            "kind",
+            "unresolvedVars"
+          ],
+          "returnType": "Sync3Action",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "scopeFor",
+          "params": [
+            "cache",
+            "root"
+          ],
+          "returnType": "Promise<GlobScope>",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "varsWrite",
+          "params": [
+            "rootDir",
+            "vars",
+            "tag"
+          ],
+          "returnType": "PendingWrite",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "withStamp",
+          "params": [
+            "files",
+            "rootDir",
+            "tag"
+          ],
+          "returnType": "PendingWrite[]",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "formatAction",
+          "params": [
+            "a"
+          ],
+          "returnType": "string | null",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "summary",
+          "params": [
+            "plan",
+            "write",
+            "applyHint"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "./atomic.js",
+          "specifiers": [
+            "projectPath",
+            "writeAtomically",
+            "PendingWrite"
+          ]
+        },
+        {
+          "source": "./sync.js",
+          "specifiers": [
+            "DEFAULT_APPLY_HINT",
+            "ApplyHint"
+          ]
+        },
+        {
+          "source": "./glob.js",
+          "specifiers": [
+            "createGlobScope",
+            "globFiles",
+            "GlobScope"
+          ]
+        },
+        {
+          "source": "./merge3.js",
+          "specifiers": [
+            "detectEol",
+            "merge3",
+            "ConflictRegion"
+          ]
+        },
+        {
+          "source": "./normalize.js",
+          "specifiers": [
+            "STAMP_RE",
+            "normalizeMaster",
+            "stampFor"
+          ]
+        },
+        {
+          "source": "./vars.js",
+          "specifiers": [
+            "compareTags",
+            "pendingVars",
+            "varsTextWithTag",
+            "VARS_FILENAME",
+            "VarsDocument"
+          ]
+        }
+      ],
+      "exports": [
+        "planSync3",
+        "applySync3",
+        "sync3Writes",
+        "varsBlockingWrite",
+        "formatDowngrade",
+        "formatSync3Plan"
+      ],
+      "totalLines": 480,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/src/vars.ts": {
+      "filePath": "packages/core/src/vars.ts",
+      "contentHash": "c61a1426446e95723be46b77ca97e96e6458a76ee06b2096cc6be18c9a2a1dad",
+      "functions": [
+        {
+          "name": "compareTags",
+          "params": [
+            "a",
+            "b"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "pendingVars",
+          "params": [
+            "doc"
+          ],
+          "returnType": "string[]",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "loadVars",
+          "params": [
+            "rootDir"
+          ],
+          "returnType": "VarsDocument | null",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "parseVars",
+          "params": [
+            "text"
+          ],
+          "returnType": "VarsDocument",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "withStandardsTag",
+          "params": [
+            "doc",
+            "tag"
+          ],
+          "returnType": "VarsDocument",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "writeVars",
+          "params": [
+            "rootDir",
+            "doc",
+            "opts"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "serializeVars",
+          "params": [
+            "doc",
+            "opts"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "updateStandardsTag",
+          "params": [
+            "rootDir",
+            "doc",
+            "tag"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "varsTextWithTag",
+          "params": [
+            "rootDir",
+            "doc",
+            "tag"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "resolveBaseTag",
+          "params": [
+            "rootDir"
+          ],
+          "returnType": "BaseTagResolution | null",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "readStampTag",
+          "params": [
+            "claudeMd"
+          ],
+          "returnType": "string | null",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "quote",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "formatIssues",
+          "params": [
+            "error"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "parseYaml"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "./normalize.js",
+          "specifiers": [
+            "STAMP_CAPTURE_RE"
+          ]
+        }
+      ],
+      "exports": [
+        "VARS_FILENAME",
+        "TAG_RE",
+        "TODO_VALUE",
+        "compareTags",
+        "pendingVars",
+        "VarsDocument",
+        "loadVars",
+        "parseVars",
+        "withStandardsTag",
+        "writeVars",
+        "serializeVars",
+        "updateStandardsTag",
+        "varsTextWithTag",
+        "resolveBaseTag",
+        "readStampTag"
+      ],
+      "totalLines": 202,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/atomic.test.ts": {
+      "filePath": "packages/core/test/atomic.test.ts",
+      "contentHash": "a3612b8d6a0843a2cba02c27cb5a2d2ace0ef1e8054f31508bae5443d8ce7e91",
+      "functions": [
+        {
+          "name": "fixtureDir",
+          "params": [
+            "prefix"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync",
+            "rmSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 113,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/baseline.test.ts": {
+      "filePath": "packages/core/test/baseline.test.ts",
+      "contentHash": "70a507c94fe150c6194f06222c3a8710ed8954b3ab3abd72f8091ef36184627f",
+      "functions": [
+        {
+          "name": "buildGood",
+          "params": [
+            "root"
+          ],
+          "exported": false,
+          "lineCount": 57
+        },
+        {
+          "name": "buildBad",
+          "params": [
+            "root"
+          ],
+          "exported": false,
+          "lineCount": 48
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readFileSync",
+            "rmSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join",
+            "resolve"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterAll",
+            "beforeAll",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "parse"
+          ]
+        },
+        {
+          "source": "../src/lint.js",
+          "specifiers": [
+            "runLint",
+            "LintResult"
+          ]
+        },
+        {
+          "source": "../src/schema.js",
+          "specifiers": [
+            "parsePolicy",
+            "PolicyDocument"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "REPO_ROOT",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 450,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/bump.test.ts": {
+      "filePath": "packages/core/test/bump.test.ts",
+      "contentHash": "060c304f8a2ed488f0d8f381db278ed2897f8bff348a4f432939da1c7d0493f1",
+      "functions": [
+        {
+          "name": "fixtureDir",
+          "params": [
+            "prefix"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "concretize",
+          "params": [
+            "master",
+            "tag"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "buildProject",
+          "params": [
+            "opts"
+          ],
+          "returnType": "Built",
+          "exported": false,
+          "lineCount": 47
+        },
+        {
+          "name": "snapshot",
+          "params": [
+            "root"
+          ],
+          "returnType": "Map<string, string>",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "bumpOpts",
+          "params": [
+            "built",
+            "tag"
+          ],
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "cpSync",
+            "readFileSync",
+            "readdirSync",
+            "rmSync",
+            "statSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join",
+            "relative"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "../src/cli.js",
+          "specifiers": [
+            "main"
+          ]
+        },
+        {
+          "source": "../src/bump.js",
+          "specifiers": [
+            "rewriteExtendsTag",
+            "runBump"
+          ]
+        },
+        {
+          "source": "../src/atomic.js",
+          "specifiers": [
+            "TMP_SUFFIX"
+          ]
+        },
+        {
+          "source": "../src/normalize.js",
+          "specifiers": [
+            "normalizeMaster",
+            "stampFor"
+          ]
+        },
+        {
+          "source": "../src/schema.js",
+          "specifiers": [
+            "parsePolicy"
+          ]
+        },
+        {
+          "source": "../src/vars.js",
+          "specifiers": [
+            "loadVars",
+            "writeVars",
+            "VarsDocument"
+          ]
+        },
+        {
+          "source": "../src/glob.js",
+          "specifiers": [
+            "createGlobScope",
+            "globFiles"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "REPO_ROOT",
+            "write"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "parse"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 494,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/checks.test.ts": {
+      "filePath": "packages/core/test/checks.test.ts",
+      "contentHash": "6a56c321c3a4e9cf5176708a1a1f236b5fb0012953ffa8549bff1624bacad74c",
+      "functions": [
+        {
+          "name": "of",
+          "params": [
+            "id"
+          ],
+          "returnType": "Finding[]",
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "rmSync"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterAll",
+            "beforeAll",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "../src/checks.js",
+          "specifiers": [
+            "extractFrontmatter"
+          ]
+        },
+        {
+          "source": "../src/lint.js",
+          "specifiers": [
+            "runLint",
+            "Finding",
+            "LintResult"
+          ]
+        },
+        {
+          "source": "../src/schema.js",
+          "specifiers": [
+            "parsePolicy",
+            "PolicyDocument"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 260,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/cli.test.ts": {
+      "filePath": "packages/core/test/cli.test.ts",
+      "contentHash": "08908a66b153044f0786f553745e0f66269862208b38e326fc0d0d2a0e2126a0",
+      "functions": [
+        {
+          "name": "expectRunCli",
+          "params": [
+            "argv",
+            "code",
+            "message"
+          ],
+          "returnType": "Promise<void>",
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "DRIFT_POLICY",
+          "params": [
+            "master"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "DRIFT3_POLICY",
+          "params": [
+            "masters"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "build3Way",
+          "params": [
+            "conflict"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync",
+            "rmSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "../src/cli.js",
+          "specifiers": [
+            "main",
+            "runCli"
+          ]
+        },
+        {
+          "source": "../src/normalize.js",
+          "specifiers": [
+            "normalizeMaster",
+            "stampFor"
+          ]
+        },
+        {
+          "source": "../src/vars.js",
+          "specifiers": [
+            "writeVars"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 361,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/containment.test.ts": {
+      "filePath": "packages/core/test/containment.test.ts",
+      "contentHash": "85743cc9b6ca6fa113c1dd640177858c8cd2a8f884e96dd06087fa8a4bed9e1e",
+      "functions": [
+        {
+          "name": "fixtureDir",
+          "params": [
+            "prefix"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync",
+            "rmSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "parse"
+          ]
+        },
+        {
+          "source": "../src/schema.js",
+          "specifiers": [
+            "parsePolicy",
+            "PolicyDocument"
+          ]
+        },
+        {
+          "source": "../src/sync.js",
+          "specifiers": [
+            "applySync",
+            "planSync"
+          ]
+        },
+        {
+          "source": "../src/sync3.js",
+          "specifiers": [
+            "applySync3",
+            "planSync3",
+            "Drift3Source"
+          ]
+        },
+        {
+          "source": "../src/vars.js",
+          "specifiers": [
+            "writeVars",
+            "VarsDocument"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "REPO_ROOT",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 163,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/downgrade.test.ts": {
+      "filePath": "packages/core/test/downgrade.test.ts",
+      "contentHash": "01fbc5b7a2522ca71a1219f0a0e5b336f6716f7ea0612d6f2b63638194935542",
+      "functions": [
+        {
+          "name": "fixtureDir",
+          "params": [
+            "prefix"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "quiet",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "snapshot",
+          "params": [
+            "root"
+          ],
+          "returnType": "Map<string, string>",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "buildRolledBackPolicy",
+          "params": [],
+          "returnType": "{ proj: string; policyFile: string }",
+          "exported": false,
+          "lineCount": 30
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readFileSync",
+            "readdirSync",
+            "rmSync",
+            "statSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join",
+            "relative"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "../src/bump.js",
+          "specifiers": [
+            "runBump"
+          ]
+        },
+        {
+          "source": "../src/cli.js",
+          "specifiers": [
+            "main"
+          ]
+        },
+        {
+          "source": "../src/lint.js",
+          "specifiers": [
+            "runLint"
+          ]
+        },
+        {
+          "source": "../src/normalize.js",
+          "specifiers": [
+            "normalizeMaster",
+            "stampFor"
+          ]
+        },
+        {
+          "source": "../src/resolver.js",
+          "specifiers": [
+            "buildDrift3Sources",
+            "loadPolicyWithMeta"
+          ]
+        },
+        {
+          "source": "../src/vars.js",
+          "specifiers": [
+            "compareTags",
+            "loadVars",
+            "writeVars",
+            "VarsDocument"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 250,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/drift3.test.ts": {
+      "filePath": "packages/core/test/drift3.test.ts",
+      "contentHash": "959fd3d1ce31686d4b0a7fb2cafd3b82351390533c64a70429c1b47a3b2d948e",
+      "functions": [
+        {
+          "name": "fixtureDir",
+          "params": [
+            "prefix"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "concretize",
+          "params": [
+            "master",
+            "tag"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "buildFixture",
+          "params": [
+            "opts"
+          ],
+          "returnType": "Fixture",
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "policyFor",
+          "params": [
+            "fx"
+          ],
+          "returnType": "PolicyDocument",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "contextFor",
+          "params": [
+            "fx",
+            "headTag"
+          ],
+          "returnType": "Drift3Source",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "lint",
+          "params": [
+            "fx",
+            "source",
+            "vars"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "of",
+          "params": [
+            "findings",
+            "severity"
+          ],
+          "exported": false,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "rmSync"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "../src/lint.js",
+          "specifiers": [
+            "runLint",
+            "Finding"
+          ]
+        },
+        {
+          "source": "../src/normalize.js",
+          "specifiers": [
+            "normalizeMaster",
+            "stampFor"
+          ]
+        },
+        {
+          "source": "../src/schema.js",
+          "specifiers": [
+            "PolicyDocument",
+            "Rule"
+          ]
+        },
+        {
+          "source": "../src/sync3.js",
+          "specifiers": [
+            "Drift3Source"
+          ]
+        },
+        {
+          "source": "../src/vars.js",
+          "specifiers": [
+            "writeVars",
+            "VarsDocument"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 250,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/frontend-preset.test.ts": {
+      "filePath": "packages/core/test/frontend-preset.test.ts",
+      "contentHash": "5b2443655104b8eab80b23cdaf741fac82aef24b94002a914de0700b54d15d4e",
+      "functions": [
+        {
+          "name": "buildGood",
+          "params": [
+            "root"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "buildBadMissing",
+          "params": [
+            "root"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "buildBadUninitialized",
+          "params": [
+            "root"
+          ],
+          "exported": false,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readFileSync",
+            "rmSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join",
+            "resolve"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterAll",
+            "beforeAll",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "parse"
+          ]
+        },
+        {
+          "source": "../src/lint.js",
+          "specifiers": [
+            "runLint",
+            "LintResult"
+          ]
+        },
+        {
+          "source": "../src/resolver.js",
+          "specifiers": [
+            "loadPolicy"
+          ]
+        },
+        {
+          "source": "../src/schema.js",
+          "specifiers": [
+            "parsePolicy",
+            "PolicyDocument"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "REPO_ROOT",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 167,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/gitignore-lint.test.ts": {
+      "filePath": "packages/core/test/gitignore-lint.test.ts",
+      "contentHash": "ec916070773adaa98b399d6aee069a20c58a5769e1f99163b6c014e9ba2e7127",
+      "functions": [
+        {
+          "name": "policy",
+          "params": [
+            "over"
+          ],
+          "returnType": "PolicyDocument",
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "ids",
+          "params": [
+            "findings"
+          ],
+          "returnType": "string[]",
+          "exported": false,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "rmSync"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterAll",
+            "beforeAll",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "../src/lint.js",
+          "specifiers": [
+            "runLint"
+          ]
+        },
+        {
+          "source": "../src/schema.js",
+          "specifiers": [
+            "parsePolicy",
+            "PolicyDocument"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 179,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/glob-git-oracle.test.ts": {
+      "filePath": "packages/core/test/glob-git-oracle.test.ts",
+      "contentHash": "45a390c147e1ca6feef7ecc81fe3777120c431c4805d3f3be8715ff52631ee19",
+      "functions": [
+        {
+          "name": "gitAvailable",
+          "params": [],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "gitEnv",
+          "params": [],
+          "returnType": "NodeJS.ProcessEnv",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "gitTracked",
+          "params": [],
+          "returnType": "string[]",
+          "exported": false,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "execFileSync"
+          ]
+        },
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "mkdtempSync",
+            "rmSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterAll",
+            "beforeAll",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "../src/glob.js",
+          "specifiers": [
+            "createGlobScope",
+            "globFiles"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 114,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/glob.test.ts": {
+      "filePath": "packages/core/test/glob.test.ts",
+      "contentHash": "3a5f90c0954cfb82f715a4884e342351bb781df22857f79484e4e02ba3a83b5c",
+      "functions": [
+        {
+          "name": "fixture",
+          "params": [
+            "files"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "all",
+          "params": [
+            "root",
+            "options"
+          ],
+          "returnType": "Promise<string[]>",
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "mkdirSync",
+            "rmSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "../src/glob.js",
+          "specifiers": [
+            "ALWAYS_IGNORED",
+            "createGlobScope",
+            "createIgnoreMatcher",
+            "globFiles"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 276,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/helpers.ts": {
+      "filePath": "packages/core/test/helpers.ts",
+      "contentHash": "bad54e23dfc11acbbcf64fa322a8b336401ac1b4e5ef40d5a141a9193ac2d506",
+      "functions": [
+        {
+          "name": "makeFixtureDir",
+          "params": [
+            "prefix"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "write",
+          "params": [
+            "root",
+            "path",
+            "content"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "mkdirSync",
+            "mkdtempSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:os",
+          "specifiers": [
+            "tmpdir"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname",
+            "join",
+            "resolve"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        }
+      ],
+      "exports": [
+        "REPO_ROOT",
+        "makeFixtureDir",
+        "write"
+      ],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/import-budget.test.ts": {
+      "filePath": "packages/core/test/import-budget.test.ts",
+      "contentHash": "525b27e2ad42334c41718ce0d909da9933957b814d3829f189aa647084f9ffe4",
+      "functions": [
+        {
+          "name": "fixture",
+          "params": [
+            "prefix"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "lint",
+          "params": [
+            "root",
+            "options"
+          ],
+          "returnType": "Promise<Finding[]>",
+          "exported": false,
+          "lineCount": 21
+        },
+        {
+          "name": "summary",
+          "params": [
+            "findings"
+          ],
+          "returnType": "Finding",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "totalChars",
+          "params": [
+            "f"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "fileCount",
+          "params": [
+            "f"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync",
+            "rmSync",
+            "symlinkSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join",
+            "resolve",
+            "sep"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterAll",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "parse"
+          ]
+        },
+        {
+          "source": "../src/import-budget.js",
+          "specifiers": [
+            "extractImportRefs",
+            "isInsideRoot",
+            "maskCodeSpans",
+            "realRoot",
+            "resolveImportRef"
+          ]
+        },
+        {
+          "source": "../src/lint.js",
+          "specifiers": [
+            "runLint",
+            "Finding"
+          ]
+        },
+        {
+          "source": "../src/schema.js",
+          "specifiers": [
+            "parsePolicy"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "REPO_ROOT",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 727,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/initvars.test.ts": {
+      "filePath": "packages/core/test/initvars.test.ts",
+      "contentHash": "47240a21d9e969c24a7cdc3edcdfc59711b6d5bc6d054f5dfefe02b32738071e",
+      "functions": [
+        {
+          "name": "fixtureDir",
+          "params": [
+            "prefix"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "single",
+          "params": [
+            "master",
+            "local"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "buildProject",
+          "params": [
+            "opts"
+          ],
+          "returnType": "Built",
+          "exported": false,
+          "lineCount": 27
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync",
+            "rmSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "../src/initvars.js",
+          "specifiers": [
+            "inferFromFile",
+            "inferVars",
+            "runInitVars"
+          ]
+        },
+        {
+          "source": "../src/vars.js",
+          "specifiers": [
+            "loadVars"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 211,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/merge3.test.ts": {
+      "filePath": "packages/core/test/merge3.test.ts",
+      "contentHash": "c1eaf931e6802d1cbba65566ecea40ea3a4432051c5c8097ed796da7a6d61c9a",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "../src/merge3.js",
+          "specifiers": [
+            "detectEol",
+            "merge3",
+            "toLines"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 160,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/new.test.ts": {
+      "filePath": "packages/core/test/new.test.ts",
+      "contentHash": "6dc96990a627ac16094af2c81c5be276ae06ed8cc1f49503015df4017335c330",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync",
+            "rmSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterAll",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "parse"
+          ]
+        },
+        {
+          "source": "../src/cli.js",
+          "specifiers": [
+            "main",
+            "restoreDotfiles"
+          ]
+        },
+        {
+          "source": "../src/schema.js",
+          "specifiers": [
+            "parsePolicy"
+          ]
+        },
+        {
+          "source": "../src/vars.js",
+          "specifiers": [
+            "loadVars",
+            "readStampTag"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 115,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/normalize.test.ts": {
+      "filePath": "packages/core/test/normalize.test.ts",
+      "contentHash": "e3841c35b35773b2ed263b1358aa77a173f81f143d8f9ae86255e102cdd2fad9",
+      "functions": [
+        {
+          "name": "hasDanglingCommentClose",
+          "params": [
+            "text"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "standardsScopeFiles",
+          "params": [],
+          "returnType": "Promise<string[]>",
+          "exported": false,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join",
+            "resolve"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "../src/checks.js",
+          "specifiers": [
+            "normalizeEol"
+          ]
+        },
+        {
+          "source": "../src/glob.js",
+          "specifiers": [
+            "createGlobScope",
+            "globFiles"
+          ]
+        },
+        {
+          "source": "../src/normalize.js",
+          "specifiers": [
+            "extractPlaceholderKeys",
+            "normalizeMaster",
+            "renderPlaceholders",
+            "rewriteStamp",
+            "stampFor",
+            "stripGenComments",
+            "stripUninitializedWarning"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "REPO_ROOT"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 421,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/remote.test.ts": {
+      "filePath": "packages/core/test/remote.test.ts",
+      "contentHash": "1adf8e2652a199b0807e0f513737a8139a331382c10fa3bf118f7fda6e8ab2ff",
+      "functions": [
+        {
+          "name": "tempDir",
+          "params": [
+            "prefix"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "makeTarball",
+          "params": [
+            "buildContents"
+          ],
+          "returnType": "Promise<Buffer>",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "makeMaliciousTarball",
+          "params": [],
+          "returnType": "Promise<Buffer>",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "makeFetch",
+          "params": [
+            "repos",
+            "log"
+          ],
+          "returnType": "typeof fetch",
+          "exported": false,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "mkdirSync",
+            "readFileSync",
+            "rmSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterAll",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "tar",
+          "specifiers": [
+            "create"
+          ]
+        },
+        {
+          "source": "../src/lint.js",
+          "specifiers": [
+            "runLint"
+          ]
+        },
+        {
+          "source": "../src/remote.js",
+          "specifiers": [
+            "assertSafeEntry",
+            "containedJoin",
+            "ensureRepoCached",
+            "parseGithubRef"
+          ]
+        },
+        {
+          "source": "../src/resolver.js",
+          "specifiers": [
+            "loadPolicy"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 377,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/resolver.test.ts": {
+      "filePath": "packages/core/test/resolver.test.ts",
+      "contentHash": "16e3e32359e1a04270ca5b6542d602464864216f7833a964db29865bda3d6f17",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "rmSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterAll",
+            "beforeAll",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "../src/lint.js",
+          "specifiers": [
+            "formatConsole",
+            "LintResult"
+          ]
+        },
+        {
+          "source": "../src/resolver.js",
+          "specifiers": [
+            "loadPolicy",
+            "toSarif"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 206,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/review-fixes.test.ts": {
+      "filePath": "packages/core/test/review-fixes.test.ts",
+      "contentHash": "94946b79f6862c98636ec723519f0cae76d7c04cdfc98fec6d01c18d2c0a7bda",
+      "functions": [
+        {
+          "name": "fixtureDir",
+          "params": [
+            "prefix"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "buildProject",
+          "params": [
+            "opts"
+          ],
+          "returnType": "Proj",
+          "exported": false,
+          "lineCount": 75
+        },
+        {
+          "name": "snapshot",
+          "params": [
+            "root"
+          ],
+          "returnType": "Map<string, string>",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "bumpOpts",
+          "params": [
+            "p"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "quiet",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "mkdirSync",
+            "readFileSync",
+            "readdirSync",
+            "rmSync",
+            "statSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join",
+            "relative"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "../src/bump.js",
+          "specifiers": [
+            "runBump"
+          ]
+        },
+        {
+          "source": "../src/cli.js",
+          "specifiers": [
+            "main"
+          ]
+        },
+        {
+          "source": "../src/lint.js",
+          "specifiers": [
+            "runLint"
+          ]
+        },
+        {
+          "source": "../src/normalize.js",
+          "specifiers": [
+            "normalizeMaster",
+            "rewriteStamp",
+            "renderPlaceholders",
+            "stampFor"
+          ]
+        },
+        {
+          "source": "../src/resolver.js",
+          "specifiers": [
+            "buildDrift3Sources",
+            "Drift3PolicyError",
+            "loadPolicyWithMeta",
+            "resolveBaseMasters"
+          ]
+        },
+        {
+          "source": "../src/sync3.js",
+          "specifiers": [
+            "applySync3",
+            "planSync3",
+            "varsBlockingWrite"
+          ]
+        },
+        {
+          "source": "../src/vars.js",
+          "specifiers": [
+            "loadVars",
+            "readStampTag",
+            "updateStandardsTag",
+            "writeVars",
+            "VarsDocument"
+          ]
+        },
+        {
+          "source": "../src/schema.js",
+          "specifiers": [
+            "PolicyDocument",
+            "Rule"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 532,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/schema.test.ts": {
+      "filePath": "packages/core/test/schema.test.ts",
+      "contentHash": "58a07a7b8da68dc95b258de51278ed90472d383ddaf59bb5e35afab51c10de7c",
+      "functions": [
+        {
+          "name": "bad",
+          "params": [
+            "over"
+          ],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "resolve"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "yaml",
+          "specifiers": [
+            "parse"
+          ]
+        },
+        {
+          "source": "../src/schema.js",
+          "specifiers": [
+            "parsePolicy"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "REPO_ROOT"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 212,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/sync.test.ts": {
+      "filePath": "packages/core/test/sync.test.ts",
+      "contentHash": "38f1c1a23f424b45878a3889cf99a32d6bdb132800253e48847cbcb24440c639",
+      "functions": [
+        {
+          "name": "buildFixtures",
+          "params": [],
+          "exported": false,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync",
+            "rmSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterAll",
+            "beforeAll",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "../src/cli.js",
+          "specifiers": [
+            "main"
+          ]
+        },
+        {
+          "source": "../src/sync.js",
+          "specifiers": [
+            "planSync"
+          ]
+        },
+        {
+          "source": "../src/resolver.js",
+          "specifiers": [
+            "loadPolicy"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 118,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/sync3.test.ts": {
+      "filePath": "packages/core/test/sync3.test.ts",
+      "contentHash": "f451753a67342c57882bc632e070a884426ceb3098b502ada86fabc0ace946cb",
+      "functions": [
+        {
+          "name": "fixtureDir",
+          "params": [
+            "prefix"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "buildMasters",
+          "params": [],
+          "returnType": "{ oldRoot: string; newRoot: string }",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "buildProject",
+          "params": [
+            "opts"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "sources",
+          "params": [
+            "oldRoot",
+            "newRoot",
+            "paths"
+          ],
+          "returnType": "Drift3Source[]",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "kindOf",
+          "params": [
+            "plan",
+            "file"
+          ],
+          "returnType": "string | undefined",
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "existsSync",
+            "readFileSync",
+            "rmSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "../src/sync3.js",
+          "specifiers": [
+            "applySync3",
+            "formatSync3Plan",
+            "planSync3",
+            "Drift3Source"
+          ]
+        },
+        {
+          "source": "../src/vars.js",
+          "specifiers": [
+            "loadVars",
+            "writeVars",
+            "VarsDocument"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 590,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/test/vars.test.ts": {
+      "filePath": "packages/core/test/vars.test.ts",
+      "contentHash": "32c66e016c68df971ee04e3722f829e38eb527d62377d3967375c33224dd8382",
+      "functions": [
+        {
+          "name": "fixture",
+          "params": [],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readFileSync",
+            "rmSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "join"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "../src/vars.js",
+          "specifiers": [
+            "VARS_FILENAME",
+            "loadVars",
+            "readStampTag",
+            "resolveBaseTag",
+            "withStandardsTag",
+            "writeVars"
+          ]
+        },
+        {
+          "source": "./helpers.js",
+          "specifiers": [
+            "makeFixtureDir",
+            "write"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 151,
+      "hasStructuralAnalysis": true
+    },
+    "packages/core/tsconfig.build.json": {
+      "filePath": "packages/core/tsconfig.build.json",
+      "contentHash": "f358dc8c4af521c10bb8e8f12c6d7815f6a0c3cccd56bfff7687dcda26e765a9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": false
+    },
+    "pnpm-workspace.yaml": {
+      "filePath": "pnpm-workspace.yaml",
+      "contentHash": "d115dc6c83ba283a7d17146ad456056f3f70b003edb8c312a52880b48b034001",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "presets/baseline.yaml": {
+      "filePath": "presets/baseline.yaml",
+      "contentHash": "a71229ecd78fa43b0c2b7eceb7f8c8cf90ac871bf34699b43cd4d3759f05da6c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 227,
+      "hasStructuralAnalysis": false
+    },
+    "presets/frontend.yaml": {
+      "filePath": "presets/frontend.yaml",
+      "contentHash": "ca93e7d220401737255a6d8cef05fb2db9628e9b25d33261e385a720ec87e29b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 55,
+      "hasStructuralAnalysis": false
+    },
+    "presets/self.yaml": {
+      "filePath": "presets/self.yaml",
+      "contentHash": "b610a0a241f88453ea2ae1d96ae210efcfc0d44b6cc84c4a28071e2d120ec46e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 150,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/build-release-bundle.mjs": {
+      "filePath": "scripts/build-release-bundle.mjs",
+      "contentHash": "9b662b42f9a55ae52ea38f9dbe9cdee324c394c2e4e9effc000558521294305c",
+      "functions": [
+        {
+          "name": "packageFromInputPath",
+          "params": [
+            "inputPath"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "readLicenseText",
+          "params": [
+            "pkgRoot"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "resolveDependencyRoot",
+          "params": [
+            "fromRoot",
+            "depName"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "collectBundledPackages",
+          "params": [
+            "inputs"
+          ],
+          "exported": false,
+          "lineCount": 39
+        },
+        {
+          "name": "renderNotices",
+          "params": [
+            "packages"
+          ],
+          "exported": false,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "cpSync",
+            "mkdirSync",
+            "readdirSync",
+            "readFileSync",
+            "rmSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "node:module",
+          "specifiers": [
+            "createRequire"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname",
+            "resolve"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        },
+        {
+          "source": "esbuild",
+          "specifiers": [
+            "build"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 197,
+      "hasStructuralAnalysis": true
+    },
+    "standards/.claude/agents/backend-engineer.md": {
+      "filePath": "standards/.claude/agents/backend-engineer.md",
+      "contentHash": "d19f3c55e8feca594609b8864331f8a322479bd3b0df803a71dc7d24a7d6a71a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 50,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/agents/db-engineer.md": {
+      "filePath": "standards/.claude/agents/db-engineer.md",
+      "contentHash": "1e0fed68ef9d40850673364a9b1005fcefb0c7b3f6f420aa02ce0a7f42e0bfa1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/agents/frontend-engineer.md": {
+      "filePath": "standards/.claude/agents/frontend-engineer.md",
+      "contentHash": "48fbfe9799cb41df474bc8538de869e5b11465655733323ec2498cb892bca1ec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/agents/qa-engineer.md": {
+      "filePath": "standards/.claude/agents/qa-engineer.md",
+      "contentHash": "ad782f50becb4d7674210150bd642b40ac387aed6ca01fd699ed7b9ffb9081ed",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 93,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/settings.json": {
+      "filePath": "standards/.claude/settings.json",
+      "contentHash": "27fa10f04254efbaac020a16a84bc21f1a3f93c005e4e9b34ab998e0745db665",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/settings.local.json.example": {
+      "filePath": "standards/.claude/settings.local.json.example",
+      "contentHash": "eaa80f4133a96aeff3f2c9f4a4c37e8f59b6826bdb035a7b52d92c4006e306cb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 142,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/skills/finish-task/SKILL.md": {
+      "filePath": "standards/.claude/skills/finish-task/SKILL.md",
+      "contentHash": "447d5ade41ce10dea97b989b039348ea2bf4d206e4b87138cd3504f2906d87a7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/skills/init-project/SKILL.md": {
+      "filePath": "standards/.claude/skills/init-project/SKILL.md",
+      "contentHash": "62bf109bcb0089f7134dd2fb66d4beff1ff8245ea66b87fd1634f8d37e28780a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 171,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/skills/new-system/SKILL.md": {
+      "filePath": "standards/.claude/skills/new-system/SKILL.md",
+      "contentHash": "7c349cbdac70559f8866f9bba13ab01ea96e18b2630271deec8e0e8d4de38157",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 45,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/skills/start-task/SKILL.md": {
+      "filePath": "standards/.claude/skills/start-task/SKILL.md",
+      "contentHash": "4f48f2f0719465eef62684955bdf3e15e6be14826b45a0b9b1cb87e7643be0a9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/templates/CLAUDE.system.md": {
+      "filePath": "standards/.claude/templates/CLAUDE.system.md",
+      "contentHash": "12a50c9d1e92b8c665a85d00080eb01314c9ef9371b77e7959891217d159cd84",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/templates/frontend/README.md": {
+      "filePath": "standards/.claude/templates/frontend/README.md",
+      "contentHash": "19242d65a079e87c742cc2369734e49d1bb1d5a67c5faf2d63cc128eca4d45c8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 41,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/templates/frontend/components.json": {
+      "filePath": "standards/.claude/templates/frontend/components.json",
+      "contentHash": "86b13e89ce04196c672678bd6ed92eb04cb6fba061dd48893c4391f1349a27ea",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/templates/frontend/package.json": {
+      "filePath": "standards/.claude/templates/frontend/package.json",
+      "contentHash": "4b9f5dc79b2438eb81b462a0dd9988b6cbf22720dd24b801ab7b774f1fac7aff",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/templates/frontend/src/components/app-sidebar.tsx": {
+      "filePath": "standards/.claude/templates/frontend/src/components/app-sidebar.tsx",
+      "contentHash": "7248fab9fee1c88e2009f9a8eed11a4a38d1148ca01a54603a3d7cf9f2fcbab3",
+      "functions": [
+        {
+          "name": "AppSidebar",
+          "params": [],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "LayoutDashboard",
+            "Settings"
+          ]
+        },
+        {
+          "source": "@/components/ui/sidebar",
+          "specifiers": [
+            "Sidebar",
+            "SidebarContent",
+            "SidebarMenu",
+            "SidebarMenuButton",
+            "SidebarMenuItem"
+          ]
+        }
+      ],
+      "exports": [
+        "AppSidebar"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "standards/.claude/templates/frontend/src/components/command-palette.tsx": {
+      "filePath": "standards/.claude/templates/frontend/src/components/command-palette.tsx",
+      "contentHash": "b3ea20cf35d02aeecb9d480542e61419fb771cc026929941c5bf805b613ff356",
+      "functions": [
+        {
+          "name": "CommandPalette",
+          "params": [],
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "@/components/ui/command",
+          "specifiers": [
+            "CommandDialog",
+            "CommandInput",
+            "CommandItem",
+            "CommandList"
+          ]
+        }
+      ],
+      "exports": [
+        "CommandPalette"
+      ],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "standards/.claude/templates/frontend/src/components/data-table.tsx": {
+      "filePath": "standards/.claude/templates/frontend/src/components/data-table.tsx",
+      "contentHash": "e96639dfb6c4c0ab172d9638065a21a052dc1118abfe92cffeb98d1062529d4d",
+      "functions": [
+        {
+          "name": "DataTable",
+          "params": [
+            "{ columns, data }"
+          ],
+          "exported": true,
+          "lineCount": 37
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-table",
+          "specifiers": [
+            "flexRender",
+            "getCoreRowModel",
+            "useReactTable",
+            "ColumnDef"
+          ]
+        },
+        {
+          "source": "@/components/ui/table",
+          "specifiers": [
+            "Table",
+            "TableBody",
+            "TableCell",
+            "TableHead",
+            "TableHeader",
+            "TableRow"
+          ]
+        }
+      ],
+      "exports": [
+        "DataTable"
+      ],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "standards/.claude/templates/frontend/src/components/kpi-card.tsx": {
+      "filePath": "standards/.claude/templates/frontend/src/components/kpi-card.tsx",
+      "contentHash": "f3a2a1f43926e9856c759511042ccc50eff7ba3001588bb6adedc6c3e881cebc",
+      "functions": [
+        {
+          "name": "KpiCard",
+          "params": [
+            "{ label, value, status }"
+          ],
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/components/ui/card",
+          "specifiers": [
+            "Card",
+            "CardContent",
+            "CardHeader",
+            "CardTitle"
+          ]
+        }
+      ],
+      "exports": [
+        "KpiCard"
+      ],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    "standards/.claude/templates/frontend/src/routes/__root.tsx": {
+      "filePath": "standards/.claude/templates/frontend/src/routes/__root.tsx",
+      "contentHash": "c7425f23da6a583495bafd5cd767f6c58bbc7f0ae2ddac811c94eef51c44a757",
+      "functions": [
+        {
+          "name": "RootLayout",
+          "params": [],
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createRootRoute",
+            "Outlet"
+          ]
+        },
+        {
+          "source": "@/components/ui/sidebar",
+          "specifiers": [
+            "SidebarProvider"
+          ]
+        },
+        {
+          "source": "@/components/app-sidebar",
+          "specifiers": [
+            "AppSidebar"
+          ]
+        },
+        {
+          "source": "@/components/command-palette",
+          "specifiers": [
+            "CommandPalette"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "standards/.claude/templates/frontend/src/styles/globals.css": {
+      "filePath": "standards/.claude/templates/frontend/src/styles/globals.css",
+      "contentHash": "d1705a9a0517fd46e0a8ba89c3f75c8900f7ad628b9af90d45d3844bf3fd9b82",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.claude/templates/frontend/vite.config.ts": {
+      "filePath": "standards/.claude/templates/frontend/vite.config.ts",
+      "contentHash": "5a589aa31f35150c49c17c585736b272589ec0d2fed982b49db9995692543be6",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig"
+          ]
+        },
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "react"
+          ]
+        },
+        {
+          "source": "@tailwindcss/vite",
+          "specifiers": [
+            "tailwindcss"
+          ]
+        },
+        {
+          "source": "@tanstack/router-plugin/vite",
+          "specifiers": [
+            "tanstackRouter"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "standards/.github/ISSUE_TEMPLATE/bug.md": {
+      "filePath": "standards/.github/ISSUE_TEMPLATE/bug.md",
+      "contentHash": "c12e7799c51c3472794bb5381bde9ddc6726b65a6e2d1a85eed76ae07ecc7927",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.github/ISSUE_TEMPLATE/chore.md": {
+      "filePath": "standards/.github/ISSUE_TEMPLATE/chore.md",
+      "contentHash": "8dfdf2531fea3cca4b55ef9c8e32fe7440088a8740cea1520eaff7abe573f842",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.github/ISSUE_TEMPLATE/feature.md": {
+      "filePath": "standards/.github/ISSUE_TEMPLATE/feature.md",
+      "contentHash": "004051dcb9dd1ceec400d303c766230495187b4b349a777e786f51dacd1b461c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.github/PULL_REQUEST_TEMPLATE.md": {
+      "filePath": "standards/.github/PULL_REQUEST_TEMPLATE.md",
+      "contentHash": "640e38a489af2e07f85d41e5de503a22a7762e74765becb25ec31068fe8be41a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "standards/.github/workflows/deploy.yml": {
+      "filePath": "standards/.github/workflows/deploy.yml",
+      "contentHash": "3419c30113fd1bb0946af5f4a01ee348ccaacb092c30ae2b556988c30511871f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "standards/CHANGELOG.md": {
+      "filePath": "standards/CHANGELOG.md",
+      "contentHash": "08a16008f8bcf5e1c5b79bb73d40f51947ee9a7c4a818922c4e9c6d5b530688a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 46,
+      "hasStructuralAnalysis": false
+    },
+    "standards/CLAUDE.md": {
+      "filePath": "standards/CLAUDE.md",
+      "contentHash": "3a49e40fb8cf7389d8c7ed25cfd01bd9a7c8b611f02181a534cba1f2b6d7dc55",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 83,
+      "hasStructuralAnalysis": false
+    },
+    "standards/DESIGN.md": {
+      "filePath": "standards/DESIGN.md",
+      "contentHash": "6922a0d18d0ff10be7c7edb76e5a46192779f83981930db8b9b00654d15f63d2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 166,
+      "hasStructuralAnalysis": false
+    },
+    "standards/Makefile": {
+      "filePath": "standards/Makefile",
+      "contentHash": "81a9f0f895e081b619e2b11bab4a9cd8d3e11792f1cd0079556b5d8989dce28f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    "standards/README.md": {
+      "filePath": "standards/README.md",
+      "contentHash": "a8aad765957f089bf095f2de4fcf16aaf5b14fcb504a1f750184895ef3814131",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 45,
+      "hasStructuralAnalysis": false
+    },
+    "standards/docker-compose.ci.yml": {
+      "filePath": "standards/docker-compose.ci.yml",
+      "contentHash": "bffba18e563673065e8c9d7bc1e10a43255696dcda8fe4f642d6d7220d075b74",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "standards/docker/ci/Dockerfile.backend": {
+      "filePath": "standards/docker/ci/Dockerfile.backend",
+      "contentHash": "a6a09f804c0f3af38c541440dee45ba64836a6c23f45ea990622883ab4c38792",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "standards/docker/ci/Dockerfile.frontend": {
+      "filePath": "standards/docker/ci/Dockerfile.frontend",
+      "contentHash": "c3bfaf9498afaa0dd2e5e8652b51a5f4aedcb6bdef8402f11714d7ea5d8cb99d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "standards/docker/ci/run-ci.sh": {
+      "filePath": "standards/docker/ci/run-ci.sh",
+      "contentHash": "0eda60b6caba8798281d1315824e6922112beecc116c22f7a2152ed73ec7da83",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 101,
+      "hasStructuralAnalysis": false
+    },
+    "standards/docs/AGENTS.md": {
+      "filePath": "standards/docs/AGENTS.md",
+      "contentHash": "c338defa9c6dff5a2d91c030aa0cac181a8576eed4d1b643ca99fdc69c65ec7a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": false
+    },
+    "standards/docs/ARCHITECTURE.md": {
+      "filePath": "standards/docs/ARCHITECTURE.md",
+      "contentHash": "97e13bc8e049831d42276991972b4d0944a06827915ebc020a7e7206759e6e2a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": false
+    },
+    "standards/docs/CI_CD.md": {
+      "filePath": "standards/docs/CI_CD.md",
+      "contentHash": "79fadcbda84b2e79ed885120f6e5b13bdf7801f46d1f07eeb6470fbc7627095d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 85,
+      "hasStructuralAnalysis": false
+    },
+    "standards/docs/CODING_STANDARDS.md": {
+      "filePath": "standards/docs/CODING_STANDARDS.md",
+      "contentHash": "e5e06ebc32df452a92ca9aa6622f8702b4a80d4c3da0532453e37fdc21fcddcf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "standards/docs/DEVELOPMENT_WORKFLOW.md": {
+      "filePath": "standards/docs/DEVELOPMENT_WORKFLOW.md",
+      "contentHash": "d2017942aadabdbc3bf75ca8563a2f68a5d2a39c03be068f2ff55ecc331a65fe",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 133,
+      "hasStructuralAnalysis": false
+    },
+    "standards/docs/FRONTEND_STANDARDS.md": {
+      "filePath": "standards/docs/FRONTEND_STANDARDS.md",
+      "contentHash": "469a617156775ed9b31c6fe7213dc7271ab3d43d4c10462549b2f383cf875218",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 42,
+      "hasStructuralAnalysis": false
+    },
+    "standards/docs/REQUIREMENTS.md": {
+      "filePath": "standards/docs/REQUIREMENTS.md",
+      "contentHash": "78ab21060528d6c059e7e6de0ffa4a2702d2bbd78675055291a9f798a83d1c84",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "standards/docs/SETUP.md": {
+      "filePath": "standards/docs/SETUP.md",
+      "contentHash": "64ff31cca3cfb86a9a98db2cb7c8c7ea08af6c283f34b03b92b143ae05ee0aa1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 91,
+      "hasStructuralAnalysis": false
+    },
+    "tsconfig.json": {
+      "filePath": "tsconfig.json",
+      "contentHash": "6fc8bcf748e2fddf50528966dae2040f6e5f085f4c732eb2b3ae2d3fcacda805",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "vitest.config.ts": {
+      "filePath": "vitest.config.ts",
+      "contentHash": "792f26d18024a38e834167056d2506eac6fee46a8963cd8668f8609b8dd471fb",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest/config",
+          "specifiers": [
+            "defineConfig"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

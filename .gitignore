@@ -18,3 +18,5 @@ release/
 # ナレッジグラフ(.ua/)はコミットする。作業用の中間生成物だけ除外する
 .ua/intermediate/
 .ua/diff-overlay.json
+.ua/.trash-*/
+.ua/tmp/

@@ -1,0 +1,3175 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-08T05:35:14.583Z",
+  "files": {
+    "README.md": {
+      "overview": "GuardSmith の公開向け入口となる英語 README です。AI 開発標準を「配布できる config + linter」として扱うという製品の位置づけ、クイックスタート、ポリシーの書き方、標準更新の取り込み方、コマンド一覧までを一通り説明します。ツアーの Step 1 で全体像をつかむための文書で、ここに登場する lint / sync / bump / new が以降のステップで読む各モジュールに対応します。",
+      "sections": [
+        {
+          "title": "製品の位置づけと 6 つの機能",
+          "lineRange": [
+            1,
+            45
+          ],
+          "explanation": "ロゴとバッジに続き、「なぜ GuardSmith か」を説明します。リポジトリごとに `CLAUDE.md` がばらつき、配布したルールが静かに形骸化するという問題に対し、ESLint と同じ **配布できる config + linter** の関係を AI 開発標準に持ち込むのが基本の発想です。Distribute(`guard new`)/ Verify(`guard lint`)/ Repair(`guard sync`)/ Keep up(`guard bump`)/ Enforce in CI / Layer(`extends`)の 6 項目は、そのままコードベースの機能分割の地図になっています。",
+          "tourOrder": 1
+        },
+        {
+          "title": "クイックスタートと CI 導入",
+          "lineRange": [
+            46,
+            101
+          ],
+          "explanation": "新規プロジェクトは `guard new`、既存プロジェクトは `guard init` で始める 2 つの導線を示します。新規の場合、初期化が終わるまで `guard lint` が error を出すのは意図どおりで、未初期化テンプレートのまま運用されることを防ぐ設計です。すぐ直せない違反は `exemptions` に入れますが、理由・承認者・期限が必須で、**期限切れは error として表面化**します。後半は GitHub Action を 1 行で組み込む例と入力パラメータの表です。",
+          "tourOrder": 1
+        },
+        {
+          "title": "閉域網向けバンドル",
+          "lineRange": [
+            102,
+            114
+          ],
+          "explanation": "npm レジストリに到達できない環境向けに、依存をすべて同梱した単一バンドルを GitHub Release から取得して `node guardsmith-cli/guard.mjs lint` で実行する手順です。必要なのは GitHub へのアクセスと Node.js 20 以上だけです。ポリシーや標準の取得(`extends` / drift / sync)が GitHub のみに限定されているのは設計上の判断だと明記されています。"
+        },
+        {
+          "title": "ポリシーと preset",
+          "lineRange": [
+            116,
+            142
+          ],
+          "explanation": "`guard.policy.yaml` の最小例を示します。`extends` でタグ固定のリモート参照を取り込み、`ignore`(層をまたいで連結)、`rules`(同じ id の再定義で上書き)、`exemptions`(期限付き)の 4 要素で構成されます。`preset:baseline` と `preset:frontend` の役割、そして **リモート参照はタグ固定必須** というルールがここで初めて登場します。3 層モデルの詳細は docs/LAYERING.md に委ねています。",
+          "tourOrder": 1
+        },
+        {
+          "title": "標準更新の取り込み(bump / vars / drift3)",
+          "lineRange": [
+            144,
+            213
+          ],
+          "explanation": "`guard bump <tag>` が旧タグのマスターを base、新タグのマスターを theirs、自分のリポジトリを ours とする **3-way マージ** であることを説明します。プロジェクト側と標準側の両方が同じ箇所を書き換えた場合だけが衝突になり、衝突したファイルは上書きされず一覧表示されます。マージにはプレースホルダが何に置換されたかの辞書が必要なので、`guardsmith.vars.yaml` をコミットする点と、そこに秘密情報を入れてはいけない点が重要です。同じ比較は `drift3` チェックとして `guard lint` でも走り、適用可能な変更はルールの severity、衝突する変更は `info` で報告されます。",
+          "tourOrder": 1
+        },
+        {
+          "title": "CLAUDE.md の import budget",
+          "lineRange": [
+            215,
+            254
+          ],
+          "explanation": "`CLAUDE.md` は `@path` インポートでファイル全体を起動時コンテキストに読み込むため、行数だけでは実際の常駐量が分かりません。`import-budget` は本体とインポート先を合算した文字数を測り、トークン数は `chars / 4` の概算として出します。スキャンルートの外は一切読まない(`..`・絶対パス・`~/`・バックスラッシュを拒否し、`realpath` でも確認する)という安全策も説明されています。素の `@scope/pkg` がインポートと解釈されるため、パッケージ名はバッククォートで囲むという注意は実務上の落とし穴です。"
+        },
+        {
+          "title": "strict スキーマと走査対象",
+          "lineRange": [
+            256,
+            300
+          ],
+          "explanation": "ポリシースキーマは strict で、未知のキーは黙って捨てられずパースエラーになります。タイポでルールが静かに無効化されるのを防ぐための設計です。走査対象は「コミットされうるファイル」で、`.gitignore` に追従し、除外ツリーは走査後のフィルタではなく探索中に枝刈りされます。check ごとの `.gitignore` 追従の違いを表にまとめており、`json-path` が意図的に追従しない点と `file-absent` が ignore 済みファイルを「存在しない」と扱う点は覚えておく価値があります。"
+        },
+        {
+          "title": "コマンド一覧とアップグレード",
+          "lineRange": [
+            302,
+            331
+          ],
+          "explanation": "`guard new / init / lint / sync / bump / explain / version` の一覧と主なフラグ、終了コード(0 = 成功、1 = 衝突あり、2 = 実行エラー)をまとめています。後半は既存プロジェクトが新しい標準へ移行する際の案内で、リリースごとのチェックリストが docs/migration/ にあります。`drift3` を含む baseline は古い CLI では未知の check として拒否されるため、`extends` のタグを上げる前に CLI を更新する必要があります。",
+          "tourOrder": 1
+        },
+        {
+          "title": "謝辞とライセンス",
+          "lineRange": [
+            333,
+            355
+          ],
+          "explanation": "標準テンプレートが参照・推奨している外部プロジェクトと、主要なランタイム依存(zod、yaml、fast-glob、node-tar、node-diff3 など)を列挙します。Understand-Anything と security-audit スキルは同梱せず、タグやコミット SHA で固定して参照する方針であることが分かります。ライセンスは Apache-2.0 です。"
+        }
+      ]
+    },
+    "CLAUDE.md": {
+      "overview": "GuardSmith リポジトリ自身の `CLAUDE.md` で、Claude Code が起動時に読み込むプロジェクト指示書です。技術スタック、よく使うコマンド、ブランチ戦略、このリポジトリ固有のルールを短くまとめています。GuardSmith は自分自身も `guard lint` で検査する(dogfooding)ため、この文書は baseline が要求する契約見出しの実例にもなっています。ツアーの Step 1 で README と併せて読みます。",
+      "sections": [
+        {
+          "title": "プロジェクト概要",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "冒頭の引用で、GuardSmith が AI 開発標準の配布と統制を 1 つにしたツールキットであり、自分自身を `presets/self.yaml` で検査していることを宣言します。続く概要では、単一システムの pnpm workspace であること、目的が「ESLint + 公式 config」の関係を AI 開発標準に提供することだと述べています。ドキュメント言語のルール(原則日本語、公開ドキュメントは英語主体で `.ja.md` を併設)もここで決められています。",
+          "tourOrder": 1
+        },
+        {
+          "title": "技術スタックとコマンド",
+          "lineRange": [
+            13,
+            34
+          ],
+          "explanation": "TypeScript (strict) / Node.js 20 以上、pnpm workspace、zod、vitest(カバレッジ 80% ゲート)、eslint + prettier という構成と、日常的に使う pnpm コマンドの表です。`## 技術スタック` と `## よく使うコマンド` は、baseline の `claude-md/contract-headings` ルールが存在を要求する **契約見出し** で、agents や skills がこの見出しを参照します。`pnpm guard lint` がセルフ検査のコマンドです。",
+          "tourOrder": 1
+        },
+        {
+          "title": "ブランチ戦略",
+          "lineRange": [
+            36,
+            44
+          ],
+          "explanation": "`main` がリリースラインで、`vX.Y.Z` タグで配布します。機能開発は `feature/<topic>`、バグ修正は `fix/<topic>` から PR で `main` へ入れます。PR は lint / typecheck / test+coverage / guard lint がすべて GREEN の場合のみマージできます。タグで配布する運用は、リモート参照のタグ固定というツール自身の制約と対になっています。",
+          "tourOrder": 1
+        },
+        {
+          "title": "PJ 固有ルール",
+          "lineRange": [
+            46,
+            55
+          ],
+          "explanation": "コードを読むうえで最も重要な節です。`standards/` は配布マスターなのでプレースホルダや `gen:` コメントを含むのが正しく、整形や検査の対象から外すこと、`presets/baseline.yaml` を変えたらテンプレートとテストフィクスチャを同期させることが定められています。タグ固定必須、tarball 展開のパストラバーサル対策テスト必須、exemptions の期限必須という 3 つは、schema.ts・remote.ts・lint エンジンに実装された不変条件に直接対応します。`.ua/` のナレッジグラフをコミット対象にすること、セキュリティ監査スキルの使い方もここにあります。",
+          "tourOrder": 1
+        },
+        {
+          "title": "インポートと standards スタンプ",
+          "lineRange": [
+            57,
+            61
+          ],
+          "explanation": "`@docs/LAYERING.md` は Claude Code の `@` インポートで、この 1 行によって 3 層 overlay 設計の文書全体が起動時コンテキストに読み込まれます。`import-budget` チェックが測るのはまさにこの種の常駐量です。末尾の `<!-- standards: novexar/guardsmith v0.5.0 -->` は、どの標準版から生成されたかを追跡するスタンプで、baseline の `claude-md/standards-version` ルールが存在を確認します。"
+        }
+      ]
+    },
+    "docs/LAYERING.md": {
+      "overview": "GuardSmith の設計の背骨である 3 層 overlay(OSS baseline → 組織の private overlay → 各プロジェクト)を説明する設計文書です。`extends` によるルールのマージ規則、タグ固定の理由、テンプレート配布とリモート取得の仕様を定めています。ツアーの Step 2 にあたり、resolver.ts・remote.ts・bump.ts はこの文書の規則をそのまま実装したものです。",
+      "sections": [
+        {
+          "title": "3 層構造の概要",
+          "lineRange": [
+            1,
+            25
+          ],
+          "explanation": "ポリシーとテンプレートを「公開できる層」と「公開できない層」に分け、上の層が下の層を extend(継承 + 上書き)するという考え方を、CSS のカスケードになぞらえて説明します。Layer 1 は OSS の汎用ルールとテンプレート、Layer 2 は組織・顧客固有の追加と上書き、Layer 3 は各プロジェクトの `guard.policy.yaml` で、プロジェクト固有の調整と期限付き例外だけを持ちます。",
+          "tourOrder": 2
+        },
+        {
+          "title": "各層の YAML 例",
+          "lineRange": [
+            27,
+            74
+          ],
+          "explanation": "同じルール `claude-md/thin-diff` を題材に 3 層を追います。Layer 1 では `warn`、Layer 2 は同じ id を再定義して `error` に引き上げ、さらに顧客固有の `client-a/forbidden-terms` を追加します。Layer 3 は overlay を `extends` するだけで `rules` は空、代わりに期限と承認者付きの `exemptions` を持ちます。**同じ id の再定義が上書きになる** という仕組みを具体例で確認できます。",
+          "tourOrder": 2
+        },
+        {
+          "title": "マージ規則",
+          "lineRange": [
+            76,
+            88
+          ],
+          "explanation": "resolver が実装する 6 つの規則です。`extends` を宣言順に読み、`rules` は id をキーに後勝ちでマージします。一方 `exemptions` と `ignore` は上書きではなく **連結** されるため、組織 overlay の除外指定をプロジェクトが黙って落とすことはできません。リモート参照はタグ固定必須で、`guardsmith.vars.yaml` は各プロジェクトのもので上位層から継承されません。resolver.ts の `resolveDoc` を読むときはこの一覧と照らし合わせてください。",
+          "tourOrder": 2
+        },
+        {
+          "title": "3 層に分ける理由",
+          "lineRange": [
+            90,
+            96
+          ],
+          "explanation": "すべてを OSS に置くと顧客固有のルール(= 案件情報)を誤って公開してしまい、すべてを private に置くと OSS として共有できずコミュニティの改善も取り込めません。3 層に分けることで、OSS は汎用品として育ち、非公開情報は公開されず、各プロジェクトは数行の YAML を持つだけで済みます。"
+        },
+        {
+          "title": "テンプレートも同じ構造",
+          "lineRange": [
+            98,
+            109
+          ],
+          "explanation": "ルールだけでなく `standards/` のテンプレートも同じ 3 層で扱います。Layer 2 の private な標準は Layer 1 のコピーに固有部分を追記したものとして保守し、`guard sync` をそこへ向けます。Layer 3 のプロジェクトは `guard bump` で配布を受け取り、自分で書いた節は 3-way マージで生き残ります。衝突になるのは、プロジェクトが書き換え、かつ標準側も変更した節だけです。",
+          "tourOrder": 2
+        },
+        {
+          "title": "運用フロー",
+          "lineRange": [
+            111,
+            120
+          ],
+          "explanation": "標準を改訂してタグを切り、各プロジェクトで `guard bump <tag> --dry-run` により差分と衝突の予測を確認してから `guard bump <tag>` を実行する流れです。この 1 コマンドで `extends` のタグ、標準ファイル本体、`guardsmith.vars.yaml` が新タグへ移ります。`--write` なしの `guard sync` は **現在** ポリシーが固定しているタグとの比較なので、bump のプレビューにはならない点に注意が必要です。",
+          "tourOrder": 2
+        },
+        {
+          "title": "リモート取得の仕様",
+          "lineRange": [
+            122,
+            136
+          ],
+          "explanation": "`github:owner/repo[//path]@tag` 形式の参照がどう解決されるかを定めます。`//path` を省略すると extends はリポジトリルートの `guard.policy.yaml`、drift はリポジトリルートを指します。取得は codeload.github.com の tarball で、private リポジトリは `GITHUB_TOKEN` で認証し、`~/.guardsmith/cache/<owner>/<repo>/<tag>/` にキャッシュします。タグは不変という前提で再取得しません。tarball 展開時にパストラバーサルとリンクエントリを拒否し、キャッシュ外を指す `//path` も遮断するという安全策は remote.ts に実装されています。",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "packages/core/src/cli.ts": {
+      "overview": "`guard` コマンドのエントリポイントです。`main` がサブコマンド(init / lint / sync / bump / new / explain / version)を振り分け、フラグの解析と終了コード(0 = 成功、1 = 違反または衝突、2 = 実行エラー)の決定を担います。実際の処理は lint.ts・sync.ts・sync3.ts・bump.ts・resolver.ts などに委譲しているため、依存先が最も広いファイルの一つで、ツアーの Step 3 ではここを地図として各モジュールへ降りていきます。",
+      "sections": [
+        {
+          "title": "使い方コメントと import",
+          "lineRange": [
+            1,
+            45
+          ],
+          "explanation": "先頭の JSDoc が全サブコマンドの書式と終了コードの意味を一覧にしており、CLI の仕様書として読めます。import 文を見ると、このファイルが bump・initvars・lint・resolver・sync・sync3・vars といったコアモジュールを束ねる立場であることが分かります。`Drift3Context` や `PolicyDocument` は `import type` で取り込まれ、実行時の依存を増やしません。",
+          "tourOrder": 3
+        },
+        {
+          "title": "バージョン定数とテンプレート",
+          "lineRange": [
+            47,
+            89
+          ],
+          "explanation": "`VERSION`(npm パッケージの版)と `STANDARDS_TAG`(標準の内容の版)が別々に管理されている点に注目してください。標準の内容が変わったリリースでのみ後者を上げます。`INIT_TEMPLATE` は `preset:baseline` を参照する既存プロジェクト向け、`NEW_POLICY_TEMPLATE` はタグ固定のリモート参照を使う新規プロジェクト向けです。`NEW_VARS` の `vars` をあえて空にしているのは、init-project による記入漏れを lint で拾えるようにするためです。",
+          "tourOrder": 3
+        },
+        {
+          "title": "main によるコマンド振り分け",
+          "lineRange": [
+            91,
+            132
+          ],
+          "explanation": "`argv` の先頭をコマンド名として `switch` で分岐し、各ハンドラが返す数値をそのまま終了コードにします。未知のコマンドは usage を標準エラーへ出して 2 を返します。`rejectDryRun` は、フラグを解析しない `new` / `explain` に `--dry-run` が渡されたとき、黙って無視せずエラーにするための関数です。「dry-run のつもりだった」という取り違えを防ぐ安全策です。",
+          "tourOrder": 3
+        },
+        {
+          "title": "init と Flags の解析",
+          "lineRange": [
+            134,
+            204
+          ],
+          "explanation": "`init` は `guard.policy.yaml` が既にあれば上書きせず 2 を返します。`Flags` インターフェースが全コマンド共通のオプションを表し、`parseFlags` が手書きのループで解析します。未知のフラグは例外になり、`--format` の値も最後に検証されます。`allowDryRun` 引数が要点で、`--dry-run` は `guard bump` からの呼び出しでのみ受理されます。全コマンドで受理すると `guard sync --write --dry-run` が実際に書き込んでしまう事故になるためです。",
+          "tourOrder": 3
+        },
+        {
+          "title": "lint と drift3 の文脈構築",
+          "lineRange": [
+            206,
+            283
+          ],
+          "explanation": "`lint` は `loadPolicyWithMeta` で extends 解決済みのポリシーを得て `runLint` に渡し、結果を console / sarif / json のいずれかで出力します。`--out` 指定時はファイルに書いたうえでサマリ行だけを表示します。`drift3Context` は 3-way 検査に必要な旧・新マスターを用意しますが、vars が無い場合やマスター取得に失敗した場合は空の文脈を返して検査側に退避させます。標準の取得失敗で lint 全体が止まるのを避けるためで、ポリシー自体の不整合(`Drift3PolicyError`)だけは再 throw します。",
+          "tourOrder": 3
+        },
+        {
+          "title": "sync と 3-way モード",
+          "lineRange": [
+            285,
+            377
+          ],
+          "explanation": "`sync` は `--init-vars` なら vars の推定生成だけを行って終了します。ポリシーに `drift3` ルールが無ければ従来の節単位同期(`planSync` / `applySync`)のみを実行します。`syncThreeWay` は **先に 3-way の計画を作る** のが設計上の要で、衝突があれば節単位モードの適用も含めて止め、「衝突したら何も書かれない」を sync 全体で保証します。標準が巻き戻る downgrade と、未確定の置換値が残っている状態での書き込みは、どちらも終了コード 2 で拒否されます。",
+          "tourOrder": 3
+        },
+        {
+          "title": "bump の引数検証",
+          "lineRange": [
+            379,
+            400
+          ],
+          "explanation": "第 1 引数のタグを取り出し、欠けていれば usage を出して 2 を返します。`--format` や `--out` のような lint 専用フラグは、黙って無視せず未知のフラグとしてエラーにします。`parseFlags(rest, true)` で `--dry-run` を許可したうえで、実処理は bump.ts の `runBump` に委譲します。cli.ts 側はオプションの組み立てだけを担当する薄い層です。",
+          "tourOrder": 3
+        },
+        {
+          "title": "new による雛形展開",
+          "lineRange": [
+            402,
+            455
+          ],
+          "explanation": "`newProject` は展開先が空でないと拒否し、同梱の `standards/` を再帰コピーします。その後 `CLAUDE.md` の standards スタンプを現在の `STANDARDS_TAG` に書き換え、タグ固定の `guard.policy.yaml` と `guardsmith.vars.yaml` の雛形を書き出します。`restoreDotfiles` は、npm pack が `.gitignore` を常に除外するために `gitignore` という名前で同梱したファイルを元の名前へ戻す処理で、配布形態に起因する落とし穴への対処です。",
+          "tourOrder": 3
+        },
+        {
+          "title": "explain コマンド",
+          "lineRange": [
+            457,
+            477
+          ],
+          "explanation": "カレントディレクトリの `guard.policy.yaml` を extends 込みで解決し、指定された id のルールの severity・check 種別・description を表示します。ルールが実効ポリシーに無い場合や読み込みに失敗した場合は 2 を返します。コメントにあるとおり現状はポリシーの description を表示するだけの実装です。"
+        },
+        {
+          "title": "runCli と終了コードの扱い",
+          "lineRange": [
+            479,
+            501
+          ],
+          "explanation": "`runCli` は `main` を実行し、結果を `process.exit()` ではなく `process.exitCode` に設定します。リモート取得のハンドルが閉じ切る前に強制終了すると Windows で libuv のアサーションが発生し、意図した 2 ではなく 127 で落ちてしまうためで、コメントにその経緯が記されています。例外はここで捕捉して `error: ...` と表示し 2 にします。末尾の `import.meta.url` 比較は、このファイルが直接実行された場合だけ `runCli` を呼ぶための判定です。",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "packages/cli/bin/guard.js": {
+      "overview": "npm パッケージ `@guardsmith/cli` が `guard` コマンドとして公開する実行ファイルです。中身は `@guardsmith/core/cli` の `runCli` を呼ぶだけの 4 行で、ロジックは一切持ちません。ツアーの Step 3 で、配布用の薄いラッパーとコア実装が分離されていることを確認するためのファイルです。",
+      "sections": [
+        {
+          "title": "shebang と import",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "1 行目の `#!/usr/bin/env node` により、このファイルは Node.js スクリプトとして直接実行できます。2 行目で `@guardsmith/core/cli` というサブパスから `runCli` を取り込みます。CLI パッケージはコアパッケージに依存するだけで、コマンドの実装そのものは core 側の cli.ts にあります。",
+          "tourOrder": 3
+        },
+        {
+          "title": "runCli の呼び出し",
+          "lineRange": [
+            4,
+            4
+          ],
+          "explanation": "`runCli()` を呼ぶだけです。引数の取得(`process.argv`)、終了コードの設定、例外の表示はすべて `runCli` の内部で処理されるため、ここでは戻り値の Promise を待つ必要もありません。ラッパーを薄く保つことで、テスト対象のロジックを core に集約できます。",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "packages/core/src/index.ts": {
+      "overview": "`@guardsmith/core` パッケージの公開 API を定める barrel ファイルです。16 個のコアモジュールを `export *` で再エクスポートし、利用側が内部のファイル構成を知らずに import できるようにします。ツアーの Step 3 で、コアにどんなモジュールがあるかを一覧する目次として読めます。",
+      "sections": [
+        {
+          "title": "検証系モジュールの再エクスポート",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "スキーマ(schema)、ファイル列挙(glob)、lint エンジン(lint / checks / import-budget)、extends 解決(resolver)、リモート取得(remote)を公開します。これらは `guard lint` を構成する「検証」側のモジュール群で、ツアーの Step 4 から Step 7 で順に読みます。拡張子が `.js` なのは、ESM ではコンパイル後のファイル名で import を書く必要があるためです。",
+          "tourOrder": 3
+        },
+        {
+          "title": "配布系モジュールの再エクスポート",
+          "lineRange": [
+            9,
+            17
+          ],
+          "explanation": "節単位同期(sync)、アトミック書き込み(atomic)、置換値の記録(vars)、正規化(normalize)、3-way マージ(merge3 / sync3 / drift3)、vars の推定(initvars)、bump を公開します。こちらは `guard sync` / `guard bump` を構成する「配布」側で、ツアーの Step 9 から Step 11 に対応します。cli.ts はここに含まれておらず、`@guardsmith/core/cli` という別のサブパスから提供されます。",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "packages/core/src/schema.ts": {
+      "overview": "`guard.policy.yaml` と preset YAML の形を zod で定義する、リポジトリ内で最も多く参照されるファイルです。10 種類の check を discriminated union で表し、未知キーの拒否、リモート参照のタグ固定、`..` を含む走査パターンの拒否をスキーマの段階で強制します。ツアーの Step 4 にあたり、ここで定義された型が resolver・lint・sync のすべてに流れていきます。",
+      "sections": [
+        {
+          "title": "設計方針と共通プリミティブ",
+          "lineRange": [
+            1,
+            27
+          ],
+          "explanation": "冒頭コメントに 3 つの設計方針(check ごとに `with` を厳密化、未知キーは strict で拒否、target は enum で管理)が書かれています。`RULE_ID` は `<category>/<kebab-name>` 形式を正規表現で強制し、`Severity` は error / warn / info の 3 値です。`export const Severity` と `export type Severity` を同名で定義するのは zod の定番で、実行時のバリデータと TypeScript の型を 1 つの名前で扱えます。`Target` は現在 `claude-code` のみで、他は予約としてコメントに残されています。",
+          "tourOrder": 4
+        },
+        {
+          "title": "extends と drift の参照形式",
+          "lineRange": [
+            29,
+            58
+          ],
+          "explanation": "`ExtendsRef` は `preset:<name>`、`file:...yaml`、`github:owner/repo[//path]@tag` の 3 形式の union です。github 形式の正規表現は末尾の `@<tag>` を必須にしているため、**タグ固定はスキーマの時点で強制** されます。`DriftSource` も同じ github 形式と、ローカル開発用の `file:` を受け付けます。drift3 では `file:<dir>@<tag>` と書き `{tag}` を置換して旧・新 2 本のマスターを得る、という使い方がコメントで説明されています。",
+          "tourOrder": 4
+        },
+        {
+          "title": "パスパターンの安全検査",
+          "lineRange": [
+            60,
+            78
+          ],
+          "explanation": "`hasParentSegment` は glob パターンを `/` と `\\` で分割し、`..` セグメントを含むかを調べます。`guard sync` はマッチしたパスへ **書き込む** ため、`../**/*.md` のようなパターンはリポジトリ外への書き込み経路になります。ポリシーは remote extends から継承されうるので、上流が差し替えられてもプロジェクト外を書かれないよう、スキーマの段階で拒否しています。先頭 `!` の否定パターンは `!` を外してから判定します。",
+          "tourOrder": 4
+        },
+        {
+          "title": "ルール共通フィールド",
+          "lineRange": [
+            80,
+            94
+          ],
+          "explanation": "`RULE_BASE` は id・severity・description という全 check 共通のフィールドを、zod スキーマではなく素のオブジェクトとして持ちます。コメントが理由を説明しており、以前は `discriminatedUnion(...).and(RuleBase)` で合成していたところ、zod の intersection を通すと各ブランチの `.strict()` が効かなくなり、`with` のタイポが黙って捨てられていました。そこで共通フィールドを各ブランチへスプレッドで平坦化する方式に変えています。過去の不具合から得た設計判断として読む価値があります。",
+          "tourOrder": 4
+        },
+        {
+          "title": "ファイル系・内容系の check",
+          "lineRange": [
+            96,
+            157
+          ],
+          "explanation": "`file-exists` / `file-absent` / `content-match` / `max-lines` / `import-budget` の 5 種類です。どれも `...RULE_BASE` を展開し、`check` を `z.literal` で固定し、`with` とルール本体の両方に `.strict()` を付ける同じ形をしています。`content-match` は `.refine` で `must` と `must_not` の少なくとも一方を要求します。`import-budget` の `max_chars` と `max_depth` は省略可能で、深さの既定値は 4 です。",
+          "tourOrder": 4
+        },
+        {
+          "title": "frontmatter と json-path",
+          "lineRange": [
+            159,
+            200
+          ],
+          "explanation": "`frontmatter` は必須キーの配列と、キーごとの値を正規表現で縛る `schema` を持ちます。`json-path` は JSONPath 式 `query` と演算子 `op`(eq / ne / matches / not-matches / exists / absent)の組を `assert` 配列で受け取ります。`.refine` により、`exists` / `absent` 以外の演算子では `value` が必須です。演算子ごとに必要なフィールドが変わる制約を、型ではなく実行時の検証で表現しています。",
+          "tourOrder": 4
+        },
+        {
+          "title": "drift / drift3 / secret-scan",
+          "lineRange": [
+            202,
+            248
+          ],
+          "explanation": "`drift` は節単位の比較で、編集を許可する見出しを `allow_sections` で指定できます。`drift3` は vars 駆動の 3-way 検査で、`with` の意味が異なるため同じ check に同居させず別 check にしています。`allow_sections` をあえて持たせないのは誤用防止のためで、strict スキーマにより指定するとエラーになります。`secret-scan` は走査パスと、追加の検出パターン `extra_patterns` を受け取ります。",
+          "tourOrder": 4
+        },
+        {
+          "title": "Rule union と Exemption",
+          "lineRange": [
+            250,
+            278
+          ],
+          "explanation": "`Rule` は `check` を判別キーとする `z.discriminatedUnion` で、10 個のブランチを 1 段で束ねます。これにより、利用側で `rule.check === \"drift3\"` と比較すると `rule.with` の型が自動的に絞り込まれます。`Exemption` は rule・reason・expires・approved_by の 4 つがすべて必須で、`expires` は `YYYY-MM-DD` 形式に限定されます。「例外には期限が必須」というプロジェクトの原則がここで型として表現されています。",
+          "tourOrder": 4
+        },
+        {
+          "title": "PolicyDocument",
+          "lineRange": [
+            280,
+            300
+          ],
+          "explanation": "ポリシー全体の形です。`version` は `z.literal(1)`、`target` は enum、`extends` は省略可能です。`ignore` / `rules` / `exemptions` は `.default([])` を持つため、パース後は必ず配列になり、利用側で undefined を気にする必要がありません。`ignore` のコメントにあるとおり、extends では rules のような後勝ち上書きではなく連結されます。トップレベルにも `.strict()` が付いています。",
+          "tourOrder": 4
+        },
+        {
+          "title": "parsePolicy と重複検出",
+          "lineRange": [
+            302,
+            324
+          ],
+          "explanation": "`parsePolicy` は例外を投げず、`{ ok: true, policy }` か `{ ok: false, errors }` を返す判別共用体を返します。zod のエラーは `rules.0.with: ...` のようにパス付きの文字列へ整形されます。スキーマ検証が通った後に `findDuplicateRuleIds` で同一ドキュメント内の id 重複を検出する点が重要で、層をまたぐ再定義は上書きとして許すが、1 つのファイル内の重複は誤りとして拒否する、という区別がここで実現されています。",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "guard.policy.yaml": {
+      "overview": "GuardSmith リポジトリ自身に適用されるポリシーファイルです。`preset:self` を extends するだけの最小構成で、ルール本体は presets/self.yaml に置かれています。ツアーの Step 4 で schema.ts と並べて読むと、`PolicyDocument` スキーマの各フィールドが実際の YAML でどう書かれるかを確認できます。",
+      "sections": [
+        {
+          "title": "version / target / extends",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "`version: 1` と `target: claude-code` はスキーマ上どちらも必須で、取りうる値も固定です。`extends` の `preset:self` は `ExtendsRef` の 3 形式のうちローカル preset 参照にあたり、resolver が `presets/self.yaml` を探して読み込みます。一般のプロジェクトが使う `preset:baseline` ではなく `self` を使っているのは、このリポジトリが配布マスターそのものであり、生成されたプロジェクト向けのルールをそのまま当てはめられないためです。",
+          "tourOrder": 4
+        },
+        {
+          "title": "rules / exemptions / output",
+          "lineRange": [
+            5,
+            8
+          ],
+          "explanation": "`rules` と `exemptions` はどちらも空配列で、このリポジトリは preset のルールをそのまま受け入れ、例外も持っていないことが分かります。ここにルールを書くと、同じ id であれば preset 側の定義を上書きし、違う id であれば追加になります。`output.formats` は出力形式の指定で、スキーマ上は console / sarif / json から 1 つ以上を選びます。",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "packages/core/src/resolver.ts": {
+      "overview": "ポリシーの読み込みと `extends` の解決を担うモジュールで、docs/LAYERING.md のマージ規則の実装です。`preset:` / `file:` / `github:` の 3 種類の参照を多段でたどり、rules を id キーで後勝ちマージし、exemptions と ignore を連結します。あわせて drift / drift3 ルールが参照するマスターの位置を解決し、3-way マージに必要な旧タグ・新タグ 2 本のマスターを用意します。末尾には SARIF 出力も含まれます。ツアーの Step 5 にあたります。",
+      "sections": [
+        {
+          "title": "マージ規則の要約と import",
+          "lineRange": [
+            1,
+            30
+          ],
+          "explanation": "冒頭コメントがこのファイルの仕様書です。rules は後勝ち上書き、exemptions と ignore は連結、extends は多段解決で循環はエラー、という規則が並びます。drift3 が旧タグと新タグの 2 本のマスターを必要とする理由と、そのために解決前の source を残しておく設計もここで説明されています。`DEFAULT_STANDARDS_REPO` は bump と drift3 が既定で追随する配布元です。",
+          "tourOrder": 5
+        },
+        {
+          "title": "loadPolicy と loadPolicyWithMeta",
+          "lineRange": [
+            32,
+            76
+          ],
+          "explanation": "公開の入口です。`loadPolicyWithMeta` はファイルをパースし、`resolveDoc` で extends を解決したあと、drift / drift3 ルールの `with.source` を `driftOrigins` に記録してから `resolveDriftSources` で `file:` へ書き換えます。**書き換える前の参照を残す** のが要点で、drift3 は元の `github:...@tag` からタグを差し替えて 2 本のマスターを引く必要があるためです。循環検出用の `seen` には最初のファイル自身のキーを入れて開始します。",
+          "tourOrder": 5
+        },
+        {
+          "title": "resolveDoc によるマージ",
+          "lineRange": [
+            78,
+            108
+          ],
+          "explanation": "マージ規則の中核です。`extends` を宣言順に処理し、各参照を再帰的に解決してから、その rules を `Map` に id キーで `set` します。後から `set` したものが勝つので、最後にローカルの rules を入れることで「ローカル優先」が実現されます。exemptions と ignore は配列へ `push` して連結し、ignore だけは `Set` で重複を除きつつ宣言順を保ちます。循環は `seen` で検出し、target が異なるポリシーの extends もエラーにします。再帰のたびに `seen` を新しい `Set` へコピーするため、兄弟の extends が同じ preset を参照しても循環とは誤判定されません。",
+          "tourOrder": 5
+        },
+        {
+          "title": "loadRef による参照の読み込み",
+          "lineRange": [
+            110,
+            152
+          ],
+          "explanation": "参照の種類ごとに実ファイルを突き止めます。`preset:` は参照元ディレクトリの `presets/` と、同梱アセットの `presets/` の順に探します。`github:` は `ensureRepoCached` でタグのキャッシュを確保し、`containedJoin` でキャッシュ内に収まることを保証したうえでファイルを読みます。`guard bump` の場合は対象リポジトリの extends を **新タグで解決** します。旧タグのままだと、新しい baseline で対象パスが広がった場合に取りこぼすためです。戻り値の `key` が循環検出に使われます。",
+          "tourOrder": 5
+        },
+        {
+          "title": "drift source の file: 解決",
+          "lineRange": [
+            154,
+            184
+          ],
+          "explanation": "drift / drift3 ルールの source をローカルディレクトリへ解決し、`file:` 形式に書き換えた新しいルールを返します。元のルールは変更せず、スプレッドで新しいオブジェクトを作る非破壊の実装です。コメントが強調しているのは、`headTag` 指定時に節単位の `drift` も新タグで解決する点です。drift3 だけを新タグにすると、bump が skills を旧マスターの内容で上書きしてしまい、次の lint で乖離が再発します。",
+          "tourOrder": 5
+        },
+        {
+          "title": "drift3 のソース組み立て",
+          "lineRange": [
+            186,
+            266
+          ],
+          "explanation": "`buildDrift3Sources` は drift3 ルールごとに旧タグ(base)と新タグ(head)のマスターの組を作ります。vars が記録する基準タグは 1 本だけなので、対象リポジトリを指すルールだけが追随の対象になり、それ以外は `skipped` に入れて呼び出し側が警告します。別リポジトリの標準に自分のタグを当てると、同名タグの別の標準を黙って適用しかねないためです。対象ルールが 2 つ以上あれば `Drift3PolicyError` を投げます。この専用エラー型は、ネットワーク障害のような取得失敗とポリシーの不整合を区別するためのものです。",
+          "tourOrder": 5
+        },
+        {
+          "title": "対象リポジトリ判定と base マスター",
+          "lineRange": [
+            268,
+            302
+          ],
+          "explanation": "`targetsRepo` は参照が追随対象のリポジトリを指すかを、owner/repo を小文字化して比較します。`file:` はローカル開発用でリポジトリの概念が無いため常に対象です。`resolveBaseMasters` は旧マスターだけを解決する関数で、`--init-vars` のように base 側しか必要としない呼び出しのために、新タグの tarball 取得を省いてネットワーク往復を減らします。"
+        },
+        {
+          "title": "マスターの組の解決",
+          "lineRange": [
+            304,
+            341
+          ],
+          "explanation": "`resolveMasterPair` は 1 つの参照から base と head の 2 つのディレクトリを得ます。`github:` の場合は `ensureRepoCached` が存在を保証しますが、`file:` には保証が無いため、両方のディレクトリの存在を明示的に確認します。存在しないディレクトリを空のマスターとして扱うと「全ファイルが消えた」と誤判定し、何も適用せずタグだけ進めてしまうからです。`masterRoot` は `//path` をキャッシュ内に封じ込めたうえで、Windows のバックスラッシュをスラッシュへ正規化して返します。",
+          "tourOrder": 5
+        },
+        {
+          "title": "ローカル source とファイルのパース",
+          "lineRange": [
+            343,
+            365
+          ],
+          "explanation": "`parseLocalDriftSource` は `file:<dir>[@<tag>]` を分解し、`{tag}` をタグで置換する関数 `root` を返します。タグはパスに埋め込まれるため、`TAG_RE` に合わない値(`v..` など)は拒否してディレクトリの遡りを防ぎます。`parseFile` は YAML を読み、`parsePolicy` の結果が失敗なら、ファイルパスと全エラーを含む例外に変換します。schema.ts の「例外を投げないパース」を、ここで呼び出し側に都合のよい例外へ変えています。",
+          "tourOrder": 5
+        },
+        {
+          "title": "SARIF 2.1.0 出力",
+          "lineRange": [
+            367,
+            413
+          ],
+          "explanation": "`toSarif` は lint 結果を GitHub Code Scanning が読める SARIF 形式の JSON に変換します。severity を SARIF の level(error / warning / note)へ対応づけ、finding に現れたルール id だけを `rules` に載せます。exemption で抑制された finding は `suppressions` を付けて出力されるため、結果から消えるのではなく「抑制済み」として残ります。ファイルを持たない finding は `guard.policy.yaml` を位置として使います。"
+        }
+      ]
+    },
+    "packages/core/src/remote.ts": {
+      "overview": "`github:owner/repo[//path]@tag` 形式のリモート参照を解析し、codeload.github.com から tarball を取得して `~/.guardsmith/cache/` に展開・キャッシュするモジュールです。外部から取得したアーカイブをディスクへ展開するため、パストラバーサルとリンクエントリを拒否する安全策がここに集約されています。ツアーの Step 5 にあたり、resolver.ts の extends 解決と drift マスター解決の両方から使われます。",
+      "sections": [
+        {
+          "title": "仕様コメントと型定義",
+          "lineRange": [
+            1,
+            31
+          ],
+          "explanation": "冒頭コメントに取得方式・private 対応・キャッシュ・セキュリティの 4 点がまとめられています。`GithubRef` は参照を分解した結果、`RemoteOptions` は挙動を差し替えるオプションです。`fetchImpl` と `cacheDir` を注入できるようにしてあるのはテストのためで、実際のネットワークやホームディレクトリに触れずに取得処理を検証できます。",
+          "tourOrder": 5
+        },
+        {
+          "title": "参照文字列のパース",
+          "lineRange": [
+            33,
+            51
+          ],
+          "explanation": "`parseGithubRef` は正規表現で owner / repo / path / tag を取り出します。owner・repo・tag は URL とファイルパスの両方に使われるため、`SAFE_COMPONENT`(英数字・アンダースコア・ドット・ハイフンのみ)で厳格に検証し、`.` と `..` そのものも拒否します。スキーマ側にも形式チェックはありますが、ここでも独立に検証する多層防御になっています。",
+          "tourOrder": 5
+        },
+        {
+          "title": "キャッシュ位置と containedJoin",
+          "lineRange": [
+            53,
+            68
+          ],
+          "explanation": "`defaultCacheDir` は `~/.guardsmith/cache` を返します。`containedJoin` は、結合結果が必ず `root` の配下に収まることを保証する小さな関数です。`resolve` した絶対パスを `relative` で `root` からの相対パスに直し、それが `..` で始まるか絶対パスであれば例外を投げます。`//path` に `../` を仕込んでキャッシュ外のファイルを読ませる攻撃を防ぐためのもので、resolver.ts からも利用されます。",
+          "tourOrder": 5
+        },
+        {
+          "title": "キャッシュ確認とダウンロード",
+          "lineRange": [
+            70,
+            90
+          ],
+          "explanation": "`ensureRepoCached` の前半です。展開先 `<cache>/<owner>/<repo>/<tag>` が既にあれば、タグは不変という前提でそのまま返し、`noCache` のときだけ削除して取り直します。URL は `refs/tags/<tag>` を指す codeload のもので、ブランチは取得できません。トークンがあれば `Authorization: Bearer` ヘッダを付け、404 の場合は「タグが無いか、private リポジトリなら GITHUB_TOKEN を設定」というヒントをエラーに添えます。",
+          "tourOrder": 5
+        },
+        {
+          "title": "一時ディレクトリへの安全な展開",
+          "lineRange": [
+            92,
+            131
+          ],
+          "explanation": "tarball は `<dest>.tmp-<pid>` に展開し、成功した場合だけ最終位置へ `rename` します。途中で失敗しても壊れたキャッシュが残らないようにするためです。`strip: 1` で tarball の最上位ディレクトリを取り除き、`strict: true` で node-tar 自身の警告も例外へ昇格させます。危険なエントリは `filter` 内で throw せず `offenders` に記録してスキップし、展開後にまとめてエラーにします。コメントにあるとおり、filter 内での throw は tar のストリームパーサ内で未捕捉例外になるためです。",
+          "tourOrder": 5
+        },
+        {
+          "title": "tar エントリの安全性検査",
+          "lineRange": [
+            133,
+            144
+          ],
+          "explanation": "`assertSafeEntry` は 2 種類の危険を別々に扱います。シンボリックリンクとハードリンクは `false` を返して展開から除外します。標準の配布物には不要で、展開先の外へ書き込む経路になり得るためです。一方、絶対パスや `..` を含むパスは例外を投げ、黙ってスキップせずに取得全体を失敗させます。この関数は export されており、remote.test.ts が直接検証します。",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "presets/baseline.yaml": {
+      "overview": "標準テンプレートから生成されたプロジェクトに適用する基本ルール集で、`preset:baseline` として参照されます。標準の規約を機械判定できる形に落としたもので、必須構成、初期化の完了、CLAUDE.md の契約見出しと常駐量、frontmatter、マスターからの乖離、秘密情報、ナレッジグラフまでを検査します。ツアーの Step 6 にあたり、schema.ts で定義された各 check 種別の実際の使用例として読めます。",
+      "sections": [
+        {
+          "title": "ヘッダと必須構成",
+          "lineRange": [
+            1,
+            17
+          ],
+          "explanation": "冒頭で `version: 1` と `target: claude-code` を宣言します。このファイルは `extends` を持たない Layer 1 の起点です。最初のルール `structure/required-layout` は `file-exists` で、`CLAUDE.md`、agents、start-task / finish-task スキル、`docs/` の存在を error として要求します。ルール id が `<category>/<kebab-name>` 形式である点はスキーマの `RULE_ID` に対応します。",
+          "tourOrder": 6
+        },
+        {
+          "title": "初期化完了の検証",
+          "lineRange": [
+            19,
+            39
+          ],
+          "explanation": "`claude-md/initialized` と `agents/no-template-placeholder` は `content-match` の `must_not` を使い、二重波括弧のプレースホルダ、未初期化テンプレートの警告文、`gen:` コメントが残っていないことを確認します。README にあった「初期化が終わるまで lint が error を出す」という挙動は、この 2 つのルールが生み出しています。`standards/` 側の雛形がこれらの文字列を含むのが正しい、という CLAUDE.md のルールと表裏一体です。",
+          "tourOrder": 6
+        },
+        {
+          "title": "CLAUDE.md の契約と分量",
+          "lineRange": [
+            41,
+            79
+          ],
+          "explanation": "`claude-md/contract-headings` は、agents や skills が参照する 4 つの見出しが維持されていることを `must` で要求します。`claude-md/thin-diff` は本体の行数を 120 行以内に、`claude-md/import-budget` は `@` インポート先を含めた常駐量を 32000 文字以内に抑えるルールで、どちらも warn です。32000 は試行値とコメントされています。`claude-md/standards-version` は末尾のスタンプコメントの存在を確認します。新しい check を含む baseline は古い CLI では拒否される、という注意書きは strict スキーマの帰結です。",
+          "tourOrder": 6
+        },
+        {
+          "title": "agents と skills の frontmatter",
+          "lineRange": [
+            81,
+            107
+          ],
+          "explanation": "`agents/frontmatter` は name / description / tools を必須とし、`schema` で name を小文字のケバブケースに限定します。`skills/frontmatter` は name と description を要求します。間にある `agents/no-pinned-model` は、agent 定義に日付付きの model ID を直書きすることを warn で禁じ、エイリアスで最新版に解決させる方針を機械的に守らせます。",
+          "tourOrder": 6
+        },
+        {
+          "title": "マスターからの乖離検知",
+          "lineRange": [
+            109,
+            133
+          ],
+          "explanation": "2 つの方式が並びます。`drift/skills-sync` は節単位の `drift` で、`.claude/skills/**` をマスターと比較し、`## PJ固有手順` の節だけ編集を許可します。サードパーティ製の security-audit スキルはマスターを持たないため、否定パターンで対象から外しています。`drift/standards-sync` は 3-way の `drift3` で、CLAUDE.md・DESIGN.md・docs・agents を対象に、プロジェクトの編集を保ったまま標準の変更を取り込めるかを調べます。どちらの `source` もタグ固定で、`guard bump` が書き換える対象です。",
+          "tourOrder": 6
+        },
+        {
+          "title": "CI 方針の検査",
+          "lineRange": [
+            135,
+            142
+          ],
+          "explanation": "`ci/no-remote-test-workflows` は `.github/workflows/*.yml` に `pull_request` トリガーやテスト実行コマンドが書かれていないことを確認します。標準が「CI はローカルの Docker で実行し、GitHub Actions は deploy のみに使う」という方針を採っているためです。方針文書の内容を正規表現の `must_not` に翻訳した例として分かりやすいルールです。"
+        },
+        {
+          "title": "セキュリティルール",
+          "lineRange": [
+            144,
+            177
+          ],
+          "explanation": "`security/no-secrets-in-context` は `secret-scan` で CLAUDE.md、`guardsmith.vars.yaml`、`.claude/**` を走査します。vars ファイルはコミット対象なので、秘密情報が紛れ込むと必ず流出する経路になる、とコメントされています。`security/dangerous-permissions` は `json-path` で settings.json の許可リストに `rm -rf` やパイプでシェルへ流す curl が無いことを確認します。`security/audit-skill-installed` は既存プロジェクトへの猶予として warn にしてあり、組織で必須化する場合は overlay で error に上げる、という 3 層設計の使い方が示されています。",
+          "tourOrder": 6
+        },
+        {
+          "title": "ナレッジグラフ関連",
+          "lineRange": [
+            179,
+            215
+          ],
+          "explanation": "Understand-Anything プラグインが有効で、マーケットプレイスが ref で固定されていること、`.ua/` のグラフがコミットされていること、作業用の中間生成物が `.gitignore` で除外されていることを確認する 3 つのルールです。`plugin-enabled` で `exists` と `eq` を対で書いているのは、`eq` が結果 0 件でも通ってしまうためで、json-path チェックを書くときの落とし穴を示しています。グラフが最新かどうかは git 履歴が必要で既存の check では表現できない、という限界も正直に記されています。",
+          "tourOrder": 6
+        },
+        {
+          "title": "ランタイム成果物の除外",
+          "lineRange": [
+            217,
+            226
+          ],
+          "explanation": "`hygiene/guardsmith-artifacts-ignored` は `.gitignore` に `.guardsmith/` と `.claude/settings.local.json` の行があることを `must` で要求します。前者はリポジトリ名や SHA などプロジェクト固有の情報、後者は URL やトークンを含みうるため、コミットされないようにするのが目的です。`content-match` の正規表現が行頭アンカー `^` 付きで書かれている点から、このチェックが行単位で照合することが読み取れます。"
+        }
+      ]
+    },
+    "presets/frontend.yaml": {
+      "overview": "UI を持つプロジェクト向けの追加ルールセットです。baseline.yaml には含めず別 preset に切り出してあり、フロントエンドを持つプロジェクトだけが guard.policy.yaml の extends に追加します。ツアー Step 6 で見る「同じスキーマを用途別に使い分ける」例の一つで、4 本のルールはすべて severity が warn です。",
+      "sections": [
+        {
+          "title": "分離の理由と使い方",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "冒頭コメントが、この preset を baseline から分けた理由を説明しています。lint エンジンには「FE がある場合のみ適用」という条件付きルールが無いため、baseline に入れると BE のみのプロジェクトが常に誤警告を受けてしまいます。そこで FE を持つプロジェクトだけが `preset:frontend`(ローカル)または `github:...//presets/frontend.yaml@vX.Y.Z`(リモート、タグ固定必須)を extends に足す運用にしています。`version: 1` と `target: claude-code` は全ポリシー文書に共通のヘッダです。",
+          "tourOrder": 6
+        },
+        {
+          "title": "DESIGN.md の存在",
+          "lineRange": [
+            12,
+            19
+          ],
+          "explanation": "`frontend/design-md` は `file-exists` check でリポジトリルートの DESIGN.md を要求します。コメントにあるとおり、デザイン仕様書は UI 実装の前提であり、init-project スキルが雛形から具体化する想定です。",
+          "tourOrder": 6
+        },
+        {
+          "title": "shadcn/ui 設定の検査",
+          "lineRange": [
+            21,
+            31
+          ],
+          "explanation": "`frontend/shadcn-config` は components.json の存在だけを機械判定します。Tailwind v4 は CSS-first 設定が標準で `tailwind.config.*` を持たない構成がありうるため、Tailwind 設定ファイルそのものは必須にしていません。Tailwind 設定の所在は components.json 内のフィールドが指す、という割り切りがコメントに書かれています。",
+          "tourOrder": 6
+        },
+        {
+          "title": "競合 UI ライブラリの禁止",
+          "lineRange": [
+            33,
+            43
+          ],
+          "explanation": "`frontend/no-competing-ui-libs` は `content-match` の `must_not` で package.json を走査し、`@mui/`・`antd`・`@chakra-ui/` の依存宣言を検出します。パターンは JSON のキーとして現れる形(先頭の二重引用符つき)で書かれており、説明文などに偶然含まれる文字列を拾いにくくしています。標準スタック(shadcn/ui + Tailwind)との混在を防ぐのが目的です。",
+          "tourOrder": 6
+        },
+        {
+          "title": "DESIGN.md の具体化完了",
+          "lineRange": [
+            45,
+            54
+          ],
+          "explanation": "`frontend/design-md-initialized` は DESIGN.md に二重波括弧のプレースホルダや `<!-- gen:` コメントが残っていないことを確認します。存在チェック(`frontend/design-md`)と対になっており、「ファイルはあるが雛形のまま」という状態を検出します。`must_not` の値は正規表現として評価されるため、波括弧はエスケープされています。",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "presets/self.yaml": {
+      "overview": "GuardSmith リポジトリ自身を検査する dogfooding 用の preset です。baseline.yaml は「standards/ テンプレートから生成されたプロジェクト」向けなので、ツール本体には適用ルールを調整したこの preset を使います。リポジトリの guard.policy.yaml が `preset:self` を extends する先がこのファイルで、ツアー Step 6 の 3 つ目の preset にあたります。",
+      "sections": [
+        {
+          "title": "位置づけと注意書き",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "冒頭コメントが baseline との使い分けを説明しています。重要なのは 4〜5 行目の注意で、standards/ は配布マスターでありプレースホルダや `gen:` コメントを含むのが正しい状態なので、プレースホルダ検査の対象に standards/ を含めてはいけません。この前提を壊すと自己検査が常に失敗します。",
+          "tourOrder": 6
+        },
+        {
+          "title": "必須構成の検査",
+          "lineRange": [
+            9,
+            24
+          ],
+          "explanation": "`structure/required-layout` は `file-exists` でリポジトリの骨格(CLAUDE.md、LICENSE、presets/baseline.yaml、packages/core の src と test、standards/CLAUDE.md、docs/LAYERING.md など)を error で要求します。末尾が `/` のパスはディレクトリとして扱われ、lint エンジン側で配下のパターンに展開されます。",
+          "tourOrder": 6
+        },
+        {
+          "title": "CLAUDE.md の初期化と契約見出し",
+          "lineRange": [
+            26,
+            47
+          ],
+          "explanation": "`claude-md/initialized` はルートの CLAUDE.md にプレースホルダ・未初期化警告・`gen:` コメントが残っていないことを `must_not` で確認します。`claude-md/contract-headings` は `must` で 4 つの見出し(技術スタック / よく使うコマンド / ブランチ戦略 / PJ固有ルール)の存在を行頭アンカー付きで要求します。これらは agents や skills が参照する契約であり、改名されると参照が壊れるため error になっています。",
+          "tourOrder": 6
+        },
+        {
+          "title": "肥大化と常駐量の上限",
+          "lineRange": [
+            49,
+            70
+          ],
+          "explanation": "`claude-md/thin-diff` は `max-lines` で本体 120 行を上限とし、`claude-md/import-budget` は `@` インポート先を含めた合計文字数を `max_chars: 32000` で制限します。行数だけでは「薄い本体が多数の文書を取り込む」ケースを見逃すため、2 つのルールを併用しています。32000 はコメントで試行値(約 8,000 tokens 目安)と明記されています。`claude-md/standards-version` は末尾のバージョンスタンプコメントの維持を確認します。",
+          "tourOrder": 6
+        },
+        {
+          "title": "秘密情報と危険な permission",
+          "lineRange": [
+            72,
+            99
+          ],
+          "explanation": "`security/no-secrets-in-context` は `secret-scan` でドキュメント・設定・presets・standards を走査します。`!.claude/worktrees/**` の否定パターンで、リポジトリ全体のコピーを含むエージェントの一時 worktree を対象から外しています。`security/dangerous-permissions` は `json-path` で `.claude/settings.json` の `permissions.allow` 各要素に `rm -rf` や curl をシェルへパイプする形が含まれないことを `not-matches` で検査します。",
+          "tourOrder": 6
+        },
+        {
+          "title": "監査スキルとナレッジグラフ",
+          "lineRange": [
+            101,
+            143
+          ],
+          "explanation": "baseline と同じ 4 ルールを自リポジトリにも適用する部分です。security-audit スキルの導入、Understand-Anything プラグインの有効化とマーケットプレイスの ref 固定、`.ua/` のコミット、作業用中間生成物の .gitignore 除外を確認します。116 行目のコメントが示すとおり、`eq` は結果 0 件でも通ってしまうため `exists` と対で書くのが定石です。",
+          "tourOrder": 6
+        },
+        {
+          "title": ".env のコミット禁止",
+          "lineRange": [
+            145,
+            149
+          ],
+          "explanation": "`hygiene/no-env-file` は `file-absent` で `.env` が存在しないことを error で要求します。秘密情報は環境変数で管理するという方針を、ファイルの不在という単純な条件で機械検証しています。",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "packages/core/src/lint.ts": {
+      "overview": "`guard lint` の本体です。解決済みのポリシーを受け取り、各ルールを check 種別ごとのハンドラへ振り分け、finding を集約したうえで期限付きの exemption を適用します。file-exists / content-match / secret-scan の 3 種はこのファイルに実装があり、残りは checks.ts・import-budget.ts・drift3.ts に委譲されます。ツアー Step 7 の中心となるファイルです。",
+      "sections": [
+        {
+          "title": "ヘッダと import",
+          "lineRange": [
+            1,
+            17
+          ],
+          "explanation": "依存先を見ると、このファイルがエンジンの結節点であることが分かります。走査は glob.ts、型は schema.ts、個別の検査は checks.ts / import-budget.ts / drift3.ts から取り込みます。冒頭コメントは実装済み check を 3 種と書いていますが、これは初期版の記述で、下の `runRule` の switch は 10 種すべてを振り分けています。",
+          "tourOrder": 7
+        },
+        {
+          "title": "結果モデル",
+          "lineRange": [
+            19,
+            37
+          ],
+          "explanation": "`Finding` は 1 件の指摘を表し、`file` と `line` は任意です(リポジトリ全体に対する指摘では省略されます)。`suppressed` は exemption で抑制されたことを示すフラグで、finding を消すのではなく印を付けて残す設計です。`LintResult.ok` は「未抑制の error が 0 件」を意味し、CLI の終了コード判定の根拠になります。",
+          "tourOrder": 7
+        },
+        {
+          "title": "既定の secret パターン",
+          "lineRange": [
+            39,
+            60
+          ],
+          "explanation": "`DEFAULT_SECRET_PATTERNS` は AWS アクセスキー、秘密鍵ブロック、GitHub / Slack トークン、Azure 接続文字列、汎用の代入形式を検出します。コメントにあるとおり誤検知を抑えるため「値の形が資格情報らしい」ものに限定し、キー名だけでは検知しません。export されているのは、`guard sync --init-vars` が推定値の検査に同じパターンを使うためです。",
+          "tourOrder": 7
+        },
+        {
+          "title": "runLint: エンジン本体",
+          "lineRange": [
+            62,
+            94
+          ],
+          "explanation": "`createGlobScope` を 1 回だけ呼び、全ルールで同じスコープを使い回します。これにより .gitignore の探索と読み込みが 1 度で済みます。ルールを順に実行して生の finding を集めた後、`applyExemptions` を通してから統計を数えます。`now` を引数で受け取れるのは、exemption の期限判定をテストで固定できるようにするためです。",
+          "tourOrder": 7
+        },
+        {
+          "title": "runRule: check の振り分け",
+          "lineRange": [
+            96,
+            124
+          ],
+          "explanation": "`rule.check` を判別キーにした switch で各ハンドラへ振り分けます。`Rule` は discriminated union なので、各 case の中では `rule.with` の型がその check 用に絞り込まれます。default 節が無いため、スキーマに check 種別が追加されたのにここへ case を足し忘れると、戻り値の型エラーとして気付ける構造です。",
+          "tourOrder": 7
+        },
+        {
+          "title": "file-exists",
+          "lineRange": [
+            126,
+            144
+          ],
+          "explanation": "パスごとにスコープ経由で glob し、1 件もヒットしなければ finding を出します。末尾が `/` のパスはディレクトリ指定とみなし、`**` を付けて `onlyFiles: false` で検索します。走査は .gitignore を尊重するため、ignore 対象のパスは「コミットされないので存在しない」と扱われる点に注意が必要です。",
+          "tourOrder": 7
+        },
+        {
+          "title": "content-match",
+          "lineRange": [
+            146,
+            190
+          ],
+          "explanation": "対象ファイルを読み、`must` の各パターンが見つからなければ違反、`must_not` の各パターンが見つかれば違反とします。正規表現は `m` フラグ付きで生成されるため、`^` は各行頭にマッチします(契約見出しの検査がこれに依存します)。対象ファイルが 1 件も無い場合は、存在確認は file-exists の責務として info に留めます。`must_not` の違反には `lineOf` で求めた行番号が付きます。",
+          "tourOrder": 7
+        },
+        {
+          "title": "secret-scan",
+          "lineRange": [
+            192,
+            222
+          ],
+          "explanation": "既定パターンにルールの `extra_patterns` を追加し、対象ファイルごとに全パターンを試します。パターンごとに最初の一致位置を 1 件報告する実装です。メッセージにはパターン名だけを載せ、検出した値そのものは出力しません。ログ経由の二次流出を避けるための意図的な設計で、コメントにも明記されています。",
+          "tourOrder": 7
+        },
+        {
+          "title": "exemption の適用",
+          "lineRange": [
+            224,
+            246
+          ],
+          "explanation": "各 exemption の `expires` を当日の終わり(UTC 23:59:59)として評価し、期限切れならそれ自体を error の finding として追加します。有効なものだけが `active` マップに入り、同じ ruleId の finding に `suppressed: true` を付けます。元の finding は書き換えずスプレッドで新しいオブジェクトを作っています。期限切れの例外が error として表面化するこの挙動は、プロジェクトルールで「壊してはならない設計」とされています。",
+          "tourOrder": 7
+        },
+        {
+          "title": "行番号計算と console 出力",
+          "lineRange": [
+            248,
+            268
+          ],
+          "explanation": "`lineOf` は一致位置までの改行数から 1 起点の行番号を求める小さなヘルパーです。`formatConsole` は finding を 1 行ずつ整形し、抑制されたものは重大度の代わりに `SUPPRESSED` と表示します。末尾に PASSED / FAILED と件数の内訳を出力します。",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "packages/core/src/checks.ts": {
+      "overview": "lint エンジンから呼ばれる 5 種の check(file-absent / max-lines / frontmatter / json-path / drift)の実装です。いずれもルールとスコープを受け取り `Finding` の配列を返す同じ形をしています。末尾の `normalizeEol` と `splitSections` は drift 検査だけでなく `guard sync` 側からも共用されます。ツアー Step 7 で lint.ts の次に読むファイルです。",
+      "sections": [
+        {
+          "title": "ヘッダと import",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "YAML パーサ(yaml)と JSONPath 実装(jsonpath-plus)を取り込みます。`Finding` 型は lint.ts から、`Rule` 型は schema.ts から型のみ import しており、lint.ts との相互参照は型レベルに留まります。",
+          "tourOrder": 7
+        },
+        {
+          "title": "file-absent",
+          "lineRange": [
+            12,
+            31
+          ],
+          "explanation": "file-exists の逆で、パターンにヒットしたファイルごとに finding を出します。引数の型が `Extract<Rule, { check: \"file-absent\" }>` になっているため、`rule.with.paths` に型安全にアクセスできます。",
+          "tourOrder": 7
+        },
+        {
+          "title": "max-lines",
+          "lineRange": [
+            33,
+            54
+          ],
+          "explanation": "対象ファイルを改行で分割した要素数を行数とし、`limit` を超えたら違反とします。末尾に改行があるファイルは最後の空要素も 1 行として数えられる点は、上限ぎりぎりのファイルで意識しておくとよい挙動です。",
+          "tourOrder": 7
+        },
+        {
+          "title": "frontmatter の抽出と検査",
+          "lineRange": [
+            56,
+            113
+          ],
+          "explanation": "`extractFrontmatter` は先頭の `---` で囲まれたブロックを YAML として解析し、ブロックが無い・解析に失敗した・オブジェクトでない場合は null を返します。`checkFrontmatter` は null なら 1 件報告して次のファイルへ進み、そうでなければ `required` のキーが欠落または空でないこと、`schema` で指定された正規表現に値が合うことを確認します。`schema` の検査は値が存在する場合だけ行われるので、必須にしたいキーは `required` にも書く必要があります。",
+          "tourOrder": 7
+        },
+        {
+          "title": "json-path",
+          "lineRange": [
+            115,
+            185
+          ],
+          "explanation": "対象ファイルを拡張子で JSON か YAML か判定して読み込み、各 assert のクエリ結果を演算子ごとに評価します。先頭コメントのセマンティクスが重要で、`eq` / `matches` は「すべての結果が条件を満たす」ことを求めるため、結果が 0 件なら違反になりません。preset 側で `exists` と対に書かれるのはこのためです。対象ファイルが無い場合は info、解析失敗はルールの severity で報告します。",
+          "tourOrder": 7
+        },
+        {
+          "title": "drift: 節単位の比較",
+          "lineRange": [
+            187,
+            248
+          ],
+          "explanation": "マスターとプロジェクトのファイルを `## ` 見出し単位で比較する従来方式の drift 検査です。`source` は `file:` のみ扱い、`github:` 参照は事前に `file:` へ解決されている前提です(未解決なら info でスキップします)。`allow_sections` に挙げた見出しは差分を許可し、それ以外は完全一致を要求します。比較前に CRLF を LF へ正規化するので、Windows のチェックアウトで誤検知しません。",
+          "tourOrder": 7
+        },
+        {
+          "title": "共用ヘルパー",
+          "lineRange": [
+            250,
+            271
+          ],
+          "explanation": "`normalizeEol` は CRLF を LF に揃えます。`splitSections` は `## ` で始まる行を境界にしてテキストを Map に分割し、最初の見出しより前の部分は空文字キーに入ります。どちらも export されており、drift 検査と `guard sync` の比較前処理で同じ意味論を共有するための部品です。",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "packages/core/src/import-budget.ts": {
+      "overview": "CLAUDE.md と `@` インポート先を合わせた「起動時に常駐する量」を測る check の実装です。行数だけを見る max-lines では、本体が薄くても複数の文書を取り込む CLAUDE.md を軽量と誤判定するため、合計文字数を可視化し任意で上限を課します。Markdown からの参照抽出、root 外を読まないための二重の封じ込め、再帰走査、結果の整形という流れで構成されています。ツアー Step 7 の一部で、Step 13 の SECURITY.md が言及する「root 外を読まない」性質もここにあります。",
+      "sections": [
+        {
+          "title": "仕様と設計判断のコメント",
+          "lineRange": [
+            1,
+            52
+          ],
+          "explanation": "ファイル全体の設計根拠をまとめた長いコメントです。前半は公式仕様の確認事項(`@` は文中でも有効、相対パスはインポート元ファイル基準、再帰は 4 hops まで、コードスパンとフェンスドコードブロックは読み飛ばす)を列挙しています。後半は仕様に書かれておらず実装で補った点で、日本語文書での終端文字、メールアドレスの除外、unresolved のノイズ抑制、realpath による重複排除、root 外を読まないための二重防御が説明されています。コードを読む前にここを押さえると、各正規表現の意図が分かります。",
+          "tourOrder": 7
+        },
+        {
+          "title": "import と定数",
+          "lineRange": [
+            53,
+            66
+          ],
+          "explanation": "`DEFAULT_IMPORT_MAX_DEPTH = 4` は公式仕様の再帰上限に合わせた既定値です。`BREAKDOWN_LIMIT` は内訳に列挙するファイル数の上限、`CHARS_PER_TOKEN` は 1 token を 4 文字とみなす粗い換算で、実測ではなく目安であることがコメントで明示されています。",
+          "tourOrder": 7
+        },
+        {
+          "title": "参照の型と正規表現",
+          "lineRange": [
+            68,
+            106
+          ],
+          "explanation": "`IMPORT` は否定の後読みを使い、`@` の直前がメールアドレスのローカル部を構成する文字でない場合だけインポートとみなします。空白を必須にしないのは、日本語文書では `@` の前に空白が無いのが普通だからです。終端文字には全角括弧や読点・句点も含めています。`isPathShaped` は区切りも拡張子も無い参照や末尾が非 ASCII の参照を「報告する価値が無い」と判定し、スコープ付きパッケージ名などのノイズを抑えます。",
+          "tourOrder": 7
+        },
+        {
+          "title": "参照抽出の本体",
+          "lineRange": [
+            108,
+            169
+          ],
+          "explanation": "`extractImportRefs` は行を順に読み、フェンスドコードブロックの内側は丸ごと飛ばし、それ以外は空行区切りの段落(chunk)にまとめてから処理します。段落単位にするのは、行をまたぐコードスパンを正しくマスクしつつ、閉じていないバッククォートの影響を次の段落へ持ち越さないためです。`refsInLine` はグローバル正規表現の `lastIndex` を毎回 0 に戻してから走査し、末尾の句読点を落とします。",
+          "tourOrder": 7
+        },
+        {
+          "title": "コードスパンのマスク",
+          "lineRange": [
+            171,
+            223
+          ],
+          "explanation": "`maskCodeSpans` はバッククォートの連続数を数え、同じ個数の閉じを探して、その範囲を同じ長さの空白に置き換えます。削除ではなく空白化なので行番号と桁位置が保たれ、後段の行番号報告がずれません。閉じが見つからないバッククォートはコードスパンではないとみなし、原文のまま残します。",
+          "tourOrder": 7
+        },
+        {
+          "title": "パス解決(文字列レベル)",
+          "lineRange": [
+            225,
+            258
+          ],
+          "explanation": "`resolveImportRef` は参照をインポート元ファイルのディレクトリ基準で root 相対の posix パスへ解決します。`~` 始まり、バックスラッシュを含むもの、絶対パスは null を返し、呼び出し側は読みに行きません。バックスラッシュを弾くのは、Windows の `path.win32.join` が後段で区切りとして解釈し root 外へ解決されるのを防ぐためです。`normalizeRelative` は `..` で root を脱出するパスを null にします。",
+          "tourOrder": 7
+        },
+        {
+          "title": "root 封じ込め(リンクレベル)",
+          "lineRange": [
+            260,
+            324
+          ],
+          "explanation": "防御の 2 段目です。`resolveInsideRoot` は読み込み直前に realpath を取り、root の realpath 配下にあるかを確認します。これで root 内のシンボリックリンクが外を指すケースを防ぎます。`isInsideRoot` は区切り文字付きの接頭辞で判定するため、`root2/` を `root/` の配下と誤判定しません。`realpathSync.native` を使うのは、大文字小文字を区別しないファイルシステムで表記ゆれを同一キーに正規化するためです。結果は real / outside / missing の判別共用体で返します。",
+          "tourOrder": 7
+        },
+        {
+          "title": "再帰走査",
+          "lineRange": [
+            326,
+            411
+          ],
+          "explanation": "`Walk` は走査中の状態で、キーはすべて realpath です。`visitRef` は参照ごとに解決 → root 外判定 → 存在判定 → 循環検出 → 深さ判定の順に進みます。同じファイルに「同じかより浅い深さ」で到達済みなら打ち切りますが、深い経路で先に到達していた場合は降り直します。これにより結果が深さ優先の探索順に依存しません。文字数の加算は初回到達時のみで、別名による二重計上を防ぎます。",
+          "tourOrder": 7
+        },
+        {
+          "title": "check 本体と起点の測定",
+          "lineRange": [
+            413,
+            464
+          ],
+          "explanation": "`checkImportBudget` は起点ファイルの列挙だけをスコープ(ignore / .gitignore)に従わせ、インポート先は明示参照なので常に読みます。`measureEntry` は起点自体も `resolveInsideRoot` を通し、root 外に解決される場合は測定しません。走査後、深さ上限で打ち切った参照のうち、別の浅い経路で測定できたものは「深すぎる」報告から除外します。",
+          "tourOrder": 7
+        },
+        {
+          "title": "finding の組み立て",
+          "lineRange": [
+            466,
+            497
+          ],
+          "explanation": "`buildFindings` は常に info の要約(ファイル数・合計文字数・概算 token と内訳)を出し、`max_chars` が指定されていて超過した場合だけルールの severity で違反を追加します。上限を設定しなくても可視化だけは得られる設計です。`formatBreakdown` は大きい順に並べ、上限を超える分は件数と合計にまとめます。",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "packages/core/src/glob.ts": {
+      "overview": "lint と sync の全ファイル走査を集約する glob ヘルパーです。fast-glob の `ignore` で走査を枝刈りし、結果を ignore パッケージで最終フィルタすることで、.gitignore と同じ意味論を保ちながら巨大な無関係ディレクトリへ降りないようにしています。正確性(git が追跡するファイルを誤って除外しない)を速度より優先する方針が全体を貫いています。ツアー Step 7 で、各 check が共通して使う `GlobScope` の出どころです。",
+      "sections": [
+        {
+          "title": "方式選定のコメント",
+          "lineRange": [
+            1,
+            39
+          ],
+          "explanation": "採用方式と不採用案、その根拠を記した設計メモです。globby の `gitignore: true` は走査後の結果をフィルタするだけで枝刈りされないため、実測値を添えて不採用としています。中心となる論点は否定行(`!`)との関係で、深い階層の否定が浅い階層の除外を打ち消しうる行からは枝刈りパターンを作らない、というルールを具体例つきで説明しています。枝刈りを諦めても最終フィルタが正確性を担保する、という二段構えを理解するのが要点です。",
+          "tourOrder": 7
+        },
+        {
+          "title": "import と公開型",
+          "lineRange": [
+            40,
+            69
+          ],
+          "explanation": "`ALWAYS_IGNORED` は `.git` 配下を常に除外します。`GlobScope` は走査の基点、fast-glob に渡す枝刈り用 ignore、最終フィルタ関数 `isIgnored` の 3 つを持つ不変オブジェクトです。`GitignoreFile` は 1 つの .gitignore を、置かれたディレクトリ(`base`)と行配列で表します。",
+          "tourOrder": 7
+        },
+        {
+          "title": "createGlobScope",
+          "lineRange": [
+            71,
+            97
+          ],
+          "explanation": "スコープを組み立てる入口で、1 回の lint / sync につき 1 度だけ呼ぶ前提です。`gitignore: false` なら policy の ignore だけを使います。ネストした .gitignore の探索は、ルートの .gitignore から導いた枝刈りパターンだけで行います。git 自身も除外済みディレクトリには降りないので挙動が一致します。全ファイルが揃った後、否定行を踏まえて枝刈りパターンを作り直す二段階になっています。",
+          "tourOrder": 7
+        },
+        {
+          "title": "最終フィルタの生成",
+          "lineRange": [
+            99,
+            117
+          ],
+          "explanation": "`createIgnoreMatcher` は .gitignore 群を深さの昇順に安定ソートしてから ignore パッケージへ追加します。ignore パッケージは後から追加した行が優先されるため、この順序付けで「深い .gitignore ほど優先」という git の規則を再現します。fast-glob の列挙順は保証されないので、ソートが無いと深い否定行が浅い除外行に負けることがあります。",
+          "tourOrder": 7
+        },
+        {
+          "title": "globFiles",
+          "lineRange": [
+            119,
+            132
+          ],
+          "explanation": "各 check が呼ぶ列挙関数です。`dot: true` でドットファイルも対象にし、スコープの枝刈り ignore を渡したうえで、結果を `isIgnored` でフィルタします。返り値は root 相対の posix パスです。`onlyFiles` は指定されたときだけ fast-glob に渡し、未指定なら fast-glob の既定に任せます。",
+          "tourOrder": 7
+        },
+        {
+          "title": ".gitignore の収集と読込",
+          "lineRange": [
+            134,
+            174
+          ],
+          "explanation": "`collectNestedGitignoreFiles` はルート以外の .gitignore を探して読み込みます。`readGitignore` は空行・コメント・末尾空白を除いた行配列を返し、ファイルが無ければ空配列です。読み取りに失敗した場合は黙って空扱いにせず、パスを添えて例外を投げます。読めた・読めないを取り違えると走査範囲が静かに変わってしまうためです。",
+          "tourOrder": 7
+        },
+        {
+          "title": "ネスト行の root 基準化",
+          "lineRange": [
+            176,
+            194
+          ],
+          "explanation": "`rebaseLine` はネストした .gitignore の行を root 基準のパターンへ書き換えます。アンカー付きの行は `base/` を前置し、非アンカーの行は「その .gitignore 配下の任意の深さ」を意味するので `base/**/` を前置します。`isAnchored` は git の規則どおり、先頭の `/` または末尾以外に `/` を含む行をアンカー扱いにします。否定の `!` は外して処理した後に付け直します。",
+          "tourOrder": 7
+        },
+        {
+          "title": "枝刈りパターンの導出",
+          "lineRange": [
+            196,
+            245
+          ],
+          "explanation": "`derivePrunePatterns` は各 .gitignore について、自身と配下の .gitignore にある否定行の最終セグメントを集め、除外行の最終セグメントと衝突するものは枝刈りに使いません。上位(ancestor)の否定は、より深い除外行が勝つため無視してよいという判断です。`PrunePattern` は「配下」と「要素そのもの」を分けて持ちます。`UNSAFE_FOR_FASTGLOB` は gitignore と micromatch で解釈が食い違いうる文字を含む行を除外するための正規表現です。",
+          "tourOrder": 7
+        },
+        {
+          "title": "セグメントの衝突判定",
+          "lineRange": [
+            247,
+            280
+          ],
+          "explanation": "`finalSegment` はパターンの最後の要素を取り出し、glob メタ文字を含まないかどうかも併せて返します。`segmentsCollide` は双方リテラルなら完全一致、片方だけ glob なら micromatch で照合、双方 glob なら保守的に衝突とみなします。交差判定が難しい場合は「枝刈りしない」側に倒す、という安全側の設計です。",
+          "tourOrder": 7
+        },
+        {
+          "title": "fast-glob 形式への変換",
+          "lineRange": [
+            282,
+            297
+          ],
+          "explanation": "`toFastGlobIgnore` は .gitignore の 1 行を fast-glob の ignore パターンへ変換し、安全に変換できない行は null を返します。micromatch の `**` は 0 セグメントにもマッチするため、配下だけを表すのに `/**/*` を使っている点が細かな注意点です。末尾 `/` のディレクトリ限定行は同名ファイルを除外してはならないので、`entry` を持たせません。",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "standards/CLAUDE.md": {
+      "overview": "各プロジェクトへ配布される CLAUDE.md の雛形(配布マスター)です。未初期化警告、`gen:` 生成規約のバナー、二重波括弧のプレースホルダを含むのが正しい状態で、init-project スキルがこれを具体化します。4 つの契約見出しと末尾の standards スタンプは、baseline.yaml のルールや normalize.ts の処理が前提とする構造です。ツアー Step 8 の起点となるファイルです。",
+      "sections": [
+        {
+          "title": "未初期化警告ブロック",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "プレースホルダが残っている間はリポジトリが未初期化であることを伝える引用ブロックです。Claude Code はセッション開始時に CLAUDE.md を読むため、この警告が初期化フローへの誘導として働きます。初期化完了時に削除する前提で、normalize.ts の `stripUninitializedWarning` もこの形を除去対象にしています。",
+          "tourOrder": 8
+        },
+        {
+          "title": "gen: 生成規約バナー",
+          "lineRange": [
+            6,
+            21
+          ],
+          "explanation": "初期化を行うエージェント向けの生成規約を HTML コメントとして同梱した部分です。プレースホルダは推測で埋めずオーナーに確認すること、`gen:` コメントは完成版から削除すること、4 つの見出し名は契約なので改名・削除しないこと、`@` 参照は常駐するため最小限にすること、末尾スタンプを維持することが定められています。バナー内に `gen:` コメントの書式例そのものが引用されており、normalize.ts がコメント終端の検出で特別な扱いをする理由になっています。",
+          "tourOrder": 8
+        },
+        {
+          "title": "タイトルとプロジェクト概要",
+          "lineRange": [
+            22,
+            33
+          ],
+          "explanation": "プロジェクト名・オーナー・リポジトリ・目的をプレースホルダで受ける冒頭部です。`{{単一システム | モノレポ}}` のような選択式のキーもあり、キー文字列がそのまま guardsmith.vars.yaml のキーになります。節の先頭にある `gen:` コメントが、その節の書き方を個別に指示しています。",
+          "tourOrder": 8
+        },
+        {
+          "title": "技術スタックとコマンド表",
+          "lineRange": [
+            35,
+            54
+          ],
+          "explanation": "契約見出しのうち「技術スタック」と「よく使うコマンド」です。コマンド表は agents や skills が品質ゲートとして実際に実行する前提なので、scaffold 後に動作確認してから確定するよう `gen:` コメントが指示しています。採用しない層は行ごと削除する運用で、その場合のキーは vars への記録が不要になります。",
+          "tourOrder": 8
+        },
+        {
+          "title": "ブランチ戦略",
+          "lineRange": [
+            56,
+            65
+          ],
+          "explanation": "3 つ目の契約見出しです。ブランチの階層図と、作業ブランチの命名規則(type / Issue 番号 / slug)、PR の作成者と昇格の権限分担を定めています。ブランチ名から Issue 番号を逆引きする外部ツールとの契約である旨が明記されています。",
+          "tourOrder": 8
+        },
+        {
+          "title": "PJ固有ルール",
+          "lineRange": [
+            67,
+            69
+          ],
+          "explanation": "4 つ目の契約見出しで、そのプロジェクトだけの制約を箇条書きにする場所です。雛形ではプレースホルダ 1 行だけを持ち、無ければ「特記事項なし」と書くよう指示されています。",
+          "tourOrder": 8
+        },
+        {
+          "title": "詳細ドキュメント表",
+          "lineRange": [
+            71,
+            80
+          ],
+          "explanation": "関連文書を「読む条件」とともに列挙する表です。`@` を付けて常駐させるのは CODING_STANDARDS だけで、他は通常のパスで記載します。これは import-budget check が測る常駐量を抑えるための設計で、必要になったときだけ読む文書を区別しています。",
+          "tourOrder": 8
+        },
+        {
+          "title": "standards バージョンスタンプ",
+          "lineRange": [
+            82,
+            82
+          ],
+          "explanation": "展開元の標準のバージョンを示す HTML コメントです。削除せず維持することが生成規約で求められ、preset 側のルールがその存在を検査します。normalize.ts はこの行を対象タグへ書き換え、`guard bump` が vars の `standards` と揃えて更新します。",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "standards/README.md": {
+      "overview": "`guard new` で展開されたリポジトリに同梱される README の雛形です。初期化手順、同梱物の構成、標準更新への追随方法、雛形を編集する際の設計原則を説明します。配布先でプロジェクト自身の README に書き換えてよい前提の文書で、ツアー Step 8 では standards/ 全体の案内役として読みます。",
+      "sections": [
+        {
+          "title": "冒頭の説明",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "このリポジトリが GuardSmith の `guard new` で標準雛形から展開されたものであることを伝え、未初期化なら以下の手順に進むよう案内します。",
+          "tourOrder": 8
+        },
+        {
+          "title": "初期化手順",
+          "lineRange": [
+            6,
+            17
+          ],
+          "explanation": "Claude Code の起動 → init-project スキルによる具体化 → `lint` による機械検証 → コミット、という流れです。CLAUDE.md 冒頭の未初期化警告が初期化フローの引き金になること、lint が PASS するまでが初期化であることが明示されています。配布(テンプレート)と統制(lint)が対になっていることが分かる箇所です。",
+          "tourOrder": 8
+        },
+        {
+          "title": "同梱物の構成",
+          "lineRange": [
+            19,
+            30
+          ],
+          "explanation": "展開されるファイルのツリーです。CLAUDE.md、baseline をタグ固定で extends する guard.policy.yaml、agents / skills / templates を持つ `.claude/`、docs の雛形、GitHub の Issue / PR テンプレートで構成されます。",
+          "tourOrder": 8
+        },
+        {
+          "title": "標準更新への追随",
+          "lineRange": [
+            32,
+            37
+          ],
+          "explanation": "extends のタグを上げ、lint で drift を確認し、sync の dry-run と `--write` で取り込む手順です。`## PJ固有手順` セクションの追記が保全される点は、節単位の同期方式の性質を反映しています。",
+          "tourOrder": 8
+        },
+        {
+          "title": "設計原則",
+          "lineRange": [
+            39,
+            44
+          ],
+          "explanation": "雛形を編集する際の約束事 4 点です。`gen:` コメント方式、契約見出しの固定、エージェント雛形の標準節の固定、バージョンスタンプによる追跡が挙げられています。ここで `gen:` コメントの書式がインラインコードとして引用されており、normalize.ts が「コードスパン内のコメント開始は無視する」処理を持つ理由の実例になっています。",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "standards/.claude/agents/qa-engineer.md": {
+      "overview": "配布される QA エージェント定義の雛形です。実装者から独立した品質ゲートとして、コードレビュー・動作/受入検証・セキュリティレビューの 3 つを必須責務とし、作業フローと報告項目、守るべき原則を定めています。プロジェクト名やテストコマンドはプレースホルダで、init-project が具体化します。ツアー Step 8 で、agent 定義も CLAUDE.md と同じ仕組みで配布されることを示す例です。",
+      "sections": [
+        {
+          "title": "gen: 生成規約",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "この雛形の具体化ルールを記した `gen:` コメントです。プレースホルダをプロジェクトのテストスタックで埋めること、「担当」「作業フロー」「原則」「再発防止の検証条件」の各節は標準であり削除・緩和・改変を禁じる(追記は可)こと、完成後にコメントを削除することが指示されています。",
+          "tourOrder": 8
+        },
+        {
+          "title": "frontmatter",
+          "lineRange": [
+            7,
+            13
+          ],
+          "explanation": "エージェントのメタデータです。`name`、役割を説明する `description`、使用モデル、effort、利用可能なツールを宣言します。lint の frontmatter check が検査対象とするのはこの種のブロックです。この雛形では `gen:` コメントが先頭にあるため、コメントを削除して初めて frontmatter がファイル先頭に来る点に注意してください。",
+          "tourOrder": 8
+        },
+        {
+          "title": "コードレビューと受入検証",
+          "lineRange": [
+            15,
+            35
+          ],
+          "explanation": "役割の宣言と、必須責務の 1 つ目・2 つ目です。コードレビューでは競合・冪等性、データ整合性、権限、入力境界、性能、設計欠陥の観点を挙げています。動作・受入検証では受入条件の 1 項目ずつの確認、正常系と異常系、3 層のテスト設計、FE の a11y、カバレッジ 80% 以上の確認を求めます。",
+          "tourOrder": 8
+        },
+        {
+          "title": "セキュリティレビュー",
+          "lineRange": [
+            37,
+            47
+          ],
+          "explanation": "全 PR で security-audit スキルのガイダンスモードを使い差分をレビューする責務です。信頼境界の侵害と具体的な結果を示せるものだけを `confirmed` とし、確定できないものは `needs_validation` にするという判定基準が示されています。スキルが導入されていない場合は未実施として報告し合格にしない、という扱いも定められています。リポジトリ全体のフル監査は PM の担当で、QA は差分を受け持つ分担です。",
+          "tourOrder": 8
+        },
+        {
+          "title": "作業フローと報告項目",
+          "lineRange": [
+            49,
+            67
+          ],
+          "explanation": "対象の確定から報告・再確認までの 7 ステップです。実装者の会話履歴を引き継がず独立したコンテキストで始めること、報告に対象コミットの SHA・確認項目・実行コマンドと結果・未実施の検証・未解決の指摘・合否を必ず含めることが求められます。`confirmed` の脆弱性は公開 Issue に詳細を書かず PM へ直接報告する、という扱いも含まれます。",
+          "tourOrder": 8
+        },
+        {
+          "title": "原則",
+          "lineRange": [
+            69,
+            76
+          ],
+          "explanation": "QA の独立性を保つための原則です。実装コードは修正しない、実装者の自己申告だけで合格にしない、予算や時間の都合で合格にしない、変更後のコードを検証済み扱いにしない、といった項目が並びます。いずれも「自分で実行した結果を根拠にする」という一点に収束します。",
+          "tourOrder": 8
+        },
+        {
+          "title": "再発防止の検証条件",
+          "lineRange": [
+            78,
+            92
+          ],
+          "explanation": "過去に欠陥となった型と、それに対応する必須の検証条件を対にした表です。競合、部分失敗後の重複作成、同期カーソルの取りこぼし、API 変更による FE 破損、a11y と失敗表示が挙げられています。末尾の引用は、カバレッジ 80% がこれらの検証の代替にならないことを強調しています。",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "standards/.claude/skills/init-project/SKILL.md": {
+      "overview": "配布される init-project スキルの手順書です。雛形からコピーされたリポジトリをプロジェクト用に初期化する流れ(インタビュー → その場編集 → 自己検証)と、その後のマスター更新への追随方法を定めています。guardsmith.vars.yaml への記録規則や `guard bump` の終了コードなど、CLI 側の実装と対応する記述が多く、ツアー Step 8 から Step 9・10 への橋渡しになる文書です。",
+      "sections": [
+        {
+          "title": "frontmatter と導入",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "スキルの `name` と `description` を持つ frontmatter と、スキルの位置づけです。description には、CLAUDE.md にプレースホルダが残る未初期化状態で最初に実行するという発動条件が書かれています。プロジェクト固有の内容はすべてこの手順でその場編集する、という方針が示されます。",
+          "tourOrder": 8
+        },
+        {
+          "title": "手順1: インタビュー",
+          "lineRange": [
+            11,
+            20
+          ],
+          "explanation": "オーナーに確認する項目の一覧です。推測で埋めないことが強調され、既存コードがある場合は先に調査して確認事項を「調査結果の承認」に減らすよう求めています。エージェント構成はスタックに応じて取捨選択します。",
+          "tourOrder": 8
+        },
+        {
+          "title": "手順2: その場編集",
+          "lineRange": [
+            22,
+            35
+          ],
+          "explanation": "具体化の対象ファイルと作業内容を表にまとめた部分です。CLAUDE.md、docs、agents、`.github/`、ローカル CI 構成、guardsmith.vars.yaml が対象になります。各ファイルの `gen:` コメントが生成規約であること、標準と明記された節は削除・緩和できないことが定められています。",
+          "tourOrder": 8
+        },
+        {
+          "title": "vars の記録規則",
+          "lineRange": [
+            37,
+            64
+          ],
+          "explanation": "置換した全プレースホルダを guardsmith.vars.yaml に記録する規則です。キーは二重波括弧の内側の文字列をそのまま使い、値は実際に書き込んだ文字列と一字一句一致させます。これは normalize.ts がマスターを同じ値で描画し直して 3-way マージの基準にするためで、ずれると差分が正しく取れません。ファイルはコミット対象なので秘密情報を入れないこと、削除した行やファイルにしか現れないキーは記録不要であることも定めています。",
+          "tourOrder": 8
+        },
+        {
+          "title": "FE 分岐と共通導入物",
+          "lineRange": [
+            66,
+            93
+          ],
+          "explanation": "フロントエンドの有無による分岐と、全プロジェクト共通の導入物です。FE がある場合は DESIGN.md を具体化し、extends に frontend preset をタグ固定で追加します。FE が無い場合は関連ファイルを削除します。続いて security-audit スキルの導入とナレッジグラフの初回生成が指示されています。",
+          "tourOrder": 8
+        },
+        {
+          "title": "手順3: 自己検証",
+          "lineRange": [
+            95,
+            117
+          ],
+          "explanation": "初期化完了を宣言する前に機械的に確認するチェックリストです。プレースホルダと `gen:` コメントの残置、契約見出し、コマンドの実動作、CLAUDE.md の行数と `@` インポートの制限、vars の網羅性とスタンプとの一致などが並びます。多くの項目は baseline の lint ルールと対応しており、手順書と機械検証が同じ基準を共有しています。",
+          "tourOrder": 8
+        },
+        {
+          "title": "bump / sync の仕様",
+          "lineRange": [
+            119,
+            153
+          ],
+          "explanation": "マスター更新を手作業で取り込まず `guard bump <tag>` を使う理由と、コマンドの挙動を説明します。`guard sync` の dry-run は現在のタグが基準なので、上げたときの差分を予見できるのは `guard bump <tag> --dry-run` だけです。書き込みは 1 つのバッチで行われ、途中失敗時は元へ戻ります。表にはフラグと終了コード(0 / 1 / 2)の意味がまとめられ、vars の基準タグが policy より新しい場合の巻き戻し拒否も記述されています。",
+          "tourOrder": 8
+        },
+        {
+          "title": "追随の手順と完了後",
+          "lineRange": [
+            155,
+            170
+          ],
+          "explanation": "bump の実行手順 4 ステップです。衝突があると何も書かずに終了コード 1 で止まり、衝突したファイルだけを解決してから `guard sync --write` で適用します。vars が無い古いプロジェクトは先に `guard sync --init-vars` で雛形を生成します。最後に、初期化後の最初の開発は start-task スキルで着手することが案内されています。",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "packages/core/src/normalize.ts": {
+      "overview": "配布テンプレート(standards/)を「プロジェクトに具体化された状態」へ寄せる正規化モジュールです。3-way マージの base と theirs は、同じ vars・同じ手順で正規化した旧マスターと新マスターである必要があるため、処理の順序をここに固定しています。`gen:` コメントと未初期化警告の除去、スタンプの書き換え、プレースホルダの描画を提供し、ツアー Step 9 の中心となるファイルです。",
+      "sections": [
+        {
+          "title": "正規化の順序",
+          "lineRange": [
+            1,
+            16
+          ],
+          "explanation": "5 段階の手順(EOL 正規化 → gen コメント除去 → 未初期化警告の除去 → スタンプ書き換え → プレースホルダ描画)とその理由を述べたコメントです。gen コメントの除去を先に行うのは、コメント内の説明文にプレースホルダの例が含まれており、先に描画すると説明文まで置換されてしまうためです。手順がずれると全行が差分になるという前提が、このモジュールの存在理由です。",
+          "tourOrder": 9
+        },
+        {
+          "title": "正規表現と定数",
+          "lineRange": [
+            18,
+            34
+          ],
+          "explanation": "`PLACEHOLDER_RE` は二重波括弧のトークンを捉え、キーにはスラッシュや縦棒を含む任意の文字列を許します。`STAMP_RE` はタグを `vX.Y.Z` の形に固定しています。緩めると不正な値がタグとして読み出され、マスターのパス組み立てに混入しうるためです。`UNINITIALIZED_WARNING_RE` は警告の見出し行と、それに続く引用行のまとまりにマッチします。",
+          "tourOrder": 9
+        },
+        {
+          "title": "パイプライン本体",
+          "lineRange": [
+            36,
+            60
+          ],
+          "explanation": "`normalizeMaster` が上記の順序をそのままコードにした関数です。スタンプの書き換えは `stamp` が指定されたときだけ行います。戻り値の `NormalizeResult` は描画後のテキストに加え、vars に無く描画できなかったキーを `unresolved` として返します。`stampFor` はスタンプ本文を固定の owner/repo とタグから組み立てます。",
+          "tourOrder": 9
+        },
+        {
+          "title": "gen コメントの除去",
+          "lineRange": [
+            62,
+            99
+          ],
+          "explanation": "`stripGenComments` は正規表現一発ではなく、コメントの開始と終了を順に探すスパン走査で実装されています。standards には複数行バナー・行内・2 行にまたがる形が混在し、単純な正規表現では取りこぼすか、`gen:` を含まないコメントまで巻き込むためです。インラインコード内の開始記号は読み飛ばし、`gen:` を含まないコメントは保持します。削除した行が空行として残らないよう直後の改行 1 個も落とします。",
+          "tourOrder": 9
+        },
+        {
+          "title": "コメント終端とコードスパン判定",
+          "lineRange": [
+            101,
+            129
+          ],
+          "explanation": "`findCommentClose` はインラインコードスパン内の終端記号を終端とみなしません。standards/CLAUDE.md の生成規約バナーが gen コメントの書式そのものを例示しており、最短一致で終端を採るとバナーの後半が本文へ漏れ出すためです。`inCodeSpan` は同じ行の先行バッククォートが奇数個かどうかで判定する簡易な方式です。`collapseBlankRuns` は除去後に残った空行の連続を畳みます。",
+          "tourOrder": 9
+        },
+        {
+          "title": "警告除去とスタンプ書換",
+          "lineRange": [
+            131,
+            142
+          ],
+          "explanation": "`stripUninitializedWarning` は未初期化警告の引用ブロックを取り除きます。`rewriteStamp` は置換に文字列ではなく関数を渡しています。文字列を渡すと `$&` などが置換パターンとして解釈されるためで、外部由来の値を `replace` に渡すときの定石です。スタンプが無いテキストは変更されません。",
+          "tourOrder": 9
+        },
+        {
+          "title": "プレースホルダの描画と抽出",
+          "lineRange": [
+            144,
+            173
+          ],
+          "explanation": "`renderPlaceholders` はキーを vars で置換し、未登録のキーはリテラルのまま残して `unresolved` に積みます。例外を投げずに続行するのは、1 つの未解決キーで sync 全体を止めないためです。`Object.hasOwn` を使うことで、プロトタイプ由来のプロパティ名がキーとして解決されるのを防いでいます。空キーはプレースホルダとして扱いません。`extractPlaceholderKeys` は同じ正規表現でキーの一覧を出現順・重複なしで返します。",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "packages/core/src/vars.ts": {
+      "overview": "プロジェクトルートに置かれる `guardsmith.vars.yaml` の読み込み・zod 検証・書き出し・更新を担当するモジュールです。このファイルは standards テンプレートのプレースホルダに入れる置換値と、同期の基準タグ(`standards`)の唯一の出どころで、3-way 取り込み(sync3)が base / theirs を具体化するときに使われます。ツアーの Step 9「正規化とプレースホルダ」で、normalize.ts の展開処理に値を供給する側として登場します。",
+      "sections": [
+        {
+          "title": "役割と基本定数",
+          "lineRange": [
+            1,
+            25
+          ],
+          "explanation": "冒頭コメントが、vars ファイルが「マスターを PJ の値で具体化する」ための置換値と基準タグを持つことを説明しています。`TAG_RE` は `vX.Y.Z` 形式だけを許す正規表現で、タグ固定というツール全体の制約をここでも緩めないことが明記されています。`TODO_VALUE` は値を決められなかったキーに入れるリテラルで、これが残っている間は書き込み系の操作が拒否される、という安全装置の起点になります。",
+          "tourOrder": 9
+        },
+        {
+          "title": "タグ比較と未確定キー",
+          "lineRange": [
+            27,
+            45
+          ],
+          "explanation": "`compareTags` は先頭の `v` を外して `.` で分割し、3 つの数値を順に比べる単純な semver 風比較です。戻り値の正負で新旧が分かり、「基準タグが配布タグより新しい」= 標準の巻き戻しを検出するために sync3 や drift3 から使われます。`pendingVars` は値が `TODO` のままのキーを列挙する関数で、`trim()` してから比較するため前後の空白があっても未確定として扱われます。",
+          "tourOrder": 9
+        },
+        {
+          "title": "zod スキーマと型",
+          "lineRange": [
+            47,
+            62
+          ],
+          "explanation": "`VarsDocument` は `version`(リテラル 1)、`standards`(タグ正規表現に一致する文字列)、`vars`(文字列から文字列への record)からなるスキーマです。`.strict()` により未知のキーは検証エラーになり、同名の型を `z.infer` で導出することでスキーマと型が常に一致します。`BaseTagResolution` は基準タグの出どころ(`vars` か `stamp` か)と、食い違ったスタンプのタグを呼び出し側へ伝えるための型です。",
+          "tourOrder": 9
+        },
+        {
+          "title": "読み込みと検証",
+          "lineRange": [
+            64,
+            87
+          ],
+          "explanation": "`loadVars` はファイルが無ければ `null` を返し、壊れていれば例外を投げるという使い分けをしています。「無い」は節単位モードへ退避できる正常系、「壊れている」は続行してはいけない異常系だからです。`parseVars` は YAML の構文エラー、ルートが mapping でないケース、スキーマ違反をそれぞれファイル名付きのメッセージに包んで投げるので、利用者はどのファイルの何が悪いかをすぐ特定できます。",
+          "tourOrder": 9
+        },
+        {
+          "title": "不変更新とシリアライズ",
+          "lineRange": [
+            89,
+            132
+          ],
+          "explanation": "`withStandardsTag` は入力を変更せず、`standards` だけを差し替えた新しいオブジェクトを返します。`serializeVars` は説明コメントを先頭に付け、キーを昇順に並べ、キーと値を必ずクォートして YAML テキストを組み立てます。`header` と `keyNotes` オプションで追加のコメント行を差し込めるようになっており、`--init-vars` が推定結果の注記を書き込むのに使われます。vars が空のときは最後の行を `vars: {}` に置き換える点にも注目してください。",
+          "tourOrder": 9
+        },
+        {
+          "title": "standards 行のその場書き換え",
+          "lineRange": [
+            134,
+            169
+          ],
+          "explanation": "同期のたびに全文を書き直すと、PM が書いた注記や `--init-vars` が残した候補コメントが消えてしまうため、`standards:` の行だけを正規表現で差し替えます。行末コメントは値ではないのでキャプチャして残し、置換は文字列ではなく関数で行うことで、タグ中の `$&` などが置換パターンとして解釈されるのを防いでいます。`varsTextWithTag` がテキスト生成だけを担い書き込みをしないのは、atomic.ts の 2 相適用バッチに載せるためです。該当行が見つからない場合だけ全文の再シリアライズにフォールバックします。",
+          "tourOrder": 9
+        },
+        {
+          "title": "基準タグの解決",
+          "lineRange": [
+            171,
+            190
+          ],
+          "explanation": "`resolveBaseTag` は「vars があれば vars、無ければ CLAUDE.md 末尾のスタンプ、どちらも無ければ null」という優先順で基準タグを決めます。vars とスタンプが食い違う場合は vars を採用しつつ `stampTag` を返し、警告を出すかどうかは呼び出し側に委ねています。`readStampTag` は normalize.ts の `STAMP_CAPTURE_RE` を使ってスタンプからタグを取り出す薄い関数です。",
+          "tourOrder": 9
+        },
+        {
+          "title": "内部ヘルパー",
+          "lineRange": [
+            192,
+            201
+          ],
+          "explanation": "`quote` は `JSON.stringify` をそのまま使っています。YAML の二重引用符スカラは JSON のエスケープ規則と互換なので、独自のエスケープ処理を書かずに安全な出力が得られます。`formatIssues` は zod のエラーを「パス: メッセージ」の形に整形し、複数の問題を `; ` で連結します。"
+        }
+      ]
+    },
+    "packages/core/src/initvars.ts": {
+      "overview": "`guard sync --init-vars` の実装で、既に初期化済みのプロジェクトに対して `guardsmith.vars.yaml` を後付けで推定生成します。旧マスターのプレースホルダ位置とプロジェクト側の対応行を突き合わせて置換値を逆算しますが、あくまで推定なので、決められないキーは `TODO`、候補が割れたキーは最頻値とコメント、秘密情報らしき値は不採用という保守的な方針を取ります。ツアーの Step 9 で、vars.ts が扱うファイルを既存プロジェクトに導入する経路として位置づけられています。",
+      "sections": [
+        {
+          "title": "方針と結果の型",
+          "lineRange": [
+            1,
+            30
+          ],
+          "explanation": "冒頭コメントが「推定であって正ではない」という前提と、そのための 3 つの安全策を宣言しています。`InferredVars` は確定値 `vars` に加えて、`todo`(決められなかったキー)、`ambiguous`(複数候補が出たキーと頻度順の全候補)、`redacted`(秘密情報らしいので伏せたキー)を分けて持ちます。推定の確度を結果の型に残しておくことで、後段のコメント生成やレポートが正確になります。",
+          "tourOrder": 9
+        },
+        {
+          "title": "置換値の推定本体",
+          "lineRange": [
+            32,
+            80
+          ],
+          "explanation": "`inferVars` はまずマスターの全ファイルからプレースホルダのキーを集め、対応するローカルファイルがあれば候補値を収集します。その後キーごとに頻度順で並べ、候補が無ければ `TODO`、最有力候補が秘密情報パターンに一致すれば `TODO` にして `redacted` へ記録し、それ以外は採用します。秘密情報の場合は `ambiguous` からも削除している点が重要で、vars はコミット対象なので候補一覧のコメントとしても値を書き出さないようにしています。",
+          "tourOrder": 9
+        },
+        {
+          "title": "行単位の突き合わせ",
+          "lineRange": [
+            82,
+            113
+          ],
+          "explanation": "`inferFromFile` は merge3.ts の `diffChunks` でマスターとローカルの不一致ブロックを取り出し、行数が 1 対 1 のブロックだけを対応付けの候補にします。行数がずれたブロックから値を作ると誤った推定になるため、そこは潔く諦める設計です。`collectLine` はマスター行から作ったテンプレート正規表現をローカル行に当て、空でないキャプチャを候補として積みます。最頻値を選ぶには出現回数が必要なので、Set ではなく重複を保った配列で返しています。",
+          "tourOrder": 9
+        },
+        {
+          "title": "テンプレート正規表現の生成",
+          "lineRange": [
+            115,
+            139
+          ],
+          "explanation": "`buildTemplate` はマスター行のリテラル部分をエスケープし、プレースホルダの位置を `(.*?)` に置き換えて、行全体に一致する正規表現を組み立てます。区切り文字なしで隣接するプレースホルダは、どこで値を区切ればよいか決められないため、その行ごと `null` を返して推定対象から外します。プレースホルダを含まない行も同様に `null` です。"
+        },
+        {
+          "title": "頻度順位と秘密判定",
+          "lineRange": [
+            141,
+            154
+          ],
+          "explanation": "`rankByFrequency` は Map で出現回数を数え、回数の多い順に並べます。Map の挿入順と安定ソートにより、同数の場合は初出順が保たれます。`looksSecret` は lint.ts の `DEFAULT_SECRET_PATTERNS` を再利用しており、lint の秘密情報スキャンと同じ基準で判定することで、判定のずれを防いでいます。"
+        },
+        {
+          "title": "CLI 実行フロー",
+          "lineRange": [
+            156,
+            231
+          ],
+          "explanation": "`runInitVars` は、既存の vars があれば上書きせず終了、CLAUDE.md にスタンプが無ければ基準タグを決められないので終了、有効なポリシーに `drift3` ルールが無ければ終了、と順に前提を確かめます。その後スタンプのタグで旧マスターを解決し、Markdown のマスターファイルを `vars: {}` で正規化して(プレースホルダを描画せず位置を残したまま)テンプレートとして使います。マスターが 1 件も一致しないときに空の vars を黙って書かないのは、「推定結果ゼロ件」と区別がつかなくなるためです。終了コードは 0 が生成成功、2 が生成不能です。",
+          "tourOrder": 9
+        },
+        {
+          "title": "注記とレポートの生成",
+          "lineRange": [
+            233,
+            296
+          ],
+          "explanation": "`extendsTagMismatch` はポリシー本文の `github:` 参照からタグを拾い、スタンプと異なるものを返します。`header` と `keyNotes` は推定の不確かさ(TODO 件数、伏せたキー、候補が割れたキー、タグの食い違い)を vars ファイル内のコメントとして残すための文言を作ります。`report` は同じ内容を端末へ要約し、TODO が残る間は `guard bump` が動かないことを改めて知らせます。推定結果を人間がレビューする前提を、ファイルと出力の両方で徹底している構成です。"
+        }
+      ]
+    },
+    "packages/core/src/merge3.ts": {
+      "overview": "行単位の 3-way マージを提供する、`node-diff3` の唯一のラッパーです。ライブラリに文字列を渡すと単語単位でマージされてしまう、EOL を正規化しない、といった落とし穴をこのファイルに封じ込め、他のモジュールは安全な API だけを使えるようにしています。ツアーの Step 10 で配布パイプラインの最下層として登場し、sync3.ts がファイルごとのマージ判定に利用します。",
+      "sections": [
+        {
+          "title": "ラッパーにする理由",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "冒頭コメントが設計の核心です。node-diff3 は文字列を渡すと空白区切りの単語単位でマージするため、行の途中に他方の変更が差し込まれた壊れたファイルが静かに出力されます。そこで必ず行配列で呼ぶ制約を設け、`node-diff3` の直接 import は ESLint の no-restricted-imports でこのファイル以外禁止していると説明されています。EOL についても、LF で計算して元の EOL で join し直す方針がここで示されます。",
+          "tourOrder": 10
+        },
+        {
+          "title": "公開する型",
+          "lineRange": [
+            14,
+            44
+          ],
+          "explanation": "`ConflictRegion` は衝突 1 箇所について ours / base / theirs の行と、ours 側の 0 起点の開始行を持ちます。`Merge3Options` の `markers` は既定で false で、その場合に衝突があると `merged` は返されません。これにより呼び出し側は「衝突したら何も書かない」という選択を型の上で自然に取れます。`Merge3Result` の `changed` は merged が ours と異なるかどうかを示します。",
+          "tourOrder": 10
+        },
+        {
+          "title": "merge3 本体",
+          "lineRange": [
+            46,
+            94
+          ],
+          "explanation": "まず ours の EOL を検出し、次に 3 者の末尾改行の有無を調べます。末尾改行が食い違うと、行配列の最後の空要素の差として本文と無関係な衝突が生じるため、食い違うときだけ「末尾改行あり」側へ揃えてから比較し、出力は標準側(theirs)に合わせて戻します。`diff3Merge` に `excludeFalseConflicts: true` を渡して双方が同じ変更をしたケースを衝突から除外し、衝突がありマーカー指定が無ければ merged を持たない結果を早期に返します。衝突時にマーカーが必要な場合だけ `mergeDiff3` でラベル付きの出力を作ります。",
+          "tourOrder": 10
+        },
+        {
+          "title": "衝突の抽出とラベル変換",
+          "lineRange": [
+            96,
+            114
+          ],
+          "explanation": "`MergeRegion` は判別可能な union ではないため、`ok` を先に確認し、次に `conflict` を確認するという順序で絞り込んでいます。ライブラリの `a` / `o` / `b` という命名を、このプロジェクトの `ours` / `base` / `theirs` に写し替え、配列はコピーして返します。`toDiff3Label` は逆方向に、こちらのラベル名をライブラリの形式へ変換します。"
+        },
+        {
+          "title": "EOL と行配列のヘルパー",
+          "lineRange": [
+            116,
+            146
+          ],
+          "explanation": "`detectEol` は CRLF が 1 つでもあれば CRLF ファイルとみなします。EOL 混在ファイルは出力が CRLF に揃うため変更行以外も差分になりますが、混在自体が事故なので揃える方が望ましいという判断がコメントに書かれています。`toLines` は LF 正規化後に分割し、末尾改行を最後の空要素として表現するので、`join(eol)` で往復しても末尾改行の有無が保存されます。`padTrailingBlank` は末尾改行があるものとして揃えるための前処理です。",
+          "tourOrder": 10
+        },
+        {
+          "title": "不一致チャンクの取得",
+          "lineRange": [
+            148,
+            163
+          ],
+          "explanation": "`diffChunks` は 2 つの行配列の不一致部分だけを取り出す関数で、initvars.ts の `--init-vars` が行の対応付けに使います。3-way マージとは別用途ですが、node-diff3 の呼び出しを 1 ファイルに閉じ込めるという同じ理由でここに置かれています。入力配列と結果の両方をコピーしているため、呼び出し側のデータを変更しません。"
+        }
+      ]
+    },
+    "packages/core/src/sync3.ts": {
+      "overview": "standards の 3-way 取り込みについて、計画の生成・適用・表示をまとめたモジュールです。旧マスター(base)と新マスター(theirs)の差分をプロジェクトの実ファイル(ours)へマージする計画を作り、ファイルごとに merge / create / conflict などを判定します。節単位モードが「マスターが正」であるのに対し、こちらは「プロジェクトが正で、標準の変更分だけ取り込む」方式で、ツアーの Step 10 で配布パイプラインの中核として説明されています。",
+      "sections": [
+        {
+          "title": "設計方針と依存",
+          "lineRange": [
+            1,
+            25
+          ],
+          "explanation": "冒頭コメントで、節単位モードとの違いと、衝突時は既定で 1 ファイルも書かないという方針が示されます。部分適用で中途半端な作業ツリーを残さないことが最優先で、`conflictMarkers` 指定時だけマーカー入りで書き、その場合も基準タグは進めません。import からは、書き込みを atomic.ts、マージを merge3.ts、正規化を normalize.ts、値とタグを vars.ts に任せている構成が読み取れます。",
+          "tourOrder": 10
+        },
+        {
+          "title": "計画を表す型",
+          "lineRange": [
+            27,
+            104
+          ],
+          "explanation": "`Sync3Kind` は 6 種類のファイル状態を表し、`Sync3Action` がファイル単位、`Sync3Plan` が全体の計画です。`conflictMarkers` を計画に明示的に持たせているのは、content の有無から推測すると、マーカーを作れない衝突しか無いときに誤判定するためだとコメントされています。`downgrade` は基準タグが配布タグより新しい場合の内訳で、計画を作らずに止めるために使います。`WRITABLE` は書き出しを伴う種別の集合、`EMPTY_MASTER` は旧マスターに無かったファイルを空の base として扱うための定数です。",
+          "tourOrder": 10
+        },
+        {
+          "title": "計画の生成 planSync3",
+          "lineRange": [
+            106,
+            163
+          ],
+          "explanation": "最初に巻き戻し状態を調べ、該当すれば空の計画に `downgrade` を付けて返します。3-way が「新から旧」の向きで走ると標準が静かに巻き戻るためです。通常時は、各 source について base と head の両方のマスターからファイル一覧を取り、和集合をソートして 1 ファイルずつ `planFile` に渡します。マスターのスコープには `.gitignore` を適用せず、ローカルにだけ存在するファイルは `localOnly` として維持対象に記録します。`seen` により複数ルールが同じファイルを指しても 1 度しか計画されません。",
+          "tourOrder": 10
+        },
+        {
+          "title": "適用と書き込み一覧",
+          "lineRange": [
+            165,
+            200
+          ],
+          "explanation": "`applySync3` は `sync3Writes` の結果を `writeAtomically` に渡すだけです。書き込みを直接行わず一覧で返すのは、`guard bump` が節単位モードの分と 1 つの 2 相バッチにまとめるためで、これにより「3-way だけ適用済み」という中間状態が原理的に起きません。衝突がある場合、マーカー指定が無ければ空配列、指定があればファイルだけを返し、基準タグとスタンプは進めません。content が無いアクションを除外しているのは、空ファイルでの上書きを防ぐ保険です。",
+          "tourOrder": 10
+        },
+        {
+          "title": "書き込み前ガードと巻き戻し検出",
+          "lineRange": [
+            202,
+            244
+          ],
+          "explanation": "`varsBlockingWrite` は、`TODO` のままの値や vars に未登録のプレースホルダが 1 つでもあれば、書き込みを止めるためのメッセージを返します。dry-run や lint では info で報告するだけですが、書き込みでは標準テンプレートの文言がそのままプロジェクトへ流れ込み、基準タグだけが進んでしまうため扱いを分けています。`findDowngrade` は `compareTags` で基準タグの方が新しい source を探し、`formatDowngrade` は sync / bump / lint で共通の説明文を作ります。",
+          "tourOrder": 10
+        },
+        {
+          "title": "計画の表示",
+          "lineRange": [
+            246,
+            270
+          ],
+          "explanation": "`formatSync3Plan` は先頭に `standards <base> → <next>` を出し、各アクションの行、未解決の変数、補足、ローカル専用ファイルの `KEEP` 行、最後にサマリを並べます。`applyHint` 引数で適用方法の案内文言を差し替えられるようになっており、`guard bump --dry-run` のように別のコマンドで適用する場面で誤ったコマンドを案内しないための工夫です。"
+        },
+        {
+          "title": "ファイル単位の判定",
+          "lineRange": [
+            272,
+            336
+          ],
+          "explanation": "`planFile` はまず `projectPath` でパスをプロジェクトルート配下に封じ込めます。新マスターにファイルが無ければ、ローカルに残っているときだけ `removed` として案内し、自動削除はしません。ローカルに実体が無い場合は `planMissingLocal` が、旧マスターにも無ければ `create`、標準側に変更があるのにローカルに無ければ削除済みとみなして `skip-deleted` と判定します。ローカルの内容は EOL を正規化せずに merge3 へ渡しており、ここで LF に潰すと CRLF のプロジェクトで全行が差分になるためです。`addUntrackedNote` は、新規追加されたマスターと同名のファイルが既にある衝突に補足を付けます。",
+          "tourOrder": 10
+        },
+        {
+          "title": "3-way 判定とマスター読込",
+          "lineRange": [
+            338,
+            413
+          ],
+          "explanation": "`planThreeWay` は base と head が同じなら即 `unchanged` を返します。Markdown 以外は正規化もマージもせずバイト比較し、標準側が動いていてローカルと一致しなければ手動対応の `conflict` にします(マーカーを差し込めないため content は持たせません)。Markdown は `merge3` にラベルを付けて渡し、衝突の有無と `changed` から kind を決めます。`readMaster` は Markdown のみ `normalizeMaster` で変数展開とスタンプ書き換えを行い、`withNote` は正規化対象外のファイルにテンプレート記法が残っていれば知らせます。`scopeFor` はマスターの glob スコープをルートごとにキャッシュします。",
+          "tourOrder": 10
+        },
+        {
+          "title": "vars とスタンプの更新",
+          "lineRange": [
+            415,
+            440
+          ],
+          "explanation": "`varsWrite` は基準タグを進める書き込みを 1 件の `PendingWrite` として作ります。`withStamp` は、プロジェクトが CLAUDE.md のスタンプ行を消していた場合に末尾へ追記するフォールバックです。判定をディスク上の旧内容ではなくバッチ内のマージ後の内容に対して行うのが要点で、そうしないとマージでスタンプが復活したかどうかを取り違えます。追記時は検出した EOL を使い、配列は変更せず新しい配列を返しています。"
+        },
+        {
+          "title": "行フォーマットとサマリ",
+          "lineRange": [
+            442,
+            479
+          ],
+          "explanation": "`formatAction` は kind ごとに `MERGE` / `CREATE` / `CONFLICT` / `SKIP` / `REMOVED` の行を作り、`unchanged` は表示しません。衝突行は 0 起点の `startLine` に 1 を足して人間向けの行番号にしています。`summary` は件数を集計したうえで、衝突あり・変更なし・適用済み・dry-run の順に文言を決めます。`applyHint` が null の dry-run では `--conflict-markers` を案内しないのは、`guard bump --dry-run` と併用できないフラグだからです。"
+        }
+      ]
+    },
+    "packages/core/src/bump.ts": {
+      "overview": "`guard bump <tag>` の実装で、ポリシーの extends タグの書き換え、標準ファイルの 3-way 取り込み、節単位の同期、vars の基準タグ更新を 1 コマンドにまとめます。失敗時に中途半端な作業ツリーを残さないことを最優先とし、衝突があれば何も書かず、ポリシーの書き換えは全ての適用が終わった最後に行います。ツアーの Step 10 で、sync3.ts と sync.ts の計画を束ねて配布タグへの追随を完結させる入口として説明されています。",
+      "sections": [
+        {
+          "title": "方針と依存",
+          "lineRange": [
+            1,
+            32
+          ],
+          "explanation": "冒頭コメントが 2 つの原則を示しています。1 つは衝突時にポリシーも vars もファイルも一切書かないこと、もう 1 つはポリシーの書き換えを正規表現によるその場置換だけで行うことです。YAML ライブラリで parse して stringify するとコメント・キー順・引用符が失われるためです。`DRY_RUN_FOOTER` は dry-run 出力の最後に 1 行だけ出す適用案内で、2 つの計画それぞれに案内が重複しないようにしています。",
+          "tourOrder": 10
+        },
+        {
+          "title": "extends タグの書き換え",
+          "lineRange": [
+            34,
+            67
+          ],
+          "explanation": "`rewriteExtendsTag` は `github:<owner>/<repo>[//path]@<tag>` のタグ部分だけを置換します。owner と repo は `escapeRegExp` でエスケープしてから正規表現に埋め込み、一致するリポジトリの参照だけを対象にします。既に同じタグならそのまま返し、置換が起きた行は `lineAt` で取り出して `rewritten` に記録するので、後で「どの行がどう変わるか」を表示できます。この関数は純粋関数でファイルに触れないため、書き込みの時点を呼び出し側が自由に決められます。",
+          "tourOrder": 10
+        },
+        {
+          "title": "オプション定義",
+          "lineRange": [
+            69,
+            88
+          ],
+          "explanation": "`BumpOptions` は `RemoteOptions` を拡張し、タグ、ルート、ポリシーファイル、対象リポジトリなどを受け取ります。`dryRun` のコメントが重要で、`guard sync` の dry-run は現在のポリシータグを基準にするため「新タグへ上げたら何が変わるか」は見えず、それを予見できるのは bump の dry-run だけだと説明しています。"
+        },
+        {
+          "title": "入力の事前検証",
+          "lineRange": [
+            90,
+            115
+          ],
+          "explanation": "`runBump` はまず、タグの形式、`--dry-run` と `--conflict-markers` の併用禁止、`--repo` の `<owner>/<repo>` 形式、ポリシーファイルの存在、vars の存在を順に確認し、問題があれば終了コード 2 で返します。dry-run は「書かない」ことが唯一の約束なので、マーカー書き出しとの同時指定を明示的に拒否しています。どのエラーも次に取るべき行動(`guard init` や `guard sync --init-vars`)を案内しています。",
+          "tourOrder": 10
+        },
+        {
+          "title": "新タグの解決と計画",
+          "lineRange": [
+            116,
+            170
+          ],
+          "explanation": "ポリシーの書き換え結果は計算するだけでまだ書きません。次に `headTag` を指定してポリシーを読み込み、drift と drift3 の両方のマスターを新タグで解決します。節単位モードにも効かせないと、bump が skills を旧マスターの内容で上書きしてしまうためです。対象外のリポジトリを指す drift3 ルールは警告して飛ばし、対象が 0 件なら終了します。計画を作った後、巻き戻し状態と未確定の置換値を衝突判定より前に検査して止めるのは、`TODO` がプロジェクトへ書かれるのを防ぐためです。",
+          "tourOrder": 10
+        },
+        {
+          "title": "dry-run と衝突時の扱い",
+          "lineRange": [
+            172,
+            193
+          ],
+          "explanation": "dry-run ではここから先は一切書かず、`reportDryRun` の結果を終了コードとして返します。衝突がある場合は計画を表示し、`--conflict-markers` のときだけ `applySync3` でマーカーを書き出します。どちらの場合もポリシーと vars は進めず、終了コード 1 を返します。エラーメッセージで「ポリシーと vars は変更されていない」と明言しているのは、利用者が作業ツリーの状態を誤解しないためです。",
+          "tourOrder": 10
+        },
+        {
+          "title": "一括適用とポリシー更新",
+          "lineRange": [
+            195,
+            230
+          ],
+          "explanation": "節単位モードの計画も同じコマンド内で作り、3-way・節単位・vars・スタンプの書き込みを 1 回の `writeAtomically` にまとめます。全部書けるか 1 つも書かないかのどちらかにして、中間状態を作らないためです。ポリシーだけはバッチ外で最後に書きます。`--policy` でリポジトリ外を指しうるうえ、ここで失敗しても「ファイルは新・ポリシーは旧」という、次回の bump で再適用できる安全側の状態に倒れるからです。失敗時のメッセージは `guard sync --write` を実行しないよう具体的に警告しています。",
+          "tourOrder": 10
+        },
+        {
+          "title": "dry-run レポート",
+          "lineRange": [
+            232,
+            258
+          ],
+          "explanation": "`reportDryRun` は実行時と同じ計画をそのまま表示し、ポリシーの書き換えを予定行として見せます。各計画の整形には `applyHint` に null を渡して個別の案内を消し、最後に `DRY_RUN_FOOTER` を 1 行だけ出します。終了コードを適用時と揃えている(0 は適用可能、1 は衝突あり)ので、CI で「タグを上げられるか」を先に判定できます。"
+        },
+        {
+          "title": "文字列ヘルパー",
+          "lineRange": [
+            260,
+            268
+          ],
+          "explanation": "`lineAt` はオフセットを含む行を前後の改行位置から切り出して trim します。最終行で改行が見つからない場合は末尾までを取ります。`escapeRegExp` は正規表現のメタ文字をエスケープする定番の実装で、利用者が指定する owner / repo を安全にパターンへ埋め込むために使われます。"
+        }
+      ]
+    },
+    "packages/core/src/drift3.ts": {
+      "overview": "lint の `check: drift3` を実装するモジュールで、「標準の変更がプロジェクトにまだ適用されていない」ことを検出します。検査専用の比較ロジックを持たず、`guard sync` と同じ 3-way 計画(`planSync3`)をそのまま使うことで、lint と sync の間で「何が未適用か」の解釈がずれないようにしています。ツアーの Step 10 で、Step 7 の lint エンジンと配布側をつなぐ接点として紹介されています。",
+      "sections": [
+        {
+          "title": "drift との違い",
+          "lineRange": [
+            1,
+            16
+          ],
+          "explanation": "冒頭コメントが 2 つの検査の観点の違いを整理しています。`drift` はプロジェクトがマスターから乖離していないかを見て、プロジェクトの編集そのものを指摘します。`drift3` はマスターの変更が取り込まれているかを見て、プロジェクトの編集は正として扱います。import を見ると、フォールバック用に checks.ts の `checkDrift`、本線用に sync3.ts の `planSync3` を使うことが分かります。",
+          "tourOrder": 10
+        },
+        {
+          "title": "検査コンテキスト",
+          "lineRange": [
+            18,
+            28
+          ],
+          "explanation": "`Drift3Context` は、ポリシーだけからは得られない情報を CLI が組み立てて `runLint` へ渡すための型です。ルール ID から解決済みの `Drift3Source`(旧・新マスターとそのタグ)を引けるマップと、プロジェクトの vars を持ちます。`vars` が null の場合は 3-way ができないことを意味し、節単位比較へ退避する合図になります。"
+        },
+        {
+          "title": "checkDrift3 の分岐",
+          "lineRange": [
+            30,
+            80
+          ],
+          "explanation": "source が `file:` に解決されていなければ、黙って無視せず info で見えるようにします。vars が無ければ info を出したうえで節単位比較へフォールバックし、source が解決できなければ info で飛ばします。基準タグと配布タグが同じなら追随すべき変更は定義上存在しないので空を返します。基準タグの方が新しい場合は、ポリシーだけが巻き戻っている状態として warn を出します。これらを全て通過したときだけ `planSync3` で計画を作り、`summarize` に渡します。",
+          "tourOrder": 10
+        },
+        {
+          "title": "節単位へのフォールバック",
+          "lineRange": [
+            82,
+            98
+          ],
+          "explanation": "`sectionFallback` は drift3 ルールの id・severity・source・paths をそのまま使って `check: \"drift\"` のルールオブジェクトを組み立て、既存の `checkDrift` に委譲します。vars をまだ導入していないプロジェクトでも検査が完全に無効にならず、従来方式で新マスターとの比較が行われるようにするための退避経路です。"
+        },
+        {
+          "title": "計画から Finding への変換",
+          "lineRange": [
+            100,
+            148
+          ],
+          "explanation": "`summarize` はクリーンに適用できる merge / create の件数を 1 件の Finding にまとめ、ルールの severity で報告して `guard bump` の実行を促します。衝突は手動マージが必要という info、vars に未登録のプレースホルダも対象範囲で 1 件にまとめた info になります。`skip-deleted` と `removed` はファイルごとに `file` 付きの info として出します。末尾の `info` は severity が info の Finding を作る小さなヘルパーです。",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "packages/core/src/sync.ts": {
+      "overview": "`guard sync` の従来方式である節(セクション)単位の同期を実装するモジュールです。`check: drift` ルールの source から標準ファイルを復元し、`allow_sections` に列挙された見出しのセクションだけプロジェクトの内容を残して、それ以外をマスターの内容へ戻します。ツアーの Step 10 では 3-way 方式と対比される存在で、`guard bump` も skills の同期などでこの計画を併用します。",
+      "sections": [
+        {
+          "title": "仕様の概要",
+          "lineRange": [
+            1,
+            14
+          ],
+          "explanation": "冒頭コメントが動作を 4 点にまとめています。許可セクションだけローカルを残して他はマスターへ復元すること、マスターにあってローカルに無いファイルは新規作成すること、マスターに無いローカルファイルには触れないこと、既定は dry-run で `--write` 指定時だけ実際に書くことです。書き込みは atomic.ts、見出し分割と EOL 正規化は checks.ts に任せています。",
+          "tourOrder": 10
+        },
+        {
+          "title": "計画の型",
+          "lineRange": [
+            16,
+            34
+          ],
+          "explanation": "`SyncAction` は `create` か `restore` の 2 種類だけで、適用後のファイル全内容を `content` に持ちます。`sections` には restore でマスター内容に戻る見出しが入り、先頭部は `(preamble)` と表現されます。3-way 方式の `Sync3Action` と比べると衝突という概念が無く、マスターを正とする単純なモデルであることが型から読み取れます。"
+        },
+        {
+          "title": "復元計画の生成",
+          "lineRange": [
+            36,
+            92
+          ],
+          "explanation": "`planSync` はローカルのスコープにはポリシーの `ignore` と `.gitignore` を適用し、マスターのスコープには適用しません。マスターは配布物そのものだからです。source が `file:` に解決されていなければ例外を投げ、解決済みであることを前提条件として強制します。各マスターファイルについて、ローカルに無ければ `create`、EOL 正規化後に一致すれば何もせず、異なれば `mergeSections` の結果がローカルと違う場合だけ `restore` を積みます。ローカルパスは `projectPath` でルート配下に封じ込められます。",
+          "tourOrder": 10
+        },
+        {
+          "title": "適用と案内文言",
+          "lineRange": [
+            94,
+            113
+          ],
+          "explanation": "`applySync` は `syncWrites` の一覧を `writeAtomically` に渡し、3-way と同じ 2 相適用で部分適用を残しません。`syncWrites` を独立させているのは、`guard bump` が 3-way の分と 1 つのバッチにまとめるためです。`ApplyHint` は適用方法の案内文言で、null は「この表示では案内を出さない」を意味し、bump の dry-run が案内を 1 行にまとめるために使います。"
+        },
+        {
+          "title": "計画の表示",
+          "lineRange": [
+            115,
+            151
+          ],
+          "explanation": "`formatPlan` はアクションを `CREATE` / `RESTORE` の行、ローカル専用ファイルを `KEEP` の行として出力し、最後に件数のサマリを付けます。サマリの末尾は、変更なし・適用済み・dry-run(案内あり/なし)の 4 通りに分岐します。sync3.ts の `formatSync3Plan` と同じ `applyHint` の仕組みを持ち、2 つの計画を並べて表示しても体裁が揃うようになっています。"
+        },
+        {
+          "title": "セクション単位のマージ",
+          "lineRange": [
+            153,
+            185
+          ],
+          "explanation": "`mergeSections` はマスターの構成を正として見出し順に走査し、許可された見出しでローカルにも存在するものだけローカルの内容を採用します。それ以外で内容が異なる見出しは `restored` に記録されます。マスターに無いローカル専用のセクションは、許可されていれば末尾に温存し、そうでなければ削除扱いとして `(removed)` 付きで記録します。プロジェクトの編集を原則捨てるという節単位モードの性質が、この関数に集約されています。",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "packages/core/src/atomic.ts": {
+      "overview": "複数のプロジェクトファイルを「全部か無しか」で書き込むためのモジュールです。一時ファイルへの書き出しと rename による確定の 2 相で適用し、途中で失敗した場合は適用前の状態へ戻します。あわせて、書き込み先を必ずプロジェクトルート配下に封じ込める役割も持ち、ツアーの Step 11「安全な書き込みと検証」の中心として、sync / sync3 / bump の全ての書き込みがここを通ります。",
+      "sections": [
+        {
+          "title": "2 相適用の設計意図",
+          "lineRange": [
+            1,
+            26
+          ],
+          "explanation": "冒頭コメントが、なぜ原子性が必要かを説明しています。一部のファイルだけ適用済みで基準タグが旧のままという状態を残すと、次回の 3-way が別のベースで走り、静かに壊れるためです。また `guard sync` は glob に一致したパスへ書き込み、ポリシーは remote extends から継承されうるので、`..` を含むパターンがリポジトリ外への書き込み経路になりうる点も指摘されています。`TMP_SUFFIX` と `PendingWrite` はこのモジュールの公開部品です。",
+          "tourOrder": 11
+        },
+        {
+          "title": "パスの封じ込め",
+          "lineRange": [
+            28,
+            35
+          ],
+          "explanation": "`projectPath` は remote.ts の `containedJoin` を呼び、ルート外へ解決されるパスであれば例外を「プロジェクトルートの外に解決されるので触れない」という分かりやすいメッセージに包み直します。tarball 展開の安全策と同じ関数を再利用しているため、封じ込めの判定基準が 1 か所に保たれます。計画段階(sync.ts / sync3.ts)と書き込み段階の両方から呼ばれます。",
+          "tourOrder": 11
+        },
+        {
+          "title": "確定フェーズ",
+          "lineRange": [
+            37,
+            56
+          ],
+          "explanation": "`Staged` は一時ファイルのパス、最終パス、確定前の中身を持ちます。`before` が undefined の場合は元々存在しなかったことを意味し、巻き戻し時には削除します。`writeAtomically` は `stage` で全件を書き切ってから、1 件ずつ `renameSync` で確定し、確定済みを `done` に記録します。途中で失敗すると `rollback` を呼び、その結果の説明を元のエラーメッセージに連結して投げ直します。",
+          "tourOrder": 11
+        },
+        {
+          "title": "一時ファイルへの書き出し",
+          "lineRange": [
+            58,
+            80
+          ],
+          "explanation": "`stage` は各書き込みについて、まず `projectPath` で封じ込めを確認し、親ディレクトリを作り、巻き戻し用に既存の中身を Buffer で控えてから一時ファイルへ書きます。Buffer で持つのはバイナリでも壊さないためです。このフェーズで失敗した場合は、それまでに作った一時ファイルを `discard` で掃除し、「何も適用していない」ことを明記したエラーを投げます。封じ込め違反もここで検出されるため、ルート外には一時ファイルすら作られません。",
+          "tourOrder": 11
+        },
+        {
+          "title": "巻き戻しと掃除",
+          "lineRange": [
+            82,
+            102
+          ],
+          "explanation": "`rollback` は確定済みのファイルを 1 件ずつ元へ戻します。元々存在しなかったものは削除し、存在したものは控えておいた中身を書き戻します。復元自体に失敗したファイルは `unrecovered` に集め、手で確認するよう促すメッセージに切り替えます。最後に `discard` で残りの一時ファイルを `force: true` で削除するので、既に rename 済みで存在しない一時ファイルがあってもエラーになりません。",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "packages/core/test/containment.test.ts": {
+      "overview": "書き込み先の封じ込めを検証するテストです。ポリシーは remote extends から継承されうるため、上流が差し替えられると `../` を含むパターンでプロジェクト外へ書き込まれる恐れがあり、それをスキーマ(`..` セグメントの拒否)と実行時(ルート配下への封じ込め)の二重で防いでいることを固定します。ツアーの Step 11 で、atomic.ts の安全性を裏付けるテストとして挙げられています。",
+      "sections": [
+        {
+          "title": "テストの目的と準備",
+          "lineRange": [
+            1,
+            29
+          ],
+          "explanation": "冒頭コメントが脅威モデルを説明しています。防御を二重にし、どちらか一方をすり抜けても書き込みが起きないことを確かめるのが狙いです。`fixtureDir` は作成した一時ディレクトリを配列に記録し、`afterEach` で必ず削除します。`ESCAPING` は検査対象の危険なパターンの一覧で、スラッシュ区切りだけでなくバックスラッシュ区切りや途中に `..` を挟む形も含んでいます。",
+          "tourOrder": 11
+        },
+        {
+          "title": "スキーマ層の拒否",
+          "lineRange": [
+            31,
+            65
+          ],
+          "explanation": "`policyWith` は drift3 ルールを 1 本持つポリシーを `parsePolicy` に通すヘルパーです。`ESCAPING` の各パターンについてパースが失敗し、エラーメッセージに `'..' segment` が含まれることを確認します。一方で、通常のパターン、否定パターン、`..dotdir` のように `..` で始まるだけのディレクトリ名は通ることも確かめ、過剰に拒否していないことを保証します。配布中の preset 3 種が引き続きパースできることも、回帰防止として検証しています。",
+          "tourOrder": 11
+        },
+        {
+          "title": "脱出シナリオの構築",
+          "lineRange": [
+            67,
+            86
+          ],
+          "explanation": "`buildEscape` は親ディレクトリの下に `proj`(プロジェクトルート)と `master`(マスター)を作り、親直下に「触ってはいけない」内容の `victim.md` を置きます。マスター側にも同名ファイルを用意することで、`../victim.md` というパターンが実際に glob に一致し、ルート外への書き込みが成立しうる状況を直接再現しています。スキーマを通さず手で組み立てたデータでも実行時に止まることを確かめるための土台です。",
+          "tourOrder": 11
+        },
+        {
+          "title": "節単位モードの検証",
+          "lineRange": [
+            88,
+            119
+          ],
+          "explanation": "スキーマを通さずに組み立てた `PolicyDocument` を `planSync` に渡し、`outside the project root` を含むエラーで拒否されることを確認します。さらに計画そのものを偽造して `applySync` だけを呼んでも同じエラーになることを確かめます。計画段階と適用段階の両方に防御があることを示しており、どちらの後でもルート外のファイルの内容が変わっていないことを検証しています。",
+          "tourOrder": 11
+        },
+        {
+          "title": "3-way モードの検証",
+          "lineRange": [
+            121,
+            162
+          ],
+          "explanation": "同じシナリオを `planSync3` と `applySync3` に対して行います。`Drift3Source` の paths に `../victim.md` を直接入れ、計画生成が拒否されること、偽造した `Sync3Plan` の適用も拒否されることを確認します。最後に `.guardsmith.tmp` の一時ファイルがルート外に残っていないことまで検証しており、atomic.ts の stage フェーズが書き出しより前に封じ込めを確認していることの裏付けになっています。",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "packages/core/test/remote.test.ts": {
+      "overview": "`github:` 参照のリモート解決を、fetch を差し替えたモック HTTP で検証するテストです。参照文字列のパース、キャッシュのヒットとバイパス、認証ヘッダ、404 の扱い、tarball 展開時のパストラバーサル対策に加え、extends の単段・多段解決と drift source の解決までを E2E で確認します。ツアーの Step 11 では tarball エントリの安全性を検証するテストとして挙げられており、Step 5 の remote.ts と resolver.ts の振る舞いを固定する役割を持ちます。",
+      "sections": [
+        {
+          "title": "検証範囲と後始末",
+          "lineRange": [
+            1,
+            27
+          ],
+          "explanation": "冒頭コメントがテスト対象を一覧にしています。実際のネットワークには出ず、`fetchImpl` の差し替えで全てを再現する方針です。`tempDir` は helpers.ts の `makeFixtureDir` で作った一時ディレクトリを記録し、`afterAll` でまとめて削除します。",
+          "tourOrder": 11
+        },
+        {
+          "title": "tarball とモック fetch",
+          "lineRange": [
+            29,
+            73
+          ],
+          "explanation": "`makeTarball` は codeload と同じ「トップに `<repo>-<ver>/` ディレクトリを持つ」形式の tar.gz を作ります。`makeMaliciousTarball` は cwd を 1 階層下げたうえで `preservePaths` を指定し、エントリのパスに `..` が残る悪意ある tarball を意図的に生成します。`makeFetch` は codeload の URL を正規表現で分解して `owner/repo@tag` をキーに Buffer を返し、該当が無ければ 404 を返します。URL とヘッダを `FetchLog` に記録できるので、fetch の回数や認証ヘッダを後から検証できます。",
+          "tourOrder": 11
+        },
+        {
+          "title": "参照文字列のパース",
+          "lineRange": [
+            75,
+            98
+          ],
+          "explanation": "`parseGithubRef` が `owner/repo@tag` 形式と `//path` 付きの形式を正しく分解することを確認します。続いて、タグの無い参照、スラッシュの無い参照、owner・repo・tag に `..` を含む参照がそれぞれ拒否されることを検証します。タグ固定の必須化と、参照の各要素を通じたパス操作の防止という 2 つの制約をテストで固定しています。"
+        },
+        {
+          "title": "キャッシュ・認証・404",
+          "lineRange": [
+            100,
+            157
+          ],
+          "explanation": "1 つ目のテストは、初回だけダウンロードして `<cacheDir>/<owner>/<repo>/<tag>` に展開されること、2 回目は fetch が発生しないこと、`noCache` 指定で再取得されることを fetch 回数で確認します。2 つ目は token を渡したときに `Authorization: Bearer` ヘッダが送られることを検証します。3 つ目は 404 のとき、エラーメッセージに HTTP 404 と `GITHUB_TOKEN` のヒントが含まれることを確認しており、private リポジトリで認証を忘れた利用者を導く文言になっていることが分かります。"
+        },
+        {
+          "title": "パストラバーサルの拒否",
+          "lineRange": [
+            159,
+            175
+          ],
+          "explanation": "悪意ある tarball を取得させ、展開が例外で拒否されることを確認します。それだけでなく、失敗後にキャッシュディレクトリが残っていないこと(壊れた展開結果を次回に使わない)と、キャッシュの外に `evil.txt` が書かれていないことまで検証しています。CLAUDE.md が定める「リモート取得コードはパストラバーサル対策テストを必須とする」というルールに対応するテストです。",
+          "tourOrder": 11
+        },
+        {
+          "title": "エントリ安全性と封じ込め",
+          "lineRange": [
+            177,
+            193
+          ],
+          "explanation": "`assertSafeEntry` の振る舞いを単体で確認します。通常のファイルは true、シンボリックリンクとハードリンクは false(スキップ)、`..` を含むパスや絶対パスは例外になります。`containedJoin` はルート内のサブパスは結合し、ルート外へ出るパスは `escapes repository root` で拒否します。この `containedJoin` は atomic.ts の `projectPath` でも使われており、書き込み封じ込めの土台になっています。",
+          "tourOrder": 11
+        },
+        {
+          "title": "extends の E2E",
+          "lineRange": [
+            195,
+            321
+          ],
+          "explanation": "`ORG_PRESET_YAML` を tarball に入れ、プロジェクトのポリシーから `github:` で extends する流れを `loadPolicy` で検証します。`//path` 指定での解決と同一 id の上書き(後勝ち)、`//path` 省略時に `guard.policy.yaml` が既定で使われること、プロジェクトから private overlay を経て OSS base に至る 3 層の多段解決、存在しないパスを指定したときの明確なエラーを順に確認します。docs/LAYERING.md のマージ規則がそのままテストケースになっています。"
+        },
+        {
+          "title": "drift source の E2E",
+          "lineRange": [
+            323,
+            376
+          ],
+          "explanation": "drift ルールの source に `github:...//standards@tag` を指定し、`loadPolicy` 後に source がキャッシュ上の `file:` パスへ解決されていることを確認します。そのうえで `runLint` を実行し、許可セクション(`## PJ固有手順`)だけを編集した start-task は指摘されず、標準の節を改変した finish-task は `## 手順` を含むメッセージで指摘されることを検証します。リモート取得から lint までが一続きで動くことを示すテストです。"
+        }
+      ]
+    },
+    "packages/core/test/helpers.ts": {
+      "overview": "テスト全体で共有する最小限のユーティリティです。リポジトリルートの定数と、一時フィクスチャディレクトリの作成、相対パス指定でのファイル書き込みを提供します。ツアーの Step 11 で、containment.test.ts や remote.test.ts が使う共通の土台として紹介されています。",
+      "sections": [
+        {
+          "title": "リポジトリルートの算出",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "ESM では `__dirname` が使えないため、`import.meta.url` を `fileURLToPath` でパスに変換し、そこから 3 階層上をリポジトリルートとして解決しています。`REPO_ROOT` は `presets/` など実ファイルを参照するテスト(例: 配布中の preset がパースできることの確認)で使われます。",
+          "tourOrder": 11
+        },
+        {
+          "title": "フィクスチャ作成ヘルパー",
+          "lineRange": [
+            9,
+            19
+          ],
+          "explanation": "`makeFixtureDir` は OS の一時ディレクトリ配下に `mkdtempSync` で一意なディレクトリを作るので、テスト同士が干渉しません。`write` は親ディレクトリを再帰的に作ってからファイルを書くため、テスト側は深いパスでも 1 行でフィクスチャを用意できます。削除は各テストファイル側の `afterEach` / `afterAll` が担当し、このファイルは作成だけに責務を絞っています。",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "action.yml": {
+      "overview": "他のリポジトリから `uses:` で呼び出せる「GuardSmith Lint」composite Action の定義です。guard CLI を npm もしくは GitHub Releases のバンドルから用意し、`guard lint` を実行して、SARIF のアップロードと失敗時の PR コメントまでを 1 つの Action にまとめています。ツアーの Step 12(CI とリリース配布)で、ツールが利用者の CI にどう届くかを示す入口にあたります。",
+      "sections": [
+        {
+          "title": "Action のメタデータ",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Action の名前・説明・作者と、Marketplace 上の見た目を決める `branding`(shield アイコン、purple)を宣言しています。説明文から、この Action の役割が「AI 開発標準(CLAUDE.md / agents / skills)の機械検証」と「SARIF アップロード・PR コメント」であることが読み取れます。",
+          "tourOrder": 12
+        },
+        {
+          "title": "inputs:CLI の入手方法と認証",
+          "lineRange": [
+            10,
+            36
+          ],
+          "explanation": "`source` で CLI の入手元を `npm`(既定、npx 実行)と `release`(GitHub Releases の自己完結バンドル)から選べます。後者は npm レジストリへ到達できない環境向けです。`cli-version` と `release-tag` はそれぞれの経路で使うバージョンで、既定値が固定されているため実行結果が再現可能になります。トークンは用途別に 2 つあり、`guardsmith-token` は `github:` 参照のリモート policy/standards 取得用(private overlay には PAT を渡す)、`github-token` は PR コメント投稿用です。",
+          "tourOrder": 12
+        },
+        {
+          "title": "inputs:検査対象と出力の切り替え",
+          "lineRange": [
+            37,
+            54
+          ],
+          "explanation": "`root` と `policy` で lint 対象ディレクトリとポリシーファイルを指定します(既定はワークスペース直下の `guard.policy.yaml`)。`upload-sarif` は GitHub Code Scanning へのアップロード可否で、説明にあるとおり GHAS のない private リポジトリでは `false` にする想定です。`pr-comment` は lint 失敗時の要約コメントを抑止するためのスイッチです。",
+          "tourOrder": 12
+        },
+        {
+          "title": "outputs の定義",
+          "lineRange": [
+            56,
+            62
+          ],
+          "explanation": "後続ステップから参照できる出力を 2 つ公開しています。`exit-code` は lint ステップが `GITHUB_OUTPUT` に書いた終了コード(0 = 合格、1 = error あり)をそのまま中継し、`sarif-file` は生成される SARIF のパスを固定文字列 `guardsmith.sarif` で返します。"
+        },
+        {
+          "title": "guard CLI の準備",
+          "lineRange": [
+            64,
+            92
+          ],
+          "explanation": "`runs.using: composite` により、複数ステップをまとめた Action であることを宣言しています。最初のステップは `source` の値で分岐し、実行コマンド文字列を `cmd` として出力します。`npm` なら `npx -y @guardsmith/cli@<version>`、`release` なら `gh release download` で tar.gz を `RUNNER_TEMP` に取得・展開して `node .../guard.mjs` を使います。入力値を `${{ }}` で直接シェルに埋め込まず `env` 経由で渡している点と、想定外の値を明示的にエラーにしている点に注目してください。",
+          "tourOrder": 12
+        },
+        {
+          "title": "guard lint の実行",
+          "lineRange": [
+            94,
+            118
+          ],
+          "explanation": "lint を 2 回実行しています。1 回目は人間向けのテキスト出力を `tee` でファイルにも保存し、`PIPESTATUS[0]` でパイプ越しに lint 本体の終了コードを取り出します。2 回目は `--format sarif --out` で SARIF を生成します。`set +e` と末尾の `exit 0` により、違反があってもこのステップ自体は成功扱いにして、後続の SARIF アップロードや PR コメントが必ず動くようにしています。レポートは `GITHUB_STEP_SUMMARY` にも書き出されます。",
+          "tourOrder": 12
+        },
+        {
+          "title": "SARIF のアップロード",
+          "lineRange": [
+            120,
+            131
+          ],
+          "explanation": "生成した SARIF を 2 つの経路で残します。Code Scanning へのアップロードは `upload-sarif` が `true` のときだけ行い、artifact としての保存は常に行います。どちらも `always()` を条件に含めているので、前段で問題が起きても可能な限りレポートが残ります。",
+          "tourOrder": 12
+        },
+        {
+          "title": "PR コメントと最終判定",
+          "lineRange": [
+            133,
+            154
+          ],
+          "explanation": "PR イベントで lint が失敗し、かつ `pr-comment` が有効な場合に限り、レポート末尾 40 行を `gh pr comment` で投稿します。コメントには「指摘を直すか、期限と承認者付きの exemption を追加する」という対処方針も添えられます。最後の「Fail on lint errors」ステップが保存しておいた終了コードで `exit` することで、レポート類の出力をすべて終えてからジョブを失敗させる構成になっています。",
+          "tourOrder": 12
+        }
+      ]
+    },
+    ".github/workflows/ci.yml": {
+      "overview": "GuardSmith 自身の GitHub Actions ワークフローで、名前のとおり外部コントリビュータ(fork)からの PR を検証するためだけに存在します。メンテナは Makefile の `make ci` によるローカル Docker CI を使うため、同一リポジトリのブランチからの PR ではこのジョブは動きません。ツアーの Step 12 で説明される「ハイブリッド CI 構成」のうち、GitHub 側の半分にあたります。",
+      "sections": [
+        {
+          "title": "位置づけとトリガー",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "冒頭のコメントが、このワークフローの役割を明示しています。メンテナ自身の CI はローカル Docker(`make ci`)であり、ここは fork からの PR 専用です。トリガーは `pull_request` のみで、push などでは起動しません。",
+          "tourOrder": 12
+        },
+        {
+          "title": "fork PR に限定する条件",
+          "lineRange": [
+            9,
+            13
+          ],
+          "explanation": "ジョブの `if` で、PR の head リポジトリ名が自リポジトリと異なる場合だけ実行するように絞っています。これによって同一リポジトリのブランチ PR はスキップされ、ローカル CI と二重に走ることがありません。実行環境は `ubuntu-latest` です。",
+          "tourOrder": 12
+        },
+        {
+          "title": "環境セットアップ",
+          "lineRange": [
+            14,
+            27
+          ],
+          "explanation": "チェックアウト後、pnpm v10 と Node.js 24 を用意し、pnpm のキャッシュを有効にしています。依存の導入は `--frozen-lockfile` 付きなので、lockfile と package.json がずれている PR はこの時点で失敗します。Docker イメージ側(docker/ci/Dockerfile)は Node 22 を使っており、Node のバージョンはローカル CI と揃っていない点に気づけます。",
+          "tourOrder": 12
+        },
+        {
+          "title": "4 つの検証ステップ",
+          "lineRange": [
+            29,
+            39
+          ],
+          "explanation": "eslint + prettier の lint、型チェック、カバレッジ 80% ゲート付きのテスト、そして GuardSmith 自身に対する `pnpm guard lint`(dogfooding)を順に実行します。この 4 つは Makefile の `ci` ターゲットが Docker 内で実行するコマンドと同じで、ローカルと GitHub のどちらでも同じ基準で合否が決まります。",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "Makefile": {
+      "overview": "GuardSmith 自身のローカル CI の入口となる Makefile です。唯一のターゲット `ci` が、Docker イメージのビルドと、その中での lint / typecheck / テスト / セルフ guard lint を `docker/ci/run-ci.sh` 経由で実行します。ツアーの Step 12 で説明される、メンテナ向けローカル Docker CI の起点です。",
+      "sections": [
+        {
+          "title": "前提と結果 JSON の説明",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "コメントで実行の前提(GNU make + bash + Docker、Windows では Git Bash か WSL)と、結果の出力先を説明しています。結果は `.guardsmith/ci-results/` 配下に UTC タイムスタンプ付きの JSON と `latest.json` として残り、そのスキーマは配布標準の `standards/docs/CI_CD.md` と同一だと明記されています。自分たちが配る標準の形式を自分たちも使う、という dogfooding の姿勢が表れています。",
+          "tourOrder": 12
+        },
+        {
+          "title": "変数と .PHONY",
+          "lineRange": [
+            6,
+            9
+          ],
+          "explanation": "イメージ名 `guardsmith-ci` と、ランナースクリプトの呼び出し `bash docker/ci/run-ci.sh` を変数にまとめています。`ci` は同名のファイルを生成するターゲットではないため `.PHONY` に指定し、常に実行されるようにしています。"
+        },
+        {
+          "title": "ci ターゲット",
+          "lineRange": [
+            11,
+            17
+          ],
+          "explanation": "`run-ci.sh` に `名前=コマンド` 形式の引数を 5 つ渡しています。最初に Dockerfile からイメージをビルドし、続けて `docker run --rm` で `pnpm lint`、`pnpm typecheck`、`pnpm test:coverage`、`pnpm guard lint` を個別のコンテナとして実行します。ジョブに名前を付けて渡す形にしているのは、スクリプト側がジョブ単位で結果を記録できるようにするためと読み取れます。実行内容は ci.yml の 4 ステップと対応しています。",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "docker/ci/Dockerfile": {
+      "overview": "ローカル CI 用の Docker イメージ定義です。Node 22 と pnpm 10 を用意し、ビルド時に依存の導入まで済ませておくことで、各 CI ジョブは `docker run` で即座に実行できます。ツアーの Step 12 では、Makefile の `make ci` から使われるイメージとして登場し、依存レイヤーを先に作る Dockerfile の定石の実例にもなっています。",
+      "sections": [
+        {
+          "title": "ベースイメージと pnpm",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "`node:22-slim` をベースに、`npm install -g pnpm@10` で pnpm を導入しています。コメントによれば、GitHub Actions 側(`pnpm/action-setup` の version: 10)と同じく v10 系の最新に追随させる意図があり、バージョンの完全固定が必要になる corepack はあえて使っていません。",
+          "tourOrder": 12
+        },
+        {
+          "title": "依存レイヤーのキャッシュ",
+          "lineRange": [
+            10,
+            16
+          ],
+          "explanation": "作業ディレクトリを `/repo` にしたうえで、ルートと各 workspace パッケージ(core / cli)の `package.json`、lockfile、workspace 定義だけを先にコピーし、`pnpm install --frozen-lockfile` を実行します。ソースより前にマニフェストだけを置くことで、lockfile が変わらない限りこのレイヤーが再利用され、ソース変更のたびに依存を入れ直さずに済みます。pnpm workspace では各パッケージのマニフェストも必要なため、個別に COPY しています。",
+          "tourOrder": 12
+        },
+        {
+          "title": "ソースのコピーと既定コマンド",
+          "lineRange": [
+            18,
+            21
+          ],
+          "explanation": "依存導入の後でソース一式をコピーします。`node_modules` や `coverage`、`release` などは `.dockerignore` で除外される前提です。既定の `CMD` は `pnpm test` ですが、Makefile からは `docker run` の引数で lint や typecheck などのコマンドに上書きして使われます。",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "scripts/build-release-bundle.mjs": {
+      "overview": "GitHub Releases で配布するオフラインバンドルを `release/guardsmith-cli` に生成するビルドスクリプトです。esbuild で CLI を依存込みの単一ファイル `guard.mjs` にまとめ、`presets/` と `standards/`、LICENSE、README、そして同梱 OSS のライセンス全文を集めた `THIRD-PARTY-NOTICES.md` を添えます。ツアーの Step 12 で、npm レジストリに到達できない環境へツールを届ける手段として紹介されており、action.yml の `source: release` がこの成果物を利用します。",
+      "sections": [
+        {
+          "title": "目的と import",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "冒頭の JSDoc が、このスクリプトの狙いを説明しています。閉域や egress 制限のある環境向けに、依存をすべて同梱した `guard.mjs` と presets/standards を 1 つの tar.gz で配布すること、MIT/ISC などの再配布要件を満たすためにライセンス全文を同梱することです。tar.gz 化そのものはスクリプトの外(使い方に書かれた `tar` コマンド)で行う点に注意してください。",
+          "tourOrder": 12
+        },
+        {
+          "title": "出力先の初期化",
+          "lineRange": [
+            14,
+            18
+          ],
+          "explanation": "`import.meta.url` からリポジトリルートを求め、出力先を `release/guardsmith-cli` に定めています。毎回 `release/` を丸ごと削除してから作り直すので、前回のビルドの残骸が成果物に混ざることはありません。"
+        },
+        {
+          "title": "esbuild によるバンドル",
+          "lineRange": [
+            20,
+            33
+          ],
+          "explanation": "`packages/core/src/cli.ts` をエントリに、Node 20 向けの ESM 単一ファイルとしてバンドルします。`banner` で `createRequire` を使った `require` シムを先頭に差し込んでいるのは、tar のような CJS 依存を ESM バンドル内で動かすためです。`metafile: true` を指定しており、ここで得られる入力ファイルの一覧が後段のライセンス収集の出発点になります。",
+          "tourOrder": 12
+        },
+        {
+          "title": "入力パスからパッケージを特定",
+          "lineRange": [
+            35,
+            54
+          ],
+          "explanation": "`packageFromInputPath` は metafile の入力パスから、実際にバンドルされたパッケージの名前とルートディレクトリを導きます。pnpm の実パスは `node_modules/.pnpm/<pkg>@<ver>/node_modules/<pkg>/...` と `node_modules/` が複数回現れるため、最後に現れるセグメントの直下をパッケージ名とみなしています。`@scope/name` 形式のスコープ付きパッケージは 2 セグメントを名前として扱い、Windows のバックスラッシュも事前に正規化しています。"
+        },
+        {
+          "title": "ライセンス本文と依存ルートの解決",
+          "lineRange": [
+            56,
+            89
+          ],
+          "explanation": "`readLicenseText` はパッケージルート直下から LICENSE / LICENCE(拡張子や大文字小文字のゆらぎを許容)を探し、名前順で最初の 1 件の全文を返します。`resolveDependencyRoot` は依存元パッケージを起点にした `createRequire` で依存先を解決するため、pnpm のシンボリックリンク構造でも正しい場所にたどり着けます。`exports` で `package.json` を公開していないパッケージでは解決に失敗するので、エントリファイルの解決結果からルートを逆算するフォールバックを用意しています。"
+        },
+        {
+          "title": "同梱パッケージの収集",
+          "lineRange": [
+            91,
+            137
+          ],
+          "explanation": "`collectBundledPackages` は metafile で検出したパッケージを起点に、各 `package.json` の `dependencies` をキューで再帰的にたどります(幅優先、訪問済みルートはスキップ)。コメントにあるとおり、tar のように推移的依存を事前バンドルした dist を配るパッケージでは、依存のコードが metafile に現れないままバンドルに入るため、依存グラフ側からも補完する必要があります。結果は `name@version` で重複を除き、名前順に並べて返します。読めない `package.json` や解決できない依存は警告を出して処理を続けます。",
+          "tourOrder": 12
+        },
+        {
+          "title": "NOTICES の本文生成",
+          "lineRange": [
+            139,
+            160
+          ],
+          "explanation": "`renderNotices` はパッケージごとに `## name@version (license)` の見出しとライセンス全文のコードブロックを並べ、Markdown を組み立てます。ライセンス本文が見つからなかったパッケージは黙って省かず、「license text not found in package」と明記した行を出力します。"
+        },
+        {
+          "title": "NOTICES の書き出しと警告",
+          "lineRange": [
+            162,
+            175
+          ],
+          "explanation": "収集結果を `THIRD-PARTY-NOTICES.md` として書き出します。パッケージが 1 つも検出されなかった場合や、ライセンス本文が見つからないパッケージがある場合は `console.warn` で知らせ、最後に同梱パッケージの一覧をログに出します。ビルドを失敗させはしないものの、再配布要件に関わる抜けをリリース作業者が目視で確認できるようにしています。"
+        },
+        {
+          "title": "同梱物のコピーと README",
+          "lineRange": [
+            177,
+            196
+          ],
+          "explanation": "`presets/` と `standards/` を再帰コピーし、LICENSE も同梱します。これによってバンドル単体で `preset:` 参照や `guard new` / `guard sync` のテンプレート配布が動きます。最後に日英併記の README を生成し、Node.js 20 以上で `node guard.mjs lint` などと実行する使い方を示しています。",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "SECURITY.md": {
+      "overview": "GuardSmith の公開セキュリティポリシーです(英語版。日本語版は SECURITY.ja.md)。脆弱性の報告手順に加えて、リモート tarball 展開、`import-budget`、ファイル走査と `secret-scan` のそれぞれについて、何を防御し何を保証しないかを「Scope notes」として明示しています。ツアーの Step 13 で、Step 5 や Step 7 で読んだ実装上の安全策を利用者向けにまとめ直した文書として位置づけられます。",
+      "sections": [
+        {
+          "title": "サポート対象バージョン",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "タイトルと言語切り替えリンクに続き、セキュリティ修正の対象バージョンを表で示しています。現在の記載は `0.6.x` のみです。action.yml の既定 CLI バージョンは 0.7.0 になっているため、読む際はこの表が最新リリースに追従しているかを確認する価値があります。",
+          "tourOrder": 13
+        },
+        {
+          "title": "脆弱性の報告方法",
+          "lineRange": [
+            11,
+            16
+          ],
+          "explanation": "脆弱性は公開 issue に書かず、GitHub の Private vulnerability reporting を使うよう求めています。受領の連絡は 7 日以内を目標としています。",
+          "tourOrder": 13
+        },
+        {
+          "title": "リモート tarball 展開の防御",
+          "lineRange": [
+            18,
+            23
+          ],
+          "explanation": "GuardSmith は `github:` 参照のためにリモートの tarball をダウンロードして展開します。その際、展開パスはパストラバーサル(`..` や絶対パス)とリンクエントリから守られ、`//path` のサブ参照もキャッシュルート内に封じ込められます。これらの保護の回避方法についての報告は特に歓迎すると書かれており、ここが最も重視されている攻撃面であることが分かります。",
+          "tourOrder": 13
+        },
+        {
+          "title": "import-budget の読み取り範囲",
+          "lineRange": [
+            25,
+            30
+          ],
+          "explanation": "`import-budget` チェックは CLAUDE.md の `@path` インポートをたどりますが、走査ルートの外は決して読みません。`..`、絶対パス、`~/`、バックスラッシュで外へ出る参照はファイルアクセスの前に拒否され、さらに各ファイルを `realpath` で解決してルート内かを確かめてから開きます。そのため、ルート内にあって外を指すシンボリックリンクも読まれず、`info` レベルの指摘として報告されるだけです。",
+          "tourOrder": 13
+        },
+        {
+          "title": "走査範囲と secret-scan の限界",
+          "lineRange": [
+            32,
+            39
+          ],
+          "explanation": "ファイル走査は既定で `.gitignore`(ネストしたものを含む)に従い、`.git/` は常に除外します。その結果、`secret-scan` の対象は「コミットされうるファイル」に絞られ、`.claude/settings.local.json` のような ignore 済みファイル内の値は報告されません。文書はこれを検出の保証ではなくスコープ上の判断だと断っており、ignore 済みファイルも監査したい場合は `guard lint --no-gitignore` を使うよう案内しています。最後に、secret-scan は best-effort の防護であり、専用のシークレットスキャンの代わりにはならないと明記しています。",
+          "tourOrder": 13
+        }
+      ]
+    },
+    ".claude/skills/security-audit/SKILL.md": {
+      "overview": "同梱されている security-audit スキルの入口となるプロンプト文書です(Cloudflare 製で、コミット SHA 固定の原本をそのまま置いています)。AI エージェントに対して、ガイダンスモードとフル監査モードの使い分け、対象コードを実行する際のサンドボックス条件、出力ファイルの書き込み分離、カバレッジ台帳と予算の管理、6 フェーズの監査ワークフローを定めています。ツアーの Step 13 では、プロジェクトのセキュリティ確認を支える仕組みとして、検証スクリプト validate-findings.cjs と合わせて紹介されます。",
+      "sections": [
+        {
+          "title": "frontmatter とスキルの目的",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "frontmatter の `name` と `description` が、エージェントがこのスキルをいつ読み込むかを決めます。description の時点で「完全なワークフローは明示的な監査依頼のときだけ実行する」と範囲を絞っている点が特徴です。本文の冒頭は、実在する信頼境界を破る脆弱性を見つけ、ソース上の根拠・安全な再現手順・優先度・最小の修正を示すという目的を述べ、影響を受ける主体や資源を具体的に示せない候補は確定した指摘ではないと定義しています。",
+          "tourOrder": 13
+        },
+        {
+          "title": "2 つの動作モード",
+          "lineRange": [
+            10,
+            17
+          ],
+          "explanation": "スキルは既定でガイダンスとして働き、読み込んだだけではフル監査やファイル作成は許可されません。ガイダンスモードでは必要な部分だけを使い、出力ディレクトリも成果物も作りません。フル監査モードは、監査やペネトレーションテスト、包括的なレビュー、レポート成果物が明示的に求められたときだけ使い、6 フェーズすべてを実行します。どちらとも取れる依頼では、ファイルを作る前に 1 つだけ確認の質問をする決まりです。GuardSmith の CLAUDE.md が定める「全 PR はガイダンスモード、main 昇格前はフル監査」という運用は、この区別に対応しています。",
+          "tourOrder": 13
+        },
+        {
+          "title": "プラットフォーム中立の用語",
+          "lineRange": [
+            19,
+            29
+          ],
+          "explanation": "特定のエージェント製品に依存しないよう、役割を抽象的な用語で定義しています。Parent は実行全体を調整し共有状態を所有するエージェント、Task tool は委譲の仕組み、`research` と `general` は委譲先の 2 種類の役割です。実際のプラットフォームでは同等の機能に読み替えつつ、役割・書き込み分離・独立性の境界は保つよう求めています。"
+        },
+        {
+          "title": "実行時の安全ルール",
+          "lineRange": [
+            31,
+            42
+          ],
+          "explanation": "両モードに共通する安全規則です。ソースの調査は読み取り専用とし、対象コードのビルドやテストなどを動かすのは、外部ネットワークなし・許可リストから組み立てた空の環境・読み取り専用の対象とツールチェーン・CPU やメモリなどの明示的な上限、という条件をすべて満たす OS レベルのサンドボックス内に限ります。条件を 1 つでも強制できなければ対象コードは実行せず、不足しているサンドボックス機能を needs-validation の阻害要因として報告します。依存のインストール、稼働中のエンドポイントや本番の ID への探査、有料 API の消費なども禁じています。",
+          "tourOrder": 13
+        },
+        {
+          "title": "フル監査の初期設定",
+          "lineRange": [
+            44,
+            52
+          ],
+          "explanation": "フル監査の前に確定させる値を列挙しています。スキルのディレクトリ、対象リポジトリのルート、リポジトリ名、出力ディレクトリ、そして監査対象のコミットと作業ツリーが dirty かどうかです。出力ディレクトリは既定で対象リポジトリの外(`~/security-audit-skill/<repo-name>/run-<N>`)に置き、対象の内側を使えるのはユーザーが明示的に選び、かつバージョン管理から無視されていることを確認できた場合だけです。GuardSmith の「監査の出力はリポジトリの外に置きコミットしない」というルールと整合します。"
+        },
+        {
+          "title": "書き込み分離と成果物の昇格",
+          "lineRange": [
+            54,
+            86
+          ],
+          "explanation": "共有ファイル(`run-metadata.json`、`coverage-ledger.json`、`findings.json`、各レポートなど)を書けるのは Parent だけです。各ハンターや検証エージェントには専用のルートが与えられ、書き込めるのは自分の `scratch/` のみで、エージェント ID の形式も Windows のデバイス名との衝突まで含めて制限されています。scratch から保存用の `artifacts/` へファイルを移す「昇格」は 11 項目の手順で定められ、シンボリックリンクを追わないオープン、`fstat` による通常ファイル・リンク数・サイズの確認、コピー前後での同一性の再確認などを要求します。対象コードが生成したファイルを信用せず、競合状態やリンクのすり替えを突かれないようにするための設計です。再現時に記録する環境変数も、許可リストにある名前と安全な値だけに限定されます。",
+          "tourOrder": 13
+        },
+        {
+          "title": "カバレッジ計画・プロファイル・予算",
+          "lineRange": [
+            88,
+            134
+          ],
+          "explanation": "フル監査だけに適用される計画の規則です。1 回の実行で網羅できるとは考えず、決定的なカバレッジ台帳を作って結果ごとに更新します。過去の実行がある場合は台帳と findings を読み、関連ソースが変わっていない `confirmed` だけを現在の検証経路に引き継ぎ、それ以外の状態は現在の作業として扱います。プロファイルは `quick` / `standard` / `deep` の 3 段階で、広さと冗長性は変えても証拠の基準は変えません。予算はエージェント呼び出し回数の上限として記録し、ハンターを割り当てる前に批評役と検証の分を確保しておき、足りなくなった場合は黙って質を落とさず `run_status: incomplete` と理由を記録します。"
+        },
+        {
+          "title": "中核となる原則",
+          "lineRange": [
+            136,
+            166
+          ],
+          "explanation": "指摘の質を保つための 5 つの原則です。すべての候補について、信頼度の低い主体・受け付けられた入力・意図された制御・越えられた境界・影響を受ける資源・具体的な結果を示すこと。証拠は限定されたローカル実行で得て、最小限の効果を確認したところで止めること。リポジトリに現れないデプロイ側の制御は、あるともないとも仮定せず `needs_validation` にすること。深刻度は `confirmed` にだけ付け、実証された影響を超えないこと(critical から informational までの基準例つき)。そして修正は、最後の信頼できる判断点で不変条件を強制する最小のソース変更として提案し、監査自体は対象のソースを変更しないことです。",
+          "tourOrder": 13
+        },
+        {
+          "title": "6 フェーズのワークフロー",
+          "lineRange": [
+            168,
+            179
+          ],
+          "explanation": "フル監査は、偵察、カバレッジ主導のハンティング、候補の検証、構造化出力、独立した記録検証、対象に中立なレポート作成、の 6 フェーズを順に実行します。各フェーズの詳細は RECONNAISSANCE.md や HUNTING.md などの付随文書に委ねられています。フェーズ 4 で `findings.json` を `report-schema.json` と `validate-findings.cjs` で検証する、と定めている箇所が、次に読む検証スクリプトとの接点です。終了状態は「全成果物が書かれ両方の validator が通る」か「incomplete と理由を記録し、レポートで欠落を開示する」かの 2 つだけです。",
+          "tourOrder": 13
+        },
+        {
+          "title": "アンチパターン",
+          "lineRange": [
+            181,
+            192
+          ],
+          "explanation": "避けるべき振る舞いを 10 項目にまとめています。チェックリストからの逸脱を脆弱性として報告すること、到達可能な境界違反のない多層防御の助言、稼働環境でのテスト、ソースにない挙動の推測、観測した以上の効果の主張、`needs_validation` への深刻度の付与、独立検証の前にレポートを書くこと、などです。前のセクションまでの原則を「やってはいけないこと」の形で言い直したもので、レビュー結果を読む側が誤検知を見分ける目安にもなります。"
+        }
+      ]
+    },
+    ".claude/skills/security-audit/validate-findings.cjs": {
+      "overview": "security-audit スキルが出力する `findings.json` を、同じディレクトリの `report-schema.json` に照らして検証する CommonJS スクリプトです。外部依存を使わず、スキーマが使う JSON Schema キーワードだけを解釈する小さなインタプリタを自前で持ち、さらに verdict ごとの整合性など、コードで書いた方が明確な意味的チェックを加えています。入力ファイルは信頼できないものとして扱い、サイズ・深さ・配列長の上限や、シンボリックリンクの拒否、診断メッセージのエスケープを徹底しています。ツアーの Step 13 で、監査結果の機械検証を担う部品として登場します。",
+      "sections": [
+        {
+          "title": "定数と上限値",
+          "lineRange": [
+            1,
+            58
+          ],
+          "explanation": "冒頭のコメントが、依存なしの JSON Schema インタプリタであることを宣言しています。`SUPPORTED_TYPES` と `SUPPORTED_KEYWORDS` は解釈できる語彙の許可リストで、`visibleContent` という独自キーワードも含みます。`LIMITS` は入力 5 MiB、ネスト 64 段、配列 1000 件、エラー 100 件といった上限を `Object.freeze` で固定したものです。Unicode プロパティを使った正規表現群は、可視文字の判定、パスの禁止文字、Windows の予約デバイス名、診断出力で危険な文字を表します。`TextDecoder` を `fatal: true` で作っているため、不正な UTF-8 は黙って置換されず例外になります。",
+          "tourOrder": 13
+        },
+        {
+          "title": "診断出力の安全化",
+          "lineRange": [
+            60,
+            104
+          ],
+          "explanation": "検証対象のデータは攻撃者が制御しうるため、エラーメッセージに含める値を無害化しています。`escapeUnsafeDiagnosticCharacters` は制御文字や書式文字などを `\\u` 形式に置き換え、`safeQuote` は長い文字列を 256 文字で切り詰め、オブジェクトや配列は中身を出さず型名だけにします。`createErrorList` は配列の `push` を差し替え、上限の 100 件を超えるメッセージを捨てつつ、追加時に必ずエスケープを通します。端末のエスケープシーケンス混入や、巨大な出力による妨害を防ぐための仕掛けです。"
+        },
+        {
+          "title": "値を扱うユーティリティ",
+          "lineRange": [
+            106,
+            205
+          ],
+          "explanation": "`typeOf` は配列と null を区別する型判定、`deepEqual` は `const` や `enum` の比較に使う構造的な等値判定です。`codePointLength` は UTF-16 のサロゲートペアを 1 文字として数え、`hasValidUnicodeScalarValues` は孤立サロゲートを検出します。`canonicalKey` は値を、型のタグ付きでオブジェクトのキーをソートした正規形の文字列に変換します。`uniqueItems` や `enum` の重複判定で、キーの順序が違うだけのオブジェクトを同一とみなすためのもので、生成中にバイト数の上限も監視します。"
+        },
+        {
+          "title": "データ構造の上限チェック",
+          "lineRange": [
+            207,
+            245
+          ],
+          "explanation": "`collectDataLimitErrors` は、パース済みのデータに対してネストの深さ、配列の要素数、同一オブジェクトの再出現や循環参照を検査します。再帰ではなく明示的なスタックで走査しているので、深い入力によってこの関数自体がスタックオーバーフローを起こすことはありません。違反を 1 つ見つけた時点で、そのメッセージだけを返して終了します。"
+        },
+        {
+          "title": "スキーマ自体の検証",
+          "lineRange": [
+            247,
+            348
+          ],
+          "explanation": "`collectSchemaErrors` は、データを検証する前にスキーマの側を検査します。未対応のキーワードが 1 つでもあればエラーにする点が重要で、これによって、解釈できない制約を黙って無視し、検証が実際より緩くなる事故を防いでいます。各キーワードの値の型(`required` は重複のない文字列配列、`pattern` はコンパイル可能な正規表現、`additionalProperties` は真偽値のみ、など)も再帰的に確認します。`report-schema.json` が将来新しいキーワードを使うようになれば、ここで即座に検知できます。",
+          "tourOrder": 13
+        },
+        {
+          "title": "スキーマ・インタプリタ本体",
+          "lineRange": [
+            350,
+            471
+          ],
+          "explanation": "`validate` がインタプリタの中心で、値とスキーマを再帰的に突き合わせます。`oneOf` は全分岐を試して、ちょうど 1 つだけ合格することを要求します。どれにも合わない場合は `findDiscriminator` で `const` を持つプロパティ(verdict のような判別キー)を探し、値と一致する分岐のエラーだけを表示することで、原因を読み取りやすくしています。続けて `const` / `enum` / `type`、オブジェクトの必須項目と未知フィールド、配列の `minItems` / `uniqueItems` / `items`、文字列の `minLength`(コードポイント単位)/ `visibleContent` / `pattern`、数値の `minimum` を順に検査します。`collect` は上限チェックを先に通す公開用のラッパーです。",
+          "tourOrder": 13
+        },
+        {
+          "title": "パス安全性と意味的チェック",
+          "lineRange": [
+            473,
+            583
+          ],
+          "explanation": "`isSafeRelativeSourcePath` は、findings に書かれたファイルパスが安全なリポジトリ相対パスかを判定します。絶対パス、ドライブレター、`~`、バックスラッシュ、コロン、`.` や `..` のセグメント、末尾が空白やドットのセグメント、Windows の予約名を拒否します。`collectFindingSemanticErrors` は JSON Schema では表現しにくい規則を担当し、fingerprint の重複禁止と辞書順ソート、trace が entrypoint で始まり propagation を経て sink で終わること、verdict ごとの必須・禁止フィールドを検査します。`confirmed` には可視の実行結果と修正方針が必要で、総合深刻度は実証された影響を超えられません。`needs_validation` には深刻度を付けられず、検証計画が必須です。これらは SKILL.md の原則をコードで強制したものです。",
+          "tourOrder": 13
+        },
+        {
+          "title": "検証の統合と安全な読み込み",
+          "lineRange": [
+            585,
+            649
+          ],
+          "explanation": "`validateDocument` は、スキーマ検証、データ上限、構造検証、意味的チェックの順に実行し、前段で失敗したら後段へ進みません。`loadSchema` は不正または未対応のスキーマを例外にします。`readFileWithinLimit` は入力ファイルを `O_NOFOLLOW` と `O_NONBLOCK` 付きで開き、シンボリックリンクを拒否し、FIFO などで処理が止まるのを防ぎます。開いた後に `fstat` で通常ファイルかどうかとサイズを確認し、読み込み中にもバイト数の上限を再度強制します。確認から使用までの間にファイルが差し替えられる可能性を考慮した書き方です。これらのフラグが使えない OS では、保護なしで読むのではなくエラーにします。",
+          "tourOrder": 13
+        },
+        {
+          "title": "パース前のテキスト走査",
+          "lineRange": [
+            651,
+            701
+          ],
+          "explanation": "`enforceJsonTextLimits` は `JSON.parse` を呼ぶ前に、生のテキストを 1 文字ずつ走査して、ネストの深さと配列の要素数を数えます。文字列の中かどうかとエスケープの状態を追跡し、コンテナのスタックで深さを管理する、ごく軽量な走査です。パーサーに巨大な構造を組み立てさせる前に、上限を超える入力を弾くことが目的です。パース後の `collectDataLimitErrors` と合わせて、上限を二重に確認する構成になっています。"
+        },
+        {
+          "title": "CLI エントリと exports",
+          "lineRange": [
+            703,
+            773
+          ],
+          "explanation": "`run` はコマンドラインからの実行手順で、スキーマの読み込み、入力の安全な読み込み、テキスト上限の確認、JSON パース、検証を段階ごとに `try` で囲み、失敗した段階に応じたメッセージを出して終了コード 1 を返します。想定外の例外の詳細は出力せず、汎用的な文言に置き換えています。成功時は `PASS` と件数を表示して 0 を返すので、監査ワークフローのフェーズ 4 で合否を機械的に判定できます。`module.exports` で主要な関数と定数を公開し、`require.main === module` のときだけ `run` を実行するため、テストから個別の関数を読み込んで使うこともできます。",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "packages/core/src/paths.ts": {
+      "overview": "presets/ と standards/ を探す基点となるアセットルートを解決する。開発時の workspace・公開パッケージ・Releases バンドルの 3 配置に対応する。",
+      "sections": []
+    },
+    "packages/core/test/bump.test.ts": {
+      "overview": "rewriteExtendsTag と runBump のテスト。タグ書き換え、3-way 同期、dry-run、`guard new` から `guard bump` までの一連の流れを検証する。",
+      "sections": []
+    },
+    "packages/core/test/cli.test.ts": {
+      "overview": "guard CLI の init / lint / explain / sync / bump と usage、`--dry-run` の扱い、リモート取得失敗時の終了コードとメッセージを検証する。",
+      "sections": []
+    },
+    "packages/core/test/downgrade.test.ts": {
+      "overview": "基準タグの方が新しい場合に標準を巻き戻さないこと、guard bump が extends も新タグで解決することを検証する回帰テスト。",
+      "sections": []
+    },
+    "packages/core/test/initvars.test.ts": {
+      "overview": "inferFromFile / inferVars による置換値推定と、runInitVars による guardsmith.vars.yaml 生成を検証する。",
+      "sections": []
+    },
+    "packages/core/test/new.test.ts": {
+      "overview": "`guard new` によるプロジェクト雛形生成(standards のコピー、dotfile の復元、vars の初期化)を検証する。",
+      "sections": []
+    },
+    "packages/core/test/review-fixes.test.ts": {
+      "overview": "レビュー指摘(H2〜H4, M1〜M4, LOW)の修正を固定する回帰テスト。未解決 vars での書き込み拒否、書き込みの原子性、drift3 のタグ強制範囲などを検証する。",
+      "sections": []
+    },
+    "packages/core/test/sync.test.ts": {
+      "overview": "planSync による節単位同期の計画と、`guard sync` CLI の dry-run / --write の挙動を検証する。",
+      "sections": []
+    },
+    "packages/core/test/sync3.test.ts": {
+      "overview": "planSync3 / applySync3 による 3-way 同期を、マスターの新旧とプロジェクト側の編集の組み合わせ(更新・衝突・追加・削除など)で検証する。",
+      "sections": []
+    },
+    "packages/core/test/vars.test.ts": {
+      "overview": "loadVars / withStandardsTag / writeVars / readStampTag / resolveBaseTag の挙動と不正入力時のエラーを検証する。",
+      "sections": []
+    },
+    "packages/core/test/atomic.test.ts": {
+      "overview": "writeAtomically の 2 相適用における巻き戻しを検証するテスト。node:fs の renameSync をモックして N 回目だけ失敗させ、確定済みファイルが元へ戻ることを確認する。",
+      "sections": []
+    },
+    "packages/core/test/baseline.test.ts": {
+      "overview": "presets/baseline.yaml の収録ルールを good / bad フィクスチャで検証するテスト。knowledge-graph・security-audit・危険な permissions・成果物の ignore・exemptions の挙動を網羅する。",
+      "sections": []
+    },
+    "packages/core/test/checks.test.ts": {
+      "overview": "file-absent / max-lines / frontmatter / json-path / drift など各 check の正常系とエッジケースを runLint 経由で検証するテスト。",
+      "sections": []
+    },
+    "packages/core/test/drift3.test.ts": {
+      "overview": "旧・新マスターと vars を用いた 3-way 比較 check(drift3)のテスト。既存の check: drift の挙動が変わらないことも回帰確認する。",
+      "sections": []
+    },
+    "packages/core/test/frontend-preset.test.ts": {
+      "overview": "frontend preset の policy ファイル自体と、good / bad フィクスチャ(ファイル欠落・@mui 使用・未初期化 DESIGN.md)に対する lint 結果を検証するテスト。",
+      "sections": []
+    },
+    "packages/core/test/gitignore-lint.test.ts": {
+      "overview": "guard lint が .gitignore を尊重して走査対象を絞ること、およびオプションで全走査へ戻せることを検証するテスト。",
+      "sections": []
+    },
+    "packages/core/test/glob-git-oracle.test.ts": {
+      "overview": "実際の git を oracle として使い、globFiles の .gitignore 解釈が git の追跡結果と一致することを確認する差分テスト。git が無い環境ではスキップされる。",
+      "sections": []
+    },
+    "packages/core/test/glob.test.ts": {
+      "overview": "createGlobScope / globFiles / createIgnoreMatcher の .gitignore セマンティクス、ディレクトリの枝刈り、優先順位、読み取り失敗時の挙動を検証するテスト。",
+      "sections": []
+    },
+    "packages/core/test/import-budget.test.ts": {
+      "overview": "import-budget check の包括的テスト。スキーマ、合計文字数、`@` 構文の解釈、パス解決と root 外封じ込め、循環と深さ上限、max_chars、.gitignore 連携、preset への収録、内部パーサを検証する。",
+      "sections": []
+    },
+    "packages/core/test/resolver.test.ts": {
+      "overview": "policy の extends 解決(loadPolicy)と、console / SARIF レポーターの出力を検証するテスト。",
+      "sections": []
+    },
+    "packages/core/test/schema.test.ts": {
+      "overview": "policy スキーマのバリデーションテスト。ルール ID 形式、タグ固定、重複 ID、全 check における未知キーの strict 拒否を確認する。",
+      "sections": []
+    },
+    "packages/core/test/merge3.test.ts": {
+      "overview": "merge3 の単体テスト。クリーンマージ・衝突検出・末尾改行の非対称・EOL 判定(toLines / detectEol)の挙動を検証する。",
+      "sections": []
+    },
+    "packages/core/test/normalize.test.ts": {
+      "overview": "normalize モジュールの単体テストと、実際の standards/ 配下のテンプレートを対象としたゴールデンテスト。gen コメント除去・スタンプ書き換え・プレースホルダ展開を検証する。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/validate-coverage-ledger.cjs": {
+      "overview": "security-audit スキルの coverage-ledger.json を検証する依存ゼロの CLI バリデータ。JSON.parse 前のサイズ・深さ制限、canonical coverage ID の照合、unit の状態遷移と再試行履歴の不変条件を検査する。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/validate-coverage-ledger.test.cjs": {
+      "overview": "validate-coverage-ledger.cjs の node:test スイート。正常な ledger の受理、状態不変条件や再試行履歴の違反検出、敵対的入力(巨大・深いネスト・制御文字)に対する CLI の堅牢性を検証する。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/validate-findings.test.cjs": {
+      "overview": "validate-findings.cjs の node:test スイート。confirmed / needs-validation / rejected の各 finding 形状の受理と変異による拒否、敵対的入力への CLI の堅牢性、coverage-ledger バリデータとの共通定数の一致を検証する。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/AI-AND-LLM.md": {
+      "overview": "AI・LLM・agent を対象とした脆弱性ハンティングの補助ガイド。context/retrieval/memory、tool 実行、MCP と sub-agent の信頼境界、出力経由の情報漏えいといった攻撃クラスと、報告前の検証ルールをまとめる。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/ATTACK-CLASSES.md": {
+      "overview": "Phase 1 の偵察結果に基づいて選択・分割する攻撃クラスの一覧。各ドメイン別の補助ガイド(AI、client-side、cloud、memory safety など)へ振り分ける索引の役割を持つ。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/CLIENT-SIDE.md": {
+      "overview": "ブラウザ・client-side を対象としたハンティングガイド。DOM とオブジェクト状態、cross-origin メッセージング、service worker とブラウザストレージ、cross-site leak、UI redress の攻撃クラスと検証ルールを定義する。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/CLOUD-AND-DEPLOYMENT.md": {
+      "overview": "cloud とデプロイ構成を対象としたハンティングガイド。workload identity と IAM、ingress・network・control plane、container と orchestration、設定と secret のライフサイクル、managed storage・event・edge の攻撃クラスを扱う。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md": {
+      "overview": "データ分離とライフサイクルを対象としたハンティングガイド。tenant・オブジェクト分離、派生データ経由の漏えい、export・backup・restore・migration、削除と失効に関する攻撃クラスと検証ルールをまとめる。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md": {
+      "overview": "デスクトップ・モバイルアプリと local IPC を対象としたハンティングガイド。deep link とコールバック、webview と native bridge、exported component、特権ヘルパーとローカルファイル、アプリ状態とデバイスライフサイクルの攻撃クラスを扱う。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/HUNTING.md": {
+      "overview": "監査 Phase 2(coverage 主導のハンティング wave)の手順書。hunter に渡す必須プロンプト、昇格手順、中核の検証ルール、ローカル検証の境界、構造化された hunter 結果、親による集約と coverage ledger 更新、coverage-critic wave を定義する。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/MEMORY-SAFETY-AND-BINARY.md": {
+      "overview": "memory safety・バイナリ・kernel を対象としたハンティングガイド。境界・整数・表現、lifetime・型・並行性、FFI と ABI、バイナリのロードと実行時、kernel と特権インターフェースの攻撃クラスを扱う。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md": {
+      "overview": "プロトコル・RPC・メッセージングを対象としたハンティングガイド。framing とスキーマ解釈、RPC の identity と認可、broker と queue の分離、replay・順序・トランザクションの攻撃クラスと検証ルールをまとめる。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/RECONNAISSANCE.md": {
+      "overview": "監査 Phase 1(偵察)の手順書。前回実行の入力の扱い、アーキテクチャ要約と補助ガイドの選定、決定的な coverage ledger の作成方法を定め、ソースをマッピングして網羅計画を立てる。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md": {
+      "overview": "リソース枯渇と可用性を対象としたハンティングガイド。計算量の増幅、リソースの蓄積、quota とスケジューリング、障害と復旧に関する攻撃クラスと検証ルールを定義する。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md": {
+      "overview": "supply chain とリリースを対象としたハンティングガイド。依存関係とビルド入力、CI と自動化、リリースと更新機構に関する攻撃クラスと検証ルールをまとめる。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/VALIDATION-AND-REPORTING.md": {
+      "overview": "監査 Phase 3〜6 の手順書。候補の独立検証(candidate-verifier プロンプト)、findings.json の作成とスキーマ検証、最終レコードの再検証、REPORT.md・FINDINGS-DETAIL.md・NEEDS-VALIDATION.md の生成方法を定める。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/WEB-PROTOCOL-AND-AUTH.md": {
+      "overview": "HTTP プロトコルと認証を対象としたハンティングガイド。HTTP framing と cache、ブラウザセッション、federated identity、MFA・passkey・アカウント遷移、API key と mTLS の攻撃クラスと検証ルールを扱う。",
+      "sections": []
+    },
+    ".claude/skills/security-audit/report-schema.json": {
+      "overview": "セキュリティ監査の成果物 findings.json の構造を定める JSON Schema。finding レコードの配列について必須フィールドや列挙値を規定し、validate-findings.cjs による検証の基準となる。",
+      "sections": []
+    },
+    ".dockerignore": {
+      "overview": "docker/ci/Dockerfile のビルドコンテキストから .git、node_modules、生成物、エージェントの一時 worktree、prepack が同梱するアセットコピーなどを除外する設定。",
+      "sections": []
+    },
+    ".prettierrc.json": {
+      "overview": "Prettier の整形設定。printWidth を 100 桁に指定するだけの最小構成。",
+      "sections": []
+    },
+    "CHANGELOG.ja.md": {
+      "overview": "CHANGELOG.md の日本語版。v0.1.0 から v0.8.0 までの各リリースについて Added / Changed / Fixed / Breaking / Migration を記録する。",
+      "sections": []
+    },
+    "CHANGELOG.md": {
+      "overview": "英語主体の変更履歴。v0.1.0 から v0.8.0(ナレッジグラフと security-audit を標準へ組み込み)までの標準・baseline・CLI の変更と移行手順への導線を記録する。",
+      "sections": []
+    },
+    "CONTRIBUTING.ja.md": {
+      "overview": "CONTRIBUTING.md の日本語版。開発環境、変更の流れ、ハイブリッド CI(ローカル Docker と外部 PR 向け GitHub Actions)、ルール変更時の注意を説明する。",
+      "sections": []
+    },
+    "CONTRIBUTING.md": {
+      "overview": "コントリビューションガイド。pnpm による開発コマンド、TDD と Conventional Commits を前提とした PR フロー、`make ci` を必須とするハイブリッド CI、baseline と standards/ の同期ルールを説明する。",
+      "sections": []
+    },
+    "README.ja.md": {
+      "overview": "README.md の日本語版。GuardSmith の狙い、クイックスタート、閉域網での利用、ポリシーと標準更新の取り込み(guard bump / drift3 / import budget)、コマンド一覧、謝辞をまとめる。",
+      "sections": []
+    },
+    "SECURITY.ja.md": {
+      "overview": "SECURITY.md の日本語版。サポート対象バージョン、脆弱性の非公開報告手順、tarball 展開や import-budget、secret-scan のスコープに関する補足を記載する。",
+      "sections": []
+    },
+    "package.json": {
+      "overview": "pnpm workspace ルートのマニフェスト。guard(tsx で core の CLI を起動)、build:bundle、lint、format、typecheck、test、test:coverage のスクリプトと開発用依存を定義する。",
+      "sections": []
+    },
+    "pnpm-workspace.yaml": {
+      "overview": "pnpm workspace の定義。packages/* 配下をワークスペースパッケージとして登録する。",
+      "sections": []
+    },
+    "tsconfig.json": {
+      "overview": "TypeScript のコンパイラ設定。strict・ES2022・NodeNext・noEmit を有効にし、packages/core の src と test、vitest.config.ts を型チェック対象にする。",
+      "sections": []
+    },
+    "docs/migration/v0.5.0.md": {
+      "overview": "【英語版】v0.2.1 標準で運用中の既存プロジェクトを v0.5.0 へ追随させるための差分適用チェックリスト。extends タグ更新と drift 復元、frontend プリセットと DESIGN.md、agents frontmatter の model/effort、ponytail、Docker ローカル CI、deploy 専用 GitHub Actions、Issue テンプレート、外部ツール hooks の 8 項目を段階適用できる形で説明する。",
+      "sections": []
+    },
+    "docs/migration/v0.5.0.ja.md": {
+      "overview": "【日本語版】v0.2.1 標準で運用中の既存プロジェクトを v0.5.0 へ追随させるための差分適用チェックリスト。extends タグ更新と drift 復元、frontend プリセットと DESIGN.md、agents frontmatter の model/effort、ponytail、Docker ローカル CI、deploy 専用 GitHub Actions、Issue テンプレート、外部ツール hooks の 8 項目を段階適用できる形で説明する。",
+      "sections": []
+    },
+    "docs/migration/v0.5.1.md": {
+      "overview": "【英語版】v0.5.0 から v0.5.1 への移行ガイド。.gitignore の除外行の確認と extends タグの更新という 2 点だけの小さな差分を扱う。",
+      "sections": []
+    },
+    "docs/migration/v0.5.1.ja.md": {
+      "overview": "【日本語版】v0.5.0 から v0.5.1 への移行ガイド。.gitignore の除外行の確認と extends タグの更新という 2 点だけの小さな差分を扱う。",
+      "sections": []
+    },
+    "docs/migration/v0.5.2.md": {
+      "overview": "【英語版】v0.5.1 から v0.5.2 への移行ガイド。guard lint / guard sync が .gitignore に追従するようになった走査範囲の変更、CLI 0.4.0 への更新、トップレベル ignore キー、エージェント worktree を持つリポジトリの扱い、--no-gitignore による全走査を説明する。",
+      "sections": []
+    },
+    "docs/migration/v0.5.2.ja.md": {
+      "overview": "【日本語版】v0.5.1 から v0.5.2 への移行ガイド。guard lint / guard sync が .gitignore に追従するようになった走査範囲の変更、CLI 0.4.0 への更新、トップレベル ignore キー、エージェント worktree を持つリポジトリの扱い、--no-gitignore による全走査を説明する。",
+      "sections": []
+    },
+    "docs/migration/v0.6.0.md": {
+      "overview": "【英語版】v0.5.2 から v0.6.0 への移行ガイド。コードレビューを独立 QA(qa-engineer)へ移す責務変更、agent の model 方針変更、CLAUDE.md の @ 参照の絞り込み、docs/SETUP.md と .guardsmith/state/ の導入、切り戻し手順と比較指標を 9 項目で説明し、import-budget check のため CLI 0.5.0 以上を先に要求する。",
+      "sections": []
+    },
+    "docs/migration/v0.6.0.ja.md": {
+      "overview": "【日本語版】v0.5.2 から v0.6.0 への移行ガイド。コードレビューを独立 QA(qa-engineer)へ移す責務変更、agent の model 方針変更、CLAUDE.md の @ 参照の絞り込み、docs/SETUP.md と .guardsmith/state/ の導入、切り戻し手順と比較指標を 9 項目で説明し、import-budget check のため CLI 0.5.0 以上を先に要求する。",
+      "sections": []
+    },
+    "docs/migration/v0.7.0.md": {
+      "overview": "【英語版】v0.6.0 から v0.7.0 への移行ガイド。標準更新の取り込みを手動反映から 3-way マージへ切り替える内容で、guardsmith.vars.yaml の生成とレビュー、dry-run 後の guard bump、自動適用と衝突の区別、切り戻し手順を説明する。guard sync が衝突時に終了コード 1 を返す破壊的変更と CLI 0.6.0 以上の要件も明記する。",
+      "sections": []
+    },
+    "docs/migration/v0.7.0.ja.md": {
+      "overview": "【日本語版】v0.6.0 から v0.7.0 への移行ガイド。標準更新の取り込みを手動反映から 3-way マージへ切り替える内容で、guardsmith.vars.yaml の生成とレビュー、dry-run 後の guard bump、自動適用と衝突の区別、切り戻し手順を説明する。guard sync が衝突時に終了コード 1 を返す破壊的変更と CLI 0.6.0 以上の要件も明記する。",
+      "sections": []
+    },
+    "docs/migration/v0.7.1.md": {
+      "overview": "【英語版】v0.7.0 から v0.7.1 への移行ガイド。guard bump <tag> --dry-run の追加が中心でプロジェクト側の必須作業は無く、任意の extends タグ更新と切り戻しだけを記す。",
+      "sections": []
+    },
+    "docs/migration/v0.7.1.ja.md": {
+      "overview": "【日本語版】v0.7.0 から v0.7.1 への移行ガイド。guard bump <tag> --dry-run の追加が中心でプロジェクト側の必須作業は無く、任意の extends タグ更新と切り戻しだけを記す。",
+      "sections": []
+    },
+    "docs/migration/v0.7.2.md": {
+      "overview": "【英語版】v0.7.1 から v0.7.2 への移行ガイド。docs/AGENTS.md の PM モデル表記を「Claude Fable(最新版)」へ改めた 1 点のみの変更で、任意の extends タグ更新、PM セッションの切り替え、切り戻しを記す。",
+      "sections": []
+    },
+    "docs/migration/v0.7.2.ja.md": {
+      "overview": "【日本語版】v0.7.1 から v0.7.2 への移行ガイド。docs/AGENTS.md の PM モデル表記を「Claude Fable(最新版)」へ改めた 1 点のみの変更で、任意の extends タグ更新、PM セッションの切り替え、切り戻しを記す。",
+      "sections": []
+    },
+    "docs/migration/v0.8.0.md": {
+      "overview": "【英語版】v0.7.2 から v0.8.0 への移行ガイド。Understand-Anything によるコミット済みナレッジグラフ(.ua/)と Cloudflare security-audit スキルによるセキュリティレビューを標準に組み込む手順を 7 項目で説明し、baseline に追加された warn ルール 4 本と解消手順の対応を示す。",
+      "sections": []
+    },
+    "docs/migration/v0.8.0.ja.md": {
+      "overview": "【日本語版】v0.7.2 から v0.8.0 への移行ガイド。Understand-Anything によるコミット済みナレッジグラフ(.ua/)と Cloudflare security-audit スキルによるセキュリティレビューを標準に組み込む手順を 7 項目で説明し、baseline に追加された warn ルール 4 本と解消手順の対応を示す。",
+      "sections": []
+    },
+    "packages/cli/README.md": {
+      "overview": "npm パッケージ @guardsmith/cli の英語 README。インストール方法、`guard` コマンド(new / init / lint / bump / sync / explain / version)のクイックスタートと主要フラグ、ポリシーの要点、CI での強制方法を説明する。",
+      "sections": []
+    },
+    "packages/cli/README.ja.md": {
+      "overview": "@guardsmith/cli README の日本語版。インストール、クイックスタート、ポリシーの要点、CI での強制、関連ドキュメントへの導線を英語版と同じ構成で提供する。",
+      "sections": []
+    },
+    "packages/cli/package.json": {
+      "overview": "配布用ラッパーパッケージ @guardsmith/cli のマニフェスト。`guard` バイナリを bin/guard.js に割り当て、実体である @guardsmith/core に workspace 依存する(Node.js 20 以上、ESM)。",
+      "sections": []
+    },
+    "packages/core/README.md": {
+      "overview": "ルールエンジン @guardsmith/core の英語 README。ポリシースキーマ検証、10 種類の check、タグ固定のリモート解決、スキャン範囲、SARIF 出力といった提供機能と、ライブラリとしての利用例・標準の 3-way マージ API を説明する。",
+      "sections": []
+    },
+    "packages/core/README.ja.md": {
+      "overview": "@guardsmith/core README の日本語版。提供機能、ライブラリとしての使い方、標準の 3-way マージ、関連ドキュメントを英語版と同じ構成で説明する。",
+      "sections": []
+    },
+    "packages/core/package.json": {
+      "overview": "本体パッケージ @guardsmith/core のマニフェスト。dist の index / cli を exports し、dist・presets・standards を同梱する。build は tsconfig.build.json による tsc、prepack でアセットをコピーし、zod・yaml・tar・node-diff3 などに依存する。",
+      "sections": []
+    },
+    "packages/core/tsconfig.build.json": {
+      "overview": "@guardsmith/core の配布ビルド用 TypeScript 設定。strict・ES2022・NodeNext で src/**/*.ts を dist へ型定義付きで出力する。",
+      "sections": []
+    },
+    "standards/.claude/agents/backend-engineer.md": {
+      "overview": "各プロジェクトへ配布される backend-engineer サブエージェント定義の雛形(配布テンプレート)。プレースホルダで技術スタックを具体化しつつ、TDD・二次的な正しさの自問(並行実行・部分失敗・入力上限・N+1・API 契約追従)・品質ゲート・PR 作成までの標準作業フローと共通規約を定める。",
+      "sections": []
+    },
+    "standards/.claude/agents/db-engineer.md": {
+      "overview": "各プロジェクトへ配布される db-engineer サブエージェント定義の雛形(配布テンプレート)。スキーマ設計・マイグレーションに関する共通原則とスタック固有の設計原則、作業フロー、成果物を規定する。",
+      "sections": []
+    },
+    "standards/.claude/agents/frontend-engineer.md": {
+      "overview": "各プロジェクトへ配布される frontend-engineer サブエージェント定義の雛形(配布テンプレート)。DESIGN.md と FRONTEND_STANDARDS.md を UI 実装の前提とし、技術スタック・作業フロー・共通規約・成果物を定める。",
+      "sections": []
+    },
+    "standards/.claude/templates/frontend/README.md": {
+      "overview": "配布テンプレートに同梱されるフロントエンド構成テンプレートの説明書。実行可能なアプリではなく、Vite + TanStack + shadcn/ui 構成のディレクトリ構成・命名・最小実装の形を参照用に示し、scaffold ツールでの生成手順と FE の無い PJ での削除条件を記す。",
+      "sections": []
+    },
+    "standards/.claude/templates/frontend/components.json": {
+      "overview": "配布テンプレートに含まれる shadcn/ui 設定例(new-york スタイル、zinc ベース、lucide アイコン、`@/components` などのエイリアス)。実プロジェクトでは `shadcn init` が生成するため値は目安である。",
+      "sections": []
+    },
+    "standards/.claude/templates/frontend/package.json": {
+      "overview": "配布テンプレートに含まれるフロントエンドの package.json 例。React 19 / TanStack Router・Query・Table / cmdk / Tailwind v4 / Vite / vitest の依存をメジャーバージョンのみで示し、アプリ名と OpenAPI URL はプレースホルダのまま残す。",
+      "sections": []
+    },
+    "standards/.github/ISSUE_TEMPLATE/bug.md": {
+      "overview": "各プロジェクトへ配布されるバグ報告用 GitHub Issue テンプレート。外部ツールが本文をパースする契約である固定見出し(背景・受入基準・スコープ外)に、バグ専用の「再現手順」を加えた構成。",
+      "sections": []
+    },
+    "standards/.github/ISSUE_TEMPLATE/chore.md": {
+      "overview": "各プロジェクトへ配布される雑務(chore)用 GitHub Issue テンプレート。固定見出し(背景・受入基準・スコープ外)で起票内容を統一する。",
+      "sections": []
+    },
+    "standards/.github/ISSUE_TEMPLATE/feature.md": {
+      "overview": "各プロジェクトへ配布される機能追加用 GitHub Issue テンプレート。固定見出し(背景・受入基準・スコープ外)で起票内容を統一する。",
+      "sections": []
+    },
+    "standards/CHANGELOG.md": {
+      "overview": "配布マスター(standards)自体の変更履歴。v0.1.0 から v0.8.0 までの標準の改訂(ナレッジグラフとセキュリティ監査の標準化、QA への コードレビュー移管、`guard bump` による追随手順など)を記録する。",
+      "sections": []
+    },
+    "standards/DESIGN.md": {
+      "overview": "各プロジェクトへ配布される UI デザイン仕様の雛形(配布テンプレート)。ビジュアルテーマ、カラーパレット、日本語 UI 向けタイポグラフィ、コンポーネントスタイル、レイアウト、Do/Don't、レスポンシブ挙動、エージェント向けプロンプトガイドの9章で構成される。",
+      "sections": []
+    },
+    "standards/Makefile": {
+      "overview": "各プロジェクトへ配布されるローカル CI 実行用 Makefile の雛形(配布テンプレート)。`ci` / `ci-backend` / `ci-frontend` ターゲットが run-ci.sh 経由で docker compose のジョブを起動し、CI 結果 JSON を出力させる。",
+      "sections": []
+    },
+    "standards/docker-compose.ci.yml": {
+      "overview": "各プロジェクトへ配布されるローカル CI 用 docker compose 定義の雛形(配布テンプレート)。backend-ci と frontend-ci の2サービスがソースを bind mount し、プレースホルダの lint / test コマンドを実行する。",
+      "sections": []
+    },
+    "standards/docker/ci/Dockerfile.backend": {
+      "overview": "各プロジェクトへ配布されるバックエンド CI 用イメージの雛形(配布テンプレート)。既定は python:3.12-slim で、依存マニフェストのみを先に COPY してレイヤーキャッシュを効かせ、lint / test コマンドはプレースホルダのまま残す。",
+      "sections": []
+    },
+    "standards/docker/ci/Dockerfile.frontend": {
+      "overview": "各プロジェクトへ配布されるフロントエンド CI 用イメージの雛形(配布テンプレート)。既定は node:22-slim で、package.json と lockfile のみを先に COPY して依存を導入し、lint / test コマンドはプレースホルダのまま残す。",
+      "sections": []
+    },
+    "standards/docker/ci/run-ci.sh": {
+      "overview": "各プロジェクトへ配布される汎用ローカル CI ランナー(プレースホルダ無しでそのまま使える配布物)。`ジョブ名=コマンド` 形式の引数を宣言順に実行して成否と所要時間を計測し、失敗時点で打ち切って CI 結果 JSON を `.guardsmith/ci-results/` のタイムスタンプ付きファイルと latest.json に出力する。",
+      "sections": []
+    },
+    "standards/docs/AGENTS.md": {
+      "overview": "各プロジェクトへ配布される Agent のモデル/effort ポリシー文書(配布テンプレート)。PM と各エンジニア Agent のモデル割り当て表、原則、根拠、モデル更新時のチェックリストを示す。",
+      "sections": []
+    },
+    "standards/docs/ARCHITECTURE.md": {
+      "overview": "各プロジェクトへ配布されるアーキテクチャ設計書の雛形(配布テンプレート)。全体構成・コンポーネント・データフロー・認証/認可・デプロイ構成・ADR 要約の6節を init-project が埋める骨組みとして持つ。",
+      "sections": []
+    },
+    "standards/docs/CI_CD.md": {
+      "overview": "各プロジェクトへ配布される CI/CD 運用文書(配布テンプレート)。CI はローカル Docker(`make ci`)、GitHub Actions は main への deploy のみという方針と、ブランチ×CI 対応表、ブランチ保護の推奨設定、CI 結果 JSON のスキーマを説明する。",
+      "sections": []
+    },
+    "standards/docs/CODING_STANDARDS.md": {
+      "overview": "各プロジェクトへ配布されるコーディング規約の雛形(配布テンプレート)。全 PJ 共通の標準(不変性・行数の目安など)と、フロントエンド/バックエンドのスタック固有規約のプレースホルダ節からなり、CLAUDE.md から `@` で常駐読み込みされる想定。",
+      "sections": []
+    },
+    "standards/docs/DEVELOPMENT_WORKFLOW.md": {
+      "overview": "各プロジェクトへ配布される日常運用の開発ワークフロー文書(配布テンプレート)。基本フロー、PM 主導の Agent オーケストレーション、文脈管理、作業状態の最小記録、ponytail による過剰実装の抑制、ナレッジグラフ更新、security-audit によるセキュリティ監査を規定する。",
+      "sections": []
+    },
+    "standards/docs/FRONTEND_STANDARDS.md": {
+      "overview": "各プロジェクトへ配布されるフロントエンド UI 基盤標準(配布テンプレート)。React SPA / ダッシュボード向けの標準スタック、ダッシュボード UI 4原則、禁止事項、関連ドキュメントを示す。",
+      "sections": []
+    },
+    "standards/docs/REQUIREMENTS.md": {
+      "overview": "各プロジェクトへ配布される要件定義書の雛形(配布テンプレート)。背景・目的、スコープ、ユーザー/ロール、機能要件(FR-001 形式)、非機能要件、制約・前提をプレースホルダ付きで構成する。",
+      "sections": []
+    },
+    "standards/docs/SETUP.md": {
+      "overview": "各プロジェクトへ配布される初回セットアップ手順書(配布テンプレート)。ponytail プラグイン、Understand-Anything プラグイン、security-audit スキルの導入、外部ツール連携 hooks、作業状態ディレクトリの準備を説明する。",
+      "sections": []
+    },
+    ".claude/settings.json": {
+      "overview": "GuardSmith 自身の Claude Code プロジェクト設定。Understand-Anything の marketplace をタグ v2.9.8 に固定して登録し、plugin を有効化する。",
+      "sections": []
+    },
+    ".gitattributes": {
+      "overview": "全テキストファイルの改行コードを LF に正規化する Git 属性設定。OS 差による drift 検知の誤検出を防ぐ。",
+      "sections": []
+    },
+    ".github/ISSUE_TEMPLATE/bug_report.md": {
+      "overview": "guard CLI / Action の不具合報告用 GitHub Issue テンプレート。事象・再現手順・期待動作・環境・guard.policy.yaml の記入欄を英日併記で提供する。",
+      "sections": []
+    },
+    ".github/ISSUE_TEMPLATE/feature_request.md": {
+      "overview": "新しい check 種別・ルール・CLI 機能を提案するための GitHub Issue テンプレート。課題・提案・代替案の3節で構成される。",
+      "sections": []
+    },
+    ".prettierignore": {
+      "overview": "Prettier の整形対象から除外するパスの一覧。配布マスターの standards/、ビルド成果物、サードパーティの security-audit スキル、.ua/ のナレッジグラフを除外する。",
+      "sections": []
+    },
+    ".ua/config.json": {
+      "overview": "Understand-Anything の出力言語を日本語(ja)に指定するナレッジグラフ生成設定。",
+      "sections": []
+    },
+    "docker/ci/run-ci.sh": {
+      "overview": "ローカル CI ランナー。「ジョブ名=コマンド」を宣言順に実行して成否と所要時間を計測し、結果 JSON を .guardsmith/ci-results/ に(latest.json を含めて)出力する。失敗時点で後続ジョブを打ち切る。",
+      "sections": []
+    },
+    "docs/LAYERING.ja.md": {
+      "overview": "3層 overlay 設計(OSS baseline → private overlay → 各PJの guard.policy.yaml)の日本語版解説。extends のマージ規則、テンプレートの3-way merge、運用フロー、リモート取得仕様を説明する。",
+      "sections": []
+    },
+    "eslint.config.js": {
+      "overview": "ESLint の flat config。typescript-eslint と prettier を組み合わせ、standards/ などを対象外にしつつ、node-diff3 の直接 import を merge3.ts 以外で禁止する。",
+      "sections": []
+    },
+    "packages/core/scripts/copy-assets.mjs": {
+      "overview": "prepack 時にリポジトリルートの presets/ と standards/ をパッケージ内へコピーするスクリプト。npm pack が除外する .gitignore を gitignore にリネームして同梱する。",
+      "sections": []
+    },
+    "standards/.claude/settings.json": {
+      "overview": "配布マスターの Claude Code プロジェクト設定テンプレート。ponytail と Understand-Anything(v2.9.8 固定)の marketplace を登録し、両 plugin を有効化する。",
+      "sections": []
+    },
+    "standards/.claude/settings.local.json.example": {
+      "overview": "HTTP hooks のサンプル設定。セッションやサブエージェントのイベントを外部ツール(ccdash 等)へ通知する設定例で、settings.local.json にコピーして使う。",
+      "sections": []
+    },
+    "standards/.claude/skills/finish-task/SKILL.md": {
+      "overview": "実装完了後に Lint/Test/Build の品質ゲートを通し、コミットから起点ブランチへの PR 作成までを行う finish-task スキルの手順書。PM による昇格 PR の手順も含む。",
+      "sections": []
+    },
+    "standards/.claude/skills/new-system/SKILL.md": {
+      "overview": "モノレポに新システムを追加する new-system スキルの手順書。フォルダ scaffold、develop-<system> ブランチ作成、システム固有 CLAUDE.md の生成、ラベル追加までを扱う。",
+      "sections": []
+    },
+    "standards/.claude/skills/start-task/SKILL.md": {
+      "overview": "GitHub Issue から作業に着手する start-task スキルの手順書。Issue 確認、開発ブランチの最新化、<type>/<issue番号>-<slug> ブランチ作成までを定める。",
+      "sections": []
+    },
+    "standards/.claude/templates/CLAUDE.system.md": {
+      "overview": "モノレポ内の新システム用 CLAUDE.md 雛形。root CLAUDE.md を継承し、システム概要・固有コマンド・特記事項の差分だけをプレースホルダで記述する。",
+      "sections": []
+    },
+    "standards/.claude/templates/frontend/src/components/app-sidebar.tsx": {
+      "overview": "shadcn Sidebar を使った折りたたみ対応サイドバーの参照テンプレート。メニュー項目の配列を TanStack Router の Link として描画する。",
+      "sections": []
+    },
+    "standards/.claude/templates/frontend/src/components/command-palette.tsx": {
+      "overview": "cmdk ベースのコマンドパレットの参照テンプレート。Cmd/Ctrl+K で開閉し、作成系アクション・検索・画面遷移を集約する想定。",
+      "sections": []
+    },
+    "standards/.claude/templates/frontend/src/components/data-table.tsx": {
+      "overview": "TanStack Table と shadcn Table を組み合わせた最小構成 DataTable の参照テンプレート。空状態の案内表示を含む。",
+      "sections": []
+    },
+    "standards/.claude/templates/frontend/src/components/kpi-card.tsx": {
+      "overview": "Tremor 風 KPI カードの参照テンプレート。ラベルと数値を表示し、ステータスに応じた文字色を適用する。",
+      "sections": []
+    },
+    "standards/.claude/templates/frontend/src/routes/__root.tsx": {
+      "overview": "配布テンプレートに含まれる参照用の TanStack Router ルートルート定義。shadcn の SidebarProvider 配下に AppSidebar・Outlet・CommandPalette を並べた全画面共通レイアウトを `Route` として公開する(実アプリは scaffold 後にこの構成・命名へ合わせる)。",
+      "sections": []
+    },
+    "standards/.claude/templates/frontend/src/styles/globals.css": {
+      "overview": "配布テンプレートに含まれる Tailwind v4 CSS-first 設定の例。DESIGN.md のカラーパレットをプレースホルダの CSS 変数として定義し、`@theme inline` で shadcn トークンとフォントに対応付け、ダークモード variant と日本語本文向けの行間を設定する。",
+      "sections": []
+    },
+    "standards/.claude/templates/frontend/vite.config.ts": {
+      "overview": "配布テンプレートに含まれる参照用の Vite 設定。tanstackRouter(react より先に配置)・react・tailwindcss のプラグインと `@` → `/src` のエイリアスを定義する。",
+      "sections": []
+    },
+    "standards/.github/PULL_REQUEST_TEMPLATE.md": {
+      "overview": "各プロジェクトへ配布される Pull Request テンプレート。変更概要・関連 Issue・テスト計画に加え、秘密情報の残置なし、qa-engineer によるセキュリティレビュー済み、`/understand` によるナレッジグラフ更新済みの確認項目を持つ。",
+      "sections": []
+    },
+    "standards/.github/workflows/deploy.yml": {
+      "overview": "各プロジェクトへ配布される GitHub Actions デプロイワークフローの雛形(配布テンプレート)。main への push で起動するが、デプロイ先が未確定のため no-op のプレースホルダステップのみを持ち、テスト系ステップは追加しない方針をコメントで明示する。",
+      "sections": []
+    },
+    "vitest.config.ts": {
+      "overview": "GuardSmith リポジトリ自身の vitest 設定。packages/core/test 配下のテストを forks プールで実行し、packages/core/src に対する v8 カバレッジで lines / functions / branches / statements の 80% 閾値を課す。",
+      "sections": []
+    }
+  }
+}
