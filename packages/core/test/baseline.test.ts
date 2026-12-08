@@ -43,9 +43,38 @@ function buildGood(root: string) {
     "---\nname: finish-task\ndescription: 完了処理\n---\nintro\n## 手順\nstep1\n## PJ固有手順\n(追記)\n",
   );
   write(root, "docs/overview.md", "docs\n");
-  write(root, ".claude/settings.json", `{"permissions":{"allow":["npm test"]}}`);
-  // GuardSmith ランタイム成果物の除外(hygiene/guardsmith-artifacts-ignored の正例)
-  write(root, ".gitignore", "node_modules/\n.guardsmith/\n.claude/settings.local.json\n");
+  // Understand-Anything の有効化 + ref 固定(knowledge-graph/plugin-enabled の正例)
+  write(
+    root,
+    ".claude/settings.json",
+    JSON.stringify({
+      permissions: { allow: ["npm test"] },
+      extraKnownMarketplaces: {
+        "understand-anything": {
+          source: { source: "github", repo: "Egonex-AI/Understand-Anything", ref: "v2.9.8" },
+        },
+      },
+      enabledPlugins: { "understand-anything@understand-anything": true },
+    }),
+  );
+  // GuardSmith ランタイム成果物とナレッジグラフ中間生成物の除外
+  // (hygiene/guardsmith-artifacts-ignored / knowledge-graph/scratch-ignored の正例)
+  write(
+    root,
+    ".gitignore",
+    "node_modules/\n.guardsmith/\n.claude/settings.local.json\n.ua/intermediate/\n.ua/diff-overlay.json\n",
+  );
+  // コミット済みナレッジグラフ(knowledge-graph/graph-committed の正例)
+  write(root, ".ua/knowledge-graph.json", "{}\n");
+  write(root, ".ua/meta.json", `{"gitCommitHash":"0000000"}\n`);
+  // サードパーティの security-audit スキル(security/audit-skill-installed の正例。
+  // マスターに無いファイルだが drift/skills-sync の対象外)
+  write(
+    root,
+    ".claude/skills/security-audit/SKILL.md",
+    "---\nname: security-audit\ndescription: Security guidance\n---\n# Security Audit\n",
+  );
+  write(root, ".claude/skills/security-audit/HUNTING.md", "# Hunting\n");
   // deploy.yml 相当(push main のみ・テスト系ステップ無し)は ci/no-remote-test-workflows に検出されない
   write(
     root,
@@ -85,6 +114,22 @@ function buildBad(root: string) {
   );
   // GuardSmith ランタイム成果物の除外行が両方無い(hygiene/guardsmith-artifacts-ignored)
   write(root, ".gitignore", "node_modules/\ndist/\n");
+  // ナレッジグラフ未生成 + プラグインを無効化し ref 固定も外す + security-audit 未導入
+  rmSync(join(root, ".ua"), { recursive: true });
+  rmSync(join(root, ".claude/skills/security-audit"), { recursive: true });
+  write(
+    root,
+    ".claude/settings.json",
+    JSON.stringify({
+      permissions: { allow: ["npm test"] },
+      extraKnownMarketplaces: {
+        "understand-anything": {
+          source: { source: "github", repo: "Egonex-AI/Understand-Anything" },
+        },
+      },
+      enabledPlugins: { "understand-anything@understand-anything": false },
+    }),
+  );
 }
 
 let goodRoot: string;
@@ -112,7 +157,7 @@ describe("baseline: 収録ルール", () => {
     expect(rule?.check).toBe("drift3");
     expect(rule?.severity).toBe("warn");
     if (rule?.check !== "drift3") throw new Error("unreachable");
-    expect(rule.with.source).toBe("github:novexar/guardsmith//standards@v0.7.2");
+    expect(rule.with.source).toBe("github:novexar/guardsmith//standards@v0.8.0");
     expect(rule.with.paths).toEqual([
       "CLAUDE.md",
       "DESIGN.md",
@@ -248,6 +293,89 @@ describe("baseline: bad fixture", () => {
     // must の2パターン(.guardsmith/ と .claude/settings.local.json)がそれぞれ warn として検出される
     expect(hits).toHaveLength(2);
     expect(hits.every((f) => f.severity === "warn")).toBe(true);
+  });
+});
+
+describe("knowledge-graph / security-audit ルール", () => {
+  const of = (r: LintResult, id: string) => r.findings.filter((f) => f.ruleId === id);
+
+  it("準拠リポジトリでは 4 ルールとも検出しない", () => {
+    for (const id of [
+      "knowledge-graph/plugin-enabled",
+      "knowledge-graph/graph-committed",
+      "knowledge-graph/scratch-ignored",
+      "security/audit-skill-installed",
+    ]) {
+      expect(of(good, id), id).toEqual([]);
+    }
+  });
+
+  it("サードパーティの security-audit スキルを drift/skills-sync の対象にしない", async () => {
+    // github: のままだと drift は info でスキップされ走査しない。空のローカルマスターへ
+    // 差し替えて実際に走査させ、除外パターンが効いていることを確かめる
+    const master = makeFixtureDir("gs-kg-master");
+    try {
+      const local: PolicyDocument = {
+        ...policy,
+        rules: policy.rules.map((r) =>
+          r.id === "drift/skills-sync" && r.check === "drift"
+            ? { ...r, with: { ...r.with, source: `file:${master.replaceAll("\\", "/")}` } }
+            : r,
+        ),
+      };
+      const result = await runLint(local, goodRoot);
+      const scanned = of(result, "drift/skills-sync").map((f) => f.file);
+      // 走査している証拠: マスターに無い PJ 側スキルは報告される
+      expect(scanned).toContain(".claude/skills/start-task/SKILL.md");
+      expect(scanned.filter((f) => f?.startsWith(".claude/skills/security-audit/"))).toEqual([]);
+    } finally {
+      rmSync(master, { recursive: true, force: true });
+    }
+  });
+
+  it("プラグイン無効化と ref 未固定を warn で検出する", () => {
+    const hits = of(bad, "knowledge-graph/plugin-enabled");
+    expect(hits).toHaveLength(2);
+    expect(hits.every((f) => f.severity === "warn")).toBe(true);
+  });
+
+  it("グラフ未生成(2 ファイル)と .gitignore の除外行欠落(2 行)を warn で検出する", () => {
+    expect(of(bad, "knowledge-graph/graph-committed")).toHaveLength(2);
+    expect(of(bad, "knowledge-graph/scratch-ignored")).toHaveLength(2);
+  });
+
+  it("security-audit スキル未導入を warn で検出する", () => {
+    const hits = of(bad, "security/audit-skill-installed");
+    expect(hits).toHaveLength(1);
+    expect(hits[0].severity).toBe("warn");
+  });
+
+  it("enabledPlugins に項目が無い settings.json も検出する(eq は 0 件で通るため exists と対)", async () => {
+    const root = makeFixtureDir("gs-kg-noplugin");
+    try {
+      write(root, ".claude/settings.json", JSON.stringify({ enabledPlugins: {} }));
+      const result = await runLint(policy, root);
+      expect(of(result, "knowledge-graph/plugin-enabled")).toHaveLength(2);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("配布する standards/.claude/settings.json 自身がルールを満たす", async () => {
+    const root = makeFixtureDir("gs-kg-dist");
+    try {
+      write(
+        root,
+        ".claude/settings.json",
+        readFileSync(resolve(REPO_ROOT, "standards/.claude/settings.json"), "utf8"),
+      );
+      write(root, ".gitignore", readFileSync(resolve(REPO_ROOT, "standards/.gitignore"), "utf8"));
+      const result = await runLint(policy, root);
+      expect(of(result, "knowledge-graph/plugin-enabled")).toEqual([]);
+      expect(of(result, "knowledge-graph/scratch-ignored")).toEqual([]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
 

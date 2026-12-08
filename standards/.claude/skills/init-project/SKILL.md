@@ -42,7 +42,7 @@ description: マスターテンプレートからコピーされた本リポジ�
 
 ```yaml
 version: 1
-standards: v0.7.2 # 展開元のマスタータグ。CLAUDE.md 末尾スタンプと一致させる
+standards: v0.8.0 # 展開元のマスタータグ。CLAUDE.md 末尾スタンプと一致させる
 vars:
   PROJECT_NAME: "BizCore"
   OWNER: "Novexar"
@@ -77,12 +77,20 @@ vars:
       - github:novexar/guardsmith//presets/frontend.yaml@vX.Y.Z # ← FE を持つ PJ のみ追加
     ```
 
-    - リモート参照はタグ固定(`@vX.Y.Z`)必須。実例: `github:novexar/guardsmith//presets/frontend.yaml@v0.7.2`
+    - リモート参照はタグ固定(`@vX.Y.Z`)必須。実例: `github:novexar/guardsmith//presets/frontend.yaml@v0.8.0`
     - ローカル開発(guardsmith リポジトリ内や CLI 同梱プリセット)では `preset:frontend` と書ける。
     - 検査内容: `DESIGN.md` の存在(`frontend/design-md`)/ shadcn 設定 `components.json` の存在
       (`frontend/shadcn-config`)/ 競合 UI ライブラリ不在(`frontend/no-competing-ui-libs`)/
       DESIGN.md の具体化完了(`frontend/design-md-initialized`)。
 - **FE が無い PJ**: `/DESIGN.md` と `.claude/templates/frontend/` をフォルダごと削除する(frontend-engineer.md の削除と同時に行う)。
+
+#### セキュリティ監査スキルとナレッジグラフ(全 PJ 共通)
+- **security-audit スキルを導入する**。`docs/SETUP.md`「security-audit スキル」の手順(コミット SHA 固定)で
+  `.claude/skills/security-audit/` に配置し、コミット対象にする。
+- **ナレッジグラフを初回生成する**。Understand-Anything プラグインを導入(`docs/SETUP.md`)したうえで、
+  **scaffold 済みのコードがある場合は** `/understand --language ja` を実行し、生成された `.ua/` をコミット対象にする。
+  コードがまだ無い PJ は、最初の機能 PR の `finish-task`(手順 8)で初回生成する。
+  初回はトークン消費が大きいため、実行前にオーナーへ一言伝える。
 
 ### 3. 自己検証(Definition of Done)
 初期化完了の宣言前に、以下を **すべて機械的に確認** する:
@@ -103,6 +111,8 @@ vars:
       終了コード 2 で止まる)
 - [ ] `guardsmith.vars.yaml` の `standards` が CLAUDE.md 末尾スタンプのタグと一致している
 - [ ] `guardsmith.vars.yaml` に秘密情報(トークン・API キー・パスワード・接続文字列)が含まれていない
+- [ ] `.claude/skills/security-audit/SKILL.md` が存在し、導入したコミット SHA を記録している
+- [ ] `.ua/knowledge-graph.json` と `.ua/meta.json` が存在する(scaffold 済みの場合)。`.ua/` に秘密情報が含まれていない
 
 1 つでも未達なら修正してから再検証。検証結果はチェックリスト形式でオーナーに報告する。
 
@@ -112,8 +122,8 @@ vars:
 適用するため、**PJ 固有の記述は上書きされない**。
 
 ```
-guard bump v0.7.2 --dry-run   # dry-run。新タグでの差分と衝突予測を表示する(何も書かない)
-guard bump v0.7.2             # 取り込み。policy の extends タグと vars の standards も更新する
+guard bump v0.8.0 --dry-run   # dry-run。新タグでの差分と衝突予測を表示する(何も書かない)
+guard bump v0.8.0             # 取り込み。policy の extends タグと vars の standards も更新する
 ```
 
 `--write` なしの `guard sync` も dry-run だが、基準は policy が **現在** 固定しているタグなので、
