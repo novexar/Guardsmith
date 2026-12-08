@@ -2,6 +2,52 @@
 
 [English](CHANGELOG.md) | **日本語**
 
+## v0.8.1 (2026-12-08)
+
+セキュリティ修正と手順訂正のリリース。CLI 0.7.2 は、GuardSmith 自身への初回フル監査
+(quick プロファイル。critical / high / medium は 0 件)で見つかった severity low の封じ込め不備
+3 件を修正する。Action は lint 対象のワークスペースから CLI を解決しなくなり、v0.8.0 の導入手順も訂正した。
+
+### セキュリティ
+
+- **policy の `path` をリポジトリルート内に限定。** `json-path` / `content-match` / `max-lines` /
+  `import-budget` の単一 `path` は `..` を受け付けていた。そのため `extends` で継承した層が
+  `guard lint` に lint ルート外のファイルを読ませることができ、`json-path` はその値をレポートに載せていた。
+  すべてのパスパターン(`path` と `paths`)が `..` セグメントと、絶対パス・ドライブレター・UNC・`~` を
+  拒否するようになった。`json-path` は、リンク経由で実体がルート外にあるファイルも読まない
+- **リモートの policy 層はローカルの drift source を指定できない。** `extends: github:...` で読み込まれた層が
+  `source: file:<dir>` を宣言でき、`guard sync --write` が利用者のマシン上のそのディレクトリ
+  (`.git` を含む)からファイルを PJ へコピーしていた。リモート層の `file:` drift source は拒否する。
+  リモート層の `file:` extends も自身のリポジトリの外へは出られない。PJ 自身の policy には影響しない
+- **`guard sync --write` / `guard bump` はシンボリックリンクを辿って書き込まない。** 書き込み先の
+  封じ込めが文字列上の確認だけだったため、PJ ツリー内のリンク(リンクになった親ディレクトリや
+  `<file>.guardsmith.tmp` という名前のリンク)が書き込みを PJ の外へ向けていた。書き込む前に経路の
+  各要素を確認し、一時ファイルは排他的に作成する。バッチ全体を先に検証するので、途中の拒否で先行分の
+  書き込みが残ることもない。`guardsmith.vars.yaml` も同じ経路で書く
+- **Action: CLI をワークスペースの外に導入する。** `source: npm` のとき、Action はチェックアウトした
+  リポジトリ内で `npx` を実行していた。そのため同じバージョンの `node_modules/@guardsmith/cli`(または
+  `.npmrc`)を含むツリーが、トークンを持って動くコードを決められた。固定したバージョンをランナーの
+  一時ディレクトリへ導入し、絶対パスで呼ぶようにした。`cli-version` は正確なバージョン、`release-tag` は
+  `vX.Y.Z` 形式が必須。ワークフロー式はスクリプトへ直接埋め込まず `env` 経由で渡す
+
+### 変更
+
+- **従来の挙動に依存していた policy には破壊的**: 上記 3 つの拒否と、移行ガイドの手順 1 を参照。
+  GuardSmith 同梱の preset は影響を受けない
+- npm: `@guardsmith/core` / `@guardsmith/cli` 0.7.2。Action の `cli-version` 既定値は 0.7.2、
+  `release-tag` は v0.8.1
+
+### 修正(標準)
+
+- `docs/SETUP.md`: Understand-Anything の導入順。マーケットプレイスの取得前にインストールすると
+  「marketplace に無い」と失敗する。先にリポジトリのルートを Claude Code で開いてフォルダを信頼する
+- `.gitignore` テンプレート: `.ua/.trash-*/` と `.ua/tmp/`(`/understand` が残す作業用フォルダ)
+- `docs/SETUP.md`: security-audit の検証スクリプトは 2 本とも Windows では WSL かコンテナが必要
+
+### 移行
+
+[docs/migration/v0.8.1.ja.md](docs/migration/v0.8.1.ja.md)
+
 ## CLI 0.7.1 (2026-12-08)
 
 npm のみのパッチ。標準とタグに変更は無い(v0.8.0 のまま)。

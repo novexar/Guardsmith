@@ -5,7 +5,8 @@
  * その置換値の唯一の出どころが本ファイルで、基準タグ(`standards`)も併せて持つ。
  * vars が無い PJ は CLAUDE.md 末尾スタンプからタグだけ読む(値は復元できないため節単位へ退避)。
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { writeAtomically } from "./atomic.js";
 import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
@@ -105,7 +106,7 @@ export function writeVars(
   doc: Readonly<VarsDocument>,
   opts: Readonly<SerializeVarsOptions> = {},
 ): void {
-  writeFileSync(join(rootDir, VARS_FILENAME), serializeVars(doc, opts));
+  writeAtomically(rootDir, [{ file: VARS_FILENAME, content: serializeVars(doc, opts) }]);
 }
 
 /** writeVars が書き出す YAML テキスト */
@@ -142,7 +143,7 @@ export function updateStandardsTag(
   doc: Readonly<VarsDocument>,
   tag: string,
 ): void {
-  writeFileSync(join(rootDir, VARS_FILENAME), varsTextWithTag(rootDir, doc, tag));
+  writeAtomically(rootDir, [{ file: VARS_FILENAME, content: varsTextWithTag(rootDir, doc, tag) }]);
 }
 
 /**

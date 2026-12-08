@@ -24,15 +24,19 @@
 
 - `.claude/settings.json` がマーケットプレイス(`Egonex-AI/Understand-Anything`、タグ `v2.9.8` 固定)を登録し、
   プラグインを有効化している。ただし**有効化の宣言だけではプラグイン本体は取得されない**。
-  クローンごとに 1 回、次を実行する:
-  ```
-  claude plugin install understand-anything@understand-anything --scope project
-  ```
-  (セッション内なら `/plugin install understand-anything@understand-anything`)
+  クローンごとに 1 回、次の順で導入する:
+  1. **リポジトリのルートで** Claude Code を起動し、フォルダの信頼(trust)を承認する。
+     マーケットプレイスはこのとき初めて取得される(サブディレクトリから起動した場合や、
+     信頼する前に CLI だけを実行した場合は取得されない)。
+  2. セッション内で `/plugin install understand-anything@understand-anything` を実行する。
+- `Plugin "understand-anything" not found in marketplace` と出るときは、マーケットプレイスが未取得。
+  `claude plugin marketplace list` に `understand-anything` が無ければ、手順 1 をやり直す。
 - グラフは `.ua/` にあり、コミット済み。**閲覧だけなら生成は不要**(`/understand-dashboard` または
   `/understand-chat` をそのまま使える)。
 - `.ua/` が無い PJ(導入直後)は `/understand --language ja` で初回生成する。全ファイルを解析するため
   トークン消費が大きい。巨大なモノレポはサブディレクトリ単位で実行できる(`/understand <dir>`)。
+- 生成時に `.ua/.trash-*/` や `.ua/tmp/` が残ることがある。作業用の退避フォルダなのでコミットしない
+  (`.gitignore` 済み)。
 - プラグインは SessionStart / PostToolUse の hook を持つ。自動更新(`autoUpdate`)を有効にしない限り、
   hook は何も起動しない(標準では無効のまま使う)。
 - タグを上げるときは `.claude/settings.json` の `ref` を書き換える(更新内容を確認してから。`ref` を外さない)。
@@ -64,6 +68,10 @@ rm -rf "$tmp"
 - 配布元の公式手順は Skills CLI(`npx skills add cloudflare/security-audit-skill@<SHA> --skill security-audit`)。
   npm レジストリへの接続と利用統計の送信を伴うため、標準では上の git による取得を使う。
 - 検証スクリプト(`validate-findings.cjs` / `validate-coverage-ledger.cjs`)の実行に Node.js が必要。
+  **どちらも Windows ネイティブの Node.js では動かない**(`O_NOFOLLOW` 等が必要)。Windows では
+  WSL か Linux コンテナ(例: `docker run --rm --network none -v <スキル>:/skill:ro -v <出力先>:/out:ro node:20-slim node /skill/validate-findings.cjs /out/findings.json`)で実行する。
+- フル監査で対象コードを動かす検証は、ネットワーク遮断・読み取り専用のサンドボックス内に限る
+  (スキルの規定)。Docker などが使えない環境では実行せず、`needs_validation` として残す。
 - フル監査の出力先は既定でリポジトリの外(`~/security-audit-skill/<repo>/run-<N>`)。変更しない。
 
 ## 外部ツール連携(hooks)

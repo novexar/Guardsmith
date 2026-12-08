@@ -10,19 +10,19 @@ branding:
 inputs:
   source:
     description: >-
-      Where to obtain the guard CLI from: 'npm' (default, runs npx against the
-      npm registry) or 'release' (downloads the self-contained bundle from
+      Where to obtain the guard CLI from: 'npm' (default, installs the pinned
+      version from the npm registry into the runner's temp directory) or 'release' (downloads the self-contained bundle from
       GitHub Releases — no npm registry access required).
     required: false
     default: "npm"
   cli-version:
     description: "@guardsmith/cli version to run (used when source is 'npm')"
     required: false
-    default: "0.7.1"
+    default: "0.7.2"
   release-tag:
     description: "GuardSmith release tag to download the bundle from (used when source is 'release')"
     required: false
-    default: "v0.8.0"
+    default: "v0.8.1"
   guardsmith-token:
     description: >-
       Token used to fetch remote policy/standards repos referenced via
@@ -73,17 +73,30 @@ runs:
         RELEASE_TAG: ${{ inputs.release-tag }}
         GH_TOKEN: ${{ inputs.guardsmith-token }}
       run: |
+        # The CLI is installed outside the workspace and invoked by absolute path.
+        # Running `npx` from the linted checkout would let the checkout's own
+        # node_modules/.bin or .npmrc decide which code runs with the token.
+        dir="$RUNNER_TEMP/guardsmith-cli"
+        mkdir -p "$dir"
         case "$SOURCE" in
           npm)
-            echo "cmd=npx -y @guardsmith/cli@$CLI_VERSION" >> "$GITHUB_OUTPUT"
+            if ! [[ "$CLI_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+              echo "invalid cli-version: $CLI_VERSION (expected an exact version such as 0.7.2)" >&2
+              exit 1
+            fi
+            (cd "$dir" && npm install --prefix "$dir" --no-save --ignore-scripts \
+              --no-audit --no-fund --no-package-lock "@guardsmith/cli@$CLI_VERSION")
+            echo "entry=$dir/node_modules/@guardsmith/cli/bin/guard.js" >> "$GITHUB_OUTPUT"
             ;;
           release)
-            dir="$RUNNER_TEMP/guardsmith-cli"
-            mkdir -p "$dir"
+            if ! [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "invalid release-tag: $RELEASE_TAG (expected vX.Y.Z)" >&2
+              exit 1
+            fi
             gh release download "$RELEASE_TAG" --repo novexar/Guardsmith \
               --pattern 'guardsmith-cli-*.tar.gz' --dir "$dir"
             tar -xzf "$dir"/guardsmith-cli-*.tar.gz -C "$dir"
-            echo "cmd=node $dir/guardsmith-cli/guard.mjs" >> "$GITHUB_OUTPUT"
+            echo "entry=$dir/guardsmith-cli/guard.mjs" >> "$GITHUB_OUTPUT"
             ;;
           *)
             echo "invalid source: $SOURCE (expected 'npm' or 'release')" >&2
@@ -96,16 +109,16 @@ runs:
       shell: bash
       env:
         GITHUB_TOKEN: ${{ inputs.guardsmith-token }}
-        GUARD: ${{ steps.cli.outputs.cmd }}
+        GUARD_ENTRY: ${{ steps.cli.outputs.entry }}
         LINT_ROOT: ${{ inputs.root }}
         LINT_POLICY: ${{ inputs.policy }}
       run: |
         set +e
         root="$GITHUB_WORKSPACE/$LINT_ROOT"
-        $GUARD lint \
+        node "$GUARD_ENTRY" lint \
           --root "$root" --policy "$LINT_POLICY" | tee "$GITHUB_WORKSPACE/guardsmith-report.txt"
         code=${PIPESTATUS[0]}
-        $GUARD lint \
+        node "$GUARD_ENTRY" lint \
           --root "$root" --policy "$LINT_POLICY" \
           --format sarif --out "$GITHUB_WORKSPACE/guardsmith.sarif" > /dev/null
         echo "exit-code=$code" >> "$GITHUB_OUTPUT"
@@ -135,6 +148,8 @@ runs:
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.github-token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        REPOSITORY: ${{ github.repository }}
       run: |
         {
           echo "### 🛡️ GuardSmith lint failed"
@@ -145,10 +160,12 @@ runs:
           echo
           echo "_Fix the findings above, or add a time-boxed exemption in \`guard.policy.yaml\` (expires + approved_by required)._"
         } > "$GITHUB_WORKSPACE/guardsmith-comment.md"
-        gh pr comment "${{ github.event.pull_request.number }}" \
-          --repo "${{ github.repository }}" \
+        gh pr comment "$PR_NUMBER" \
+          --repo "$REPOSITORY" \
           --body-file "$GITHUB_WORKSPACE/guardsmith-comment.md"
 
     - name: Fail on lint errors
       shell: bash
-      run: exit ${{ steps.lint.outputs.exit-code }}
+      env:
+        LINT_EXIT_CODE: ${{ steps.lint.outputs.exit-code }}
+      run: exit "$LINT_EXIT_CODE"
