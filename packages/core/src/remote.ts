@@ -67,10 +67,28 @@ export function containedJoin(root: string, sub: string): string {
   return abs;
 }
 
+/**
+ * 取得中の repo@tag(キー: 展開先ディレクトリ)。
+ * 1 つの policy が同じ repo@tag を複数箇所から参照し(baseline は extends と drift source 2 本)、
+ * drift source は並行に解決される。各呼び出しが同じ一時ディレクトリへ展開・同じ展開先を削除すると
+ * 互いのファイルを消し合うため、取得中の呼び出しには同じ Promise を返して 1 回にまとめる。
+ * 保持するのは取得中だけ(完了・失敗で外す)。次の noCache 呼び出しは改めて再取得する。
+ */
+const inFlight = new Map<string, Promise<string>>();
+
 /** タグの展開済みキャッシュディレクトリを返す(未取得なら tarball を取得・展開する) */
-export async function ensureRepoCached(ref: GithubRef, opts: RemoteOptions = {}): Promise<string> {
+export function ensureRepoCached(ref: GithubRef, opts: RemoteOptions = {}): Promise<string> {
   const cacheRoot = opts.cacheDir ?? defaultCacheDir();
   const dest = join(cacheRoot, ref.owner, ref.repo, ref.tag);
+  // existsSync より先に見る: noCache の再取得中は dest が削除・差し替えの途中にある
+  const pending = inFlight.get(dest);
+  if (pending) return pending;
+  const task = fetchAndExtract(ref, dest, opts).finally(() => inFlight.delete(dest));
+  inFlight.set(dest, task);
+  return task;
+}
+
+async function fetchAndExtract(ref: GithubRef, dest: string, opts: RemoteOptions): Promise<string> {
   if (existsSync(dest)) {
     if (!opts.noCache) return dest; // タグは不変前提: 再取得しない
     rmSync(dest, { recursive: true, force: true });
