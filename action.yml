@@ -18,11 +18,11 @@ inputs:
   cli-version:
     description: "@guardsmith/cli version to run (used when source is 'npm')"
     required: false
-    default: "0.7.2"
+    default: "0.8.0"
   release-tag:
     description: "GuardSmith release tag to download the bundle from (used when source is 'release')"
     required: false
-    default: "v0.8.1"
+    default: "v0.9.0"
   guardsmith-token:
     description: >-
       Token used to fetch remote policy/standards repos referenced via
@@ -83,7 +83,7 @@ runs:
         case "$SOURCE" in
           npm)
             if ! [[ "$CLI_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
-              echo "invalid cli-version: $CLI_VERSION (expected an exact version such as 0.7.2)" >&2
+              echo "invalid cli-version: $CLI_VERSION (expected an exact version such as 0.8.0)" >&2
               exit 1
             fi
             (cd "$dir" && npm install --prefix "$dir" --no-save --ignore-scripts \

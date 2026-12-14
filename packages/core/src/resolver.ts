@@ -432,7 +432,7 @@ export function toSarif(result: LintResult, policy: PolicyDocument): string {
           driver: {
             name: "guardsmith",
             informationUri: "https://github.com/novexar/Guardsmith",
-            version: "0.7.2",
+            version: "0.8.0",
             rules: ruleIds.map((id) => {
               const rule = policy.rules.find((r) => r.id === id);
               return {

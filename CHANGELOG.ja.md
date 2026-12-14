@@ -2,7 +2,11 @@
 
 [English](CHANGELOG.md) | **日本語**
 
-## 未リリース
+## v0.9.0 (2026-12-15)
+
+ローカル CI が git worktree ごとに Docker イメージを溜め込まなくなり、未対応の PJ を検出する baseline ルールを
+2 本追加した。CLI 本体のコードは変えていない。core / cli 0.8.0 は新しい雛形と baseline を同梱する。
+既存 PJ の手順: [docs/migration/v0.9.0.ja.md](docs/migration/v0.9.0.ja.md)。
 
 ### 標準
 
