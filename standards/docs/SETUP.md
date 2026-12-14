@@ -89,6 +89,12 @@ rm -rf "$tmp"
 
 - 仕様確認の根拠(確認日 2026-09-16): [hooks](https://code.claude.com/docs/en/hooks)
 
+## Docker のビルドキャッシュ上限
+
+ローカル CI(`make ci`)はイメージ名の固定と終了時の片付けを行うが、ビルドキャッシュの上限は
+端末側の設定である。Docker Engine の設定で builder の GC を有効にする(端末ごとに 1 回。
+設定例は `docs/CI_CD.md`「ディスク使用量の抑制」)。
+
 ## 作業状態ディレクトリ
 
 `.guardsmith/` は GuardSmith のランタイム成果物(CI 結果 JSON、`state/<issue番号>.md` の作業状態)を置く場所で、

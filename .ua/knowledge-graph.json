@@ -21,8 +21,8 @@
       "GitHub Actions"
     ],
     "description": "AI支援開発のためのガバナンス linter と標準配布ツールキット。AIコーディング標準(CLAUDE.md / agents / skills)を各リポジトリへ配布し、YAML policy に基づいて遵守状況を機械検証する。",
-    "analyzedAt": "2026-12-08T16:38:26.217Z",
-    "gitCommitHash": "978206a23eb5a829a5b21a2d3c799ded4d73d368"
+    "analyzedAt": "2026-12-14T22:54:49.442Z",
+    "gitCommitHash": "7e207275f19838a947d9fc274238637d6db02c16"
   },
   "nodes": [
     {
@@ -88,20 +88,6 @@
       ],
       "complexity": "moderate",
       "languageNotes": "vi.mock の巻き上げに合わせ、共有状態を vi.hoisted で作り対象モジュールを動的 import している。"
-    },
-    {
-      "id": "file:packages/core/test/baseline.test.ts",
-      "type": "file",
-      "name": "baseline.test.ts",
-      "filePath": "packages/core/test/baseline.test.ts",
-      "summary": "presets/baseline.yaml の収録ルールを good / bad フィクスチャに対して runLint で実行し、各ルールの検出と exemption の挙動を検証する統合テスト。",
-      "tags": [
-        "test",
-        "baseline-preset",
-        "integration-test",
-        "fixtures"
-      ],
-      "complexity": "complex"
     },
     {
       "id": "file:packages/core/test/checks.test.ts",
@@ -535,40 +521,6 @@
         "parser"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "function:packages/core/test/baseline.test.ts:buildGood",
-      "type": "function",
-      "name": "buildGood",
-      "filePath": "packages/core/test/baseline.test.ts",
-      "lineRange": [
-        28,
-        84
-      ],
-      "summary": "baseline の全ルールを満たす good フィクスチャ一式を root に書き出す。",
-      "tags": [
-        "test",
-        "fixtures",
-        "baseline-preset"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:packages/core/test/baseline.test.ts:buildBad",
-      "type": "function",
-      "name": "buildBad",
-      "filePath": "packages/core/test/baseline.test.ts",
-      "lineRange": [
-        86,
-        133
-      ],
-      "summary": "good フィクスチャを基に、各ルールに違反する状態へ書き換えた bad フィクスチャを作る。",
-      "tags": [
-        "test",
-        "fixtures",
-        "baseline-preset"
-      ],
-      "complexity": "moderate"
     },
     {
       "id": "function:packages/core/test/drift3.test.ts:buildFixture",
@@ -4621,34 +4573,6 @@
       "complexity": "simple"
     },
     {
-      "id": "document:CHANGELOG.ja.md",
-      "type": "document",
-      "name": "CHANGELOG.ja.md",
-      "filePath": "CHANGELOG.ja.md",
-      "summary": "GuardSmith の変更履歴(日本語版)。v0.4.0 から v0.8.1 までの各リリースについて、追加・変更・修正・破壊的変更・セキュリティ修正・移行手順を記録する。",
-      "tags": [
-        "documentation",
-        "changelog",
-        "release-notes",
-        "security"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "document:CHANGELOG.md",
-      "type": "document",
-      "name": "CHANGELOG.md",
-      "filePath": "CHANGELOG.md",
-      "summary": "GuardSmith の変更履歴(英語版)。v0.4.0 から v0.8.1 までの各リリースの Added / Changed / Fixed / Breaking / Security と移行ガイドへのリンクをまとめる。最新の v0.8.1 はパス封じ込めと Action の CLI 解決を中心としたセキュリティ修正リリース。",
-      "tags": [
-        "documentation",
-        "changelog",
-        "release-notes",
-        "security"
-      ],
-      "complexity": "complex"
-    },
-    {
       "id": "document:CLAUDE.md",
       "type": "document",
       "name": "CLAUDE.md",
@@ -4688,20 +4612,6 @@
         "development",
         "contributing",
         "ci-cd"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "pipeline:Makefile",
-      "type": "pipeline",
-      "name": "Makefile",
-      "filePath": "Makefile",
-      "summary": "GuardSmith 自身のローカル CI を定義する Makefile。ci ターゲットが docker/ci/run-ci.sh を介して Docker イメージのビルド、lint、typecheck、test:coverage、guard lint を順に実行し、結果 JSON を .guardsmith/ci-results/ に出力する。",
-      "tags": [
-        "ci-cd",
-        "build-system",
-        "containerization",
-        "infrastructure"
       ],
       "complexity": "simple"
     },
@@ -5169,22 +5079,6 @@
       "complexity": "simple"
     },
     {
-      "id": "config:presets/baseline.yaml",
-      "type": "config",
-      "name": "baseline.yaml",
-      "filePath": "presets/baseline.yaml",
-      "summary": "standards/ テンプレートから生成されたプロジェクト向けの OSS 標準ルールセット(Layer 1)。必須構成、CLAUDE.md の初期化・契約見出し・行数・import-budget、agents / skills の frontmatter、drift / drift3 による標準同期、secret-scan、危険な permission、監査スキルやナレッジグラフ導入などを検査する。",
-      "tags": [
-        "configuration",
-        "policy",
-        "ruleset",
-        "governance",
-        "preset"
-      ],
-      "complexity": "complex",
-      "languageNotes": "各ルールは id / severity / check / with で宣言され、上位レイヤーが同じ id を再定義すると上書きされる。"
-    },
-    {
       "id": "config:presets/frontend.yaml",
       "type": "config",
       "name": "frontend.yaml",
@@ -5361,20 +5255,6 @@
       "complexity": "simple"
     },
     {
-      "id": "document:standards/CHANGELOG.md",
-      "type": "document",
-      "name": "CHANGELOG.md",
-      "filePath": "standards/CHANGELOG.md",
-      "summary": "配布標準(standards)の変更履歴。v0.1.0 から v0.8.1 まで、ナレッジグラフとセキュリティ監査の標準化、guard bump 手順の修正、タグ更新などを版ごとに記録する。",
-      "tags": [
-        "documentation",
-        "changelog",
-        "release",
-        "開発標準"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "document:standards/CLAUDE.md",
       "type": "document",
       "name": "CLAUDE.md",
@@ -5406,20 +5286,6 @@
       "complexity": "moderate"
     },
     {
-      "id": "pipeline:standards/Makefile",
-      "type": "pipeline",
-      "name": "Makefile",
-      "filePath": "standards/Makefile",
-      "summary": "ローカル CI 実行用の Makefile 雛形。`ci` / `ci-backend` / `ci-frontend` ターゲットが docker compose のジョブを run-ci.sh 経由で実行し、結果 JSON を出力させる。",
-      "tags": [
-        "ci-cd",
-        "build-system",
-        "docker",
-        "テンプレート"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "document:standards/README.md",
       "type": "document",
       "name": "README.md",
@@ -5432,21 +5298,6 @@
         "onboarding"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "service:standards/docker-compose.ci.yml",
-      "type": "service",
-      "name": "docker-compose.ci.yml",
-      "filePath": "standards/docker-compose.ci.yml",
-      "summary": "ローカル CI 用の compose 定義雛形。backend-ci と frontend-ci の2サービスを定義し、ソースを bind mount して lint とテストのコマンドを実行する。",
-      "tags": [
-        "orchestration",
-        "infrastructure",
-        "ci-cd",
-        "テンプレート"
-      ],
-      "complexity": "simple",
-      "languageNotes": "フロントエンド側は匿名ボリュームでコンテナ内の node_modules を維持し、ホスト側の持ち込みを防ぐ。"
     },
     {
       "id": "service:standards/docker/ci/Dockerfile.backend",
@@ -5480,21 +5331,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:standards/docker/ci/run-ci.sh",
-      "type": "file",
-      "name": "run-ci.sh",
-      "filePath": "standards/docker/ci/run-ci.sh",
-      "summary": "汎用のローカル CI ランナー。`ジョブ名=コマンド` 形式の引数を宣言順に実行して成否と所要時間を計測し、失敗時点で打ち切って結果 JSON を `.guardsmith/ci-results/` のタイムスタンプ付きファイルと latest.json に出力する。",
-      "tags": [
-        "ci-cd",
-        "script",
-        "entry-point",
-        "json-output"
-      ],
-      "complexity": "moderate",
-      "languageNotes": "jq に依存せず printf と sed で JSON を組み立てる。`set -u -o pipefail` のみで `-e` は使わず、ジョブの失敗を自前で捕捉する。"
-    },
-    {
       "id": "document:standards/docs/AGENTS.md",
       "type": "document",
       "name": "AGENTS.md",
@@ -5521,20 +5357,6 @@
         "placeholder"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "document:standards/docs/CI_CD.md",
-      "type": "document",
-      "name": "CI_CD.md",
-      "filePath": "standards/docs/CI_CD.md",
-      "summary": "CI をローカル Docker(make ci)で実行し、GitHub Actions は main への push 時の deploy のみに限定する Novexar 標準の CI/CD 運用を説明する。ブランチと CI の対応表、ブランチ保護の推奨設定、CI 結果 JSON の形式を記載する。",
-      "tags": [
-        "documentation",
-        "ci-cd",
-        "deployment",
-        "配布テンプレート"
-      ],
-      "complexity": "moderate"
     },
     {
       "id": "document:standards/docs/CODING_STANDARDS.md",
@@ -5592,20 +5414,6 @@
         "placeholder"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "document:standards/docs/SETUP.md",
-      "type": "document",
-      "name": "SETUP.md",
-      "filePath": "standards/docs/SETUP.md",
-      "summary": "プロジェクト初回セットアップ手順。ponytail と Understand-Anything プラグイン、security-audit スキルの導入、hooks による外部ツール連携、作業状態ディレクトリの準備を説明する。",
-      "tags": [
-        "documentation",
-        "setup",
-        "onboarding",
-        "配布テンプレート"
-      ],
-      "complexity": "moderate"
     },
     {
       "id": "config:.claude/settings.json",
@@ -5675,21 +5483,6 @@
         "build-system"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "file:docker/ci/run-ci.sh",
-      "type": "file",
-      "name": "run-ci.sh",
-      "filePath": "docker/ci/run-ci.sh",
-      "summary": "「ジョブ名=コマンド」形式の引数を宣言順に実行するローカル CI ランナー。成否と所要時間を計測し、結果 JSON を .guardsmith/ci-results/ のタイムスタンプ付きファイルと latest.json に出力する。",
-      "tags": [
-        "script",
-        "ci-cd",
-        "docker",
-        "ローカルCI"
-      ],
-      "complexity": "moderate",
-      "languageNotes": "jq に依存せず printf と sed だけで JSON を組み立てる。失敗したジョブ以降は実行しない fail-fast 方式。"
     },
     {
       "id": "document:docs/LAYERING.ja.md",
@@ -5899,20 +5692,6 @@
         "skill",
         "workflow",
         "pull-request"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "document:standards/.claude/skills/init-project/SKILL.md",
-      "type": "document",
-      "name": "SKILL.md",
-      "filePath": "standards/.claude/skills/init-project/SKILL.md",
-      "summary": "マスターテンプレートからコピーしたリポジトリを初期化するスキル。インタビュー、テンプレートの具体化、guardsmith.vars.yaml の記録、不要ファイル削除、自己検証までを行う。",
-      "tags": [
-        "documentation",
-        "skill",
-        "workflow",
-        "プロジェクト初期化"
       ],
       "complexity": "moderate"
     },
@@ -6251,6 +6030,276 @@
         "path-traversal"
       ],
       "complexity": "simple"
+    },
+    {
+      "id": "file:packages/core/test/baseline.test.ts",
+      "type": "file",
+      "name": "baseline.test.ts",
+      "filePath": "packages/core/test/baseline.test.ts",
+      "summary": "presets/baseline.yaml を読み込み、準拠(good)/違反(bad)フィクスチャに対して runLint を実行して各収録ルールの検出・info スキップ・exemption の挙動を検証する E2E テスト。配布マスター standards/ の docker-compose.ci.yml と Makefile をそのまま正例に使い、ci/fixed-image-names / ci/cleanup-after-run を含む baseline とテンプレートの同期も保証する。",
+      "tags": [
+        "test",
+        "baseline-preset",
+        "integration-test",
+        "fixtures",
+        "ci-rules"
+      ],
+      "complexity": "complex",
+      "languageNotes": "vitest の beforeAll で good / bad の lint 結果を一度だけ計算して各 it で共有し、it.each で compose の欠落パターンをパラメータ化している。"
+    },
+    {
+      "id": "function:packages/core/test/baseline.test.ts:buildGood",
+      "type": "function",
+      "name": "buildGood",
+      "filePath": "packages/core/test/baseline.test.ts",
+      "lineRange": [
+        37,
+        97
+      ],
+      "summary": "baseline の全ルールを満たす good フィクスチャ一式(CLAUDE.md、agents、skills、settings.json、.gitignore、ナレッジグラフ、security-audit スキル、deploy ワークフロー、配布マスター由来の docker-compose.ci.yml と Makefile)を root に書き出す。",
+      "tags": [
+        "test",
+        "fixtures",
+        "baseline-preset"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:packages/core/test/baseline.test.ts:buildBad",
+      "type": "function",
+      "name": "buildBad",
+      "filePath": "packages/core/test/baseline.test.ts",
+      "lineRange": [
+        99,
+        153
+      ],
+      "summary": "buildGood の結果を基に、未初期化 CLAUDE.md、不正な agent、シークレット混入、リモートテスト workflow、image: 無指定の compose、片付けの無い Makefile、ナレッジグラフ・security-audit の欠落など、各ルールに違反する bad フィクスチャへ書き換える。",
+      "tags": [
+        "test",
+        "fixtures",
+        "baseline-preset"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:CHANGELOG.ja.md",
+      "type": "document",
+      "name": "CHANGELOG.ja.md",
+      "filePath": "CHANGELOG.ja.md",
+      "summary": "GuardSmith の変更履歴(日本語版)。v0.1.0 から v0.8.1 までの各リリースの追加・変更・修正・破壊的変更・セキュリティ修正・移行手順を記録する。未リリース分として、ローカル CI が worktree ごとに Docker イメージを溜め込まないようにする標準の変更(compose 雛形の image 明示、make ci 終了時の片付け、baseline の warn ルール 2 件追加)を記載する。",
+      "tags": [
+        "documentation",
+        "changelog",
+        "release-notes",
+        "security"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "type": "document",
+      "name": "CHANGELOG.md",
+      "filePath": "CHANGELOG.md",
+      "summary": "GuardSmith の変更履歴(英語版)。v0.1.0 から v0.8.1 までの各リリースの Added / Changed / Fixed / Breaking / Security と移行ガイドへのリンクをまとめる。Unreleased には、ローカル CI の Docker イメージ蓄積を防ぐ標準の変更(CI compose 雛形での image 名固定、make ci 終了時のクリーンアップ、baseline の ci/fixed-image-names・ci/cleanup-after-run ルール追加)を記載する。",
+      "tags": [
+        "documentation",
+        "changelog",
+        "release-notes",
+        "security"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "pipeline:Makefile",
+      "type": "pipeline",
+      "name": "Makefile",
+      "filePath": "Makefile",
+      "summary": "GuardSmith 自身のローカル CI を定義する Makefile。ci ターゲットが docker/ci/run-ci.sh を介して固定名・ラベル付き Docker イメージのビルド、lint、typecheck、test:coverage、guard lint を順に実行し、結果 JSON を .guardsmith/ci-results/ に出力する。終了時には CI_CLEANUP として渡したラベル限定の docker image prune で、タグが外れた旧 CI イメージだけを削除する。",
+      "tags": [
+        "ci-cd",
+        "build-system",
+        "containerization",
+        "infrastructure"
+      ],
+      "complexity": "simple",
+      "languageNotes": "イメージ名を固定し、片付けコマンドを環境変数 CI_CLEANUP で run-ci.sh に渡すことで、成功・失敗・中断のいずれでも worktree をまたいだイメージの蓄積を防ぐ。"
+    },
+    {
+      "id": "config:presets/baseline.yaml",
+      "type": "config",
+      "name": "baseline.yaml",
+      "filePath": "presets/baseline.yaml",
+      "summary": "claude-standards の規約を機械判定化した Layer 1(OSS)の基準ルールセット。標準構成・CLAUDE.md の初期化と契約見出し・agents/skills の frontmatter・standards との drift(2-way/3-way)・ローカル CI のイメージ名固定と後片付け・secret-scan や危険な permission・ナレッジグラフ・.gitignore ハイジーンを error/warn で検査する。",
+      "tags": [
+        "configuration",
+        "policy",
+        "lint-rules",
+        "governance",
+        "ci-cd"
+      ],
+      "complexity": "complex",
+      "languageNotes": "drift 系ルールの source は github:novexar/guardsmith//standards@v0.8.1 のタグ固定参照。ci/fixed-image-names は先読みを使った複数行正規表現で、build: を持ち image: を持たない compose サービスを検出する。"
+    },
+    {
+      "id": "document:standards/CHANGELOG.md",
+      "type": "document",
+      "name": "CHANGELOG.md",
+      "filePath": "standards/CHANGELOG.md",
+      "summary": "配布標準(standards)の変更履歴。v0.1.0 から v0.8.1 までの各版に加え、未リリース分としてローカル CI のディスク使用量抑制(イメージ名の固定、実行後の片付け、ビルドキャッシュ上限)と既存 PJ への手動反映手順を記録する。",
+      "tags": [
+        "documentation",
+        "changelog",
+        "release",
+        "開発標準"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "pipeline:standards/Makefile",
+      "type": "pipeline",
+      "name": "Makefile",
+      "filePath": "standards/Makefile",
+      "summary": "ローカル CI 実行用の Makefile 雛形。`ci` / `ci-backend` / `ci-frontend` ターゲットが docker compose のジョブを run-ci.sh 経由で実行して結果 JSON を出力させ、終了時には `CI_CLEANUP`(compose down --rmi local とラベル限定の image prune)で CI イメージ・ボリュームを片付ける。",
+      "tags": [
+        "ci-cd",
+        "build-system",
+        "docker",
+        "cleanup",
+        "テンプレート"
+      ],
+      "complexity": "simple",
+      "languageNotes": "片付けコマンドを環境変数 `CI_CLEANUP` として run-ci.sh に渡すことで、成功・失敗・中断のいずれでも同じ後始末が走る。`{{CI_IMAGE_PREFIX}}` は init-project で置換されるプレースホルダ。"
+    },
+    {
+      "id": "service:standards/docker-compose.ci.yml",
+      "type": "service",
+      "name": "docker-compose.ci.yml",
+      "filePath": "standards/docker-compose.ci.yml",
+      "summary": "ローカル CI 用の compose 定義雛形。backend-ci と frontend-ci の 2 サービスを定義し、ソースを bind mount して lint とテストを実行する。各サービスに固定の `image:` 名と `guardsmith.ci.project` ラベルを明示し、git worktree ごとに別タグのイメージが溜まるのを防ぐ。",
+      "tags": [
+        "orchestration",
+        "infrastructure",
+        "ci-cd",
+        "docker",
+        "テンプレート"
+      ],
+      "complexity": "simple",
+      "languageNotes": "`image:` を省略すると Compose がディレクトリ名由来のプロジェクト名からタグを作るため、明示が必須。プレースホルダを含む `image:` 値は引用符で囲み、置換前でも YAML として読めるようにしている。フロントエンド側は匿名ボリュームでコンテナ内の node_modules を維持する。"
+    },
+    {
+      "id": "file:standards/docker/ci/run-ci.sh",
+      "type": "file",
+      "name": "run-ci.sh",
+      "filePath": "standards/docker/ci/run-ci.sh",
+      "summary": "配布用の汎用ローカル CI ランナー。`ジョブ名=コマンド` 形式の引数を宣言順に実行して成否と所要時間を計測し、失敗時点で打ち切って結果 JSON を `.guardsmith/ci-results/` のタイムスタンプ付きファイルと latest.json に出力する。環境変数 CI_CLEANUP に片付けコマンドがあれば、成功・失敗・中断のいずれでも終了時に実行し、Docker イメージやボリュームの溜め込みを防ぐ。",
+      "tags": [
+        "ci-cd",
+        "script",
+        "entry-point",
+        "json-output",
+        "cleanup"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "jq に依存せず printf と sed で JSON を組み立てる。`set -u -o pipefail` のみで `-e` は使わず、ジョブの失敗を自前で捕捉する。片付けは `trap cleanup EXIT` で登録し、trap 内で exit しないことで本来の終了コードを保つ。"
+    },
+    {
+      "id": "function:standards/docker/ci/run-ci.sh:cleanup",
+      "type": "function",
+      "name": "cleanup",
+      "filePath": "standards/docker/ci/run-ci.sh",
+      "lineRange": [
+        26,
+        32
+      ],
+      "summary": "EXIT trap から呼ばれる終了時の片付け処理。環境変数 CI_CLEANUP が空なら何もせず、指定があれば `bash -c` で実行する。片付けが失敗しても警告を stderr に出すだけで、CI の終了コードには影響させない。",
+      "tags": [
+        "cleanup",
+        "trap",
+        "docker",
+        "ディスク使用量"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:standards/docs/CI_CD.md",
+      "type": "document",
+      "name": "CI_CD.md",
+      "filePath": "standards/docs/CI_CD.md",
+      "summary": "配布用の CI/CD 運用方針テンプレート。日常の CI はローカル Docker(make ci)で実行し GitHub Actions は main への deploy のみに使う方針、ブランチ保護、worktree 並行作業時のディスク使用量抑制(イメージ名固定・終了時の片付け・ビルドキャッシュ上限)、CI 結果 JSON のスキーマを定める。",
+      "tags": [
+        "documentation",
+        "ci-cd",
+        "docker",
+        "配布テンプレート",
+        "ディスク使用量抑制"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "{{PROJECT_NAME}} などのプレースホルダと gen: コメントは init-project が置換・削除する配布マスターの意図的な記法。"
+    },
+    {
+      "id": "document:standards/docs/SETUP.md",
+      "type": "document",
+      "name": "SETUP.md",
+      "filePath": "standards/docs/SETUP.md",
+      "summary": "配布用の初回セットアップ手順テンプレート。ponytail / Understand-Anything プラグインの導入、コミット SHA 固定での security-audit スキル取得、HTTP hooks による外部ツール連携、Docker ビルドキャッシュ上限、.guardsmith/ 作業状態ディレクトリの扱いを説明する。",
+      "tags": [
+        "documentation",
+        "セットアップ",
+        "プラグイン導入",
+        "security",
+        "配布テンプレート"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "gen: コメントと {{ プレースホルダは初期化時に除去される前提の雛形記法。サードパーティ資材はタグまたはコミット SHA で固定する方針を明記している。"
+    },
+    {
+      "id": "file:docker/ci/run-ci.sh",
+      "type": "file",
+      "name": "run-ci.sh",
+      "filePath": "docker/ci/run-ci.sh",
+      "summary": "「ジョブ名=コマンド」形式の引数を宣言順に実行するローカル CI ランナー。成否と所要時間を計測して結果 JSON を .guardsmith/ci-results/ のタイムスタンプ付きファイルと latest.json に出力し、環境変数 CI_CLEANUP があれば終了時(成功・失敗・中断のいずれでも)に片付けコマンドを実行する。",
+      "tags": [
+        "script",
+        "ci-cd",
+        "docker",
+        "ローカルCI",
+        "後片付け"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "jq に依存せず printf と sed だけで JSON を組み立てる。失敗したジョブ以降は実行しない fail-fast 方式。片付けは trap ... EXIT に登録した関数で行い、trap 内で exit しないことで CI 本体の終了コードを保つ。"
+    },
+    {
+      "id": "function:docker/ci/run-ci.sh:cleanup",
+      "type": "function",
+      "name": "cleanup",
+      "filePath": "docker/ci/run-ci.sh",
+      "lineRange": [
+        26,
+        32
+      ],
+      "summary": "EXIT trap として登録される終了時の片付け処理。CI_CLEANUP が設定されていればそのコマンドを bash -c で実行し、失敗しても警告を出すだけで CI の終了コードには影響させない。",
+      "tags": [
+        "event-handler",
+        "後片付け",
+        "trap",
+        "ディスク使用量抑制"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:standards/.claude/skills/init-project/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": "standards/.claude/skills/init-project/SKILL.md",
+      "summary": "マスターテンプレートからコピーしたリポジトリを PJ 用に初期化するスキル。インタビュー、CLAUDE.md / docs / agents / ローカル CI 構成(CI_IMAGE_PREFIX を含む)の具体化、guardsmith.vars.yaml への記録、security-audit とナレッジグラフの導入、自己検証チェックリスト、さらに guard bump によるマスター更新への追随手順までを定める。",
+      "tags": [
+        "documentation",
+        "skill",
+        "workflow",
+        "プロジェクト初期化",
+        "標準配布"
+      ],
+      "complexity": "moderate"
     }
   ],
   "edges": [
@@ -6312,27 +6361,6 @@
     },
     {
       "source": "file:packages/core/test/atomic.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/baseline.test.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/baseline.test.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/baseline.test.ts",
       "target": "file:packages/core/test/helpers.ts",
       "type": "imports",
       "direction": "forward",
@@ -6668,20 +6696,6 @@
       "weight": 0.8
     },
     {
-      "source": "file:packages/core/test/baseline.test.ts",
-      "target": "function:packages/core/test/baseline.test.ts:buildGood",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:packages/core/test/baseline.test.ts",
-      "target": "function:packages/core/test/baseline.test.ts:buildBad",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
       "source": "file:packages/core/test/drift3.test.ts",
       "target": "function:packages/core/test/drift3.test.ts:buildFixture",
       "type": "contains",
@@ -6780,20 +6794,6 @@
       "weight": 0.8
     },
     {
-      "source": "function:packages/core/test/baseline.test.ts:buildGood",
-      "target": "function:packages/core/test/helpers.ts:write",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:packages/core/test/baseline.test.ts:buildBad",
-      "target": "function:packages/core/test/helpers.ts:write",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
       "source": "function:packages/core/test/drift3.test.ts:buildFixture",
       "target": "function:packages/core/test/helpers.ts:write",
       "type": "calls",
@@ -6806,20 +6806,6 @@
       "type": "calls",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:packages/core/src/lint.ts",
-      "target": "file:packages/core/test/baseline.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:packages/core/src/schema.ts",
-      "target": "file:packages/core/test/baseline.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "file:packages/core/src/checks.ts",
@@ -11401,32 +11387,11 @@
       "weight": 0.5
     },
     {
-      "source": "document:CHANGELOG.md",
-      "target": "document:CHANGELOG.ja.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "document:CONTRIBUTING.md",
       "target": "document:CONTRIBUTING.ja.md",
       "type": "related",
       "direction": "forward",
       "weight": 0.5
-    },
-    {
-      "source": "pipeline:Makefile",
-      "target": "file:docker/ci/run-ci.sh",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "pipeline:Makefile",
-      "target": "config:package.json",
-      "type": "triggers",
-      "direction": "forward",
-      "weight": 0.6
     },
     {
       "source": "config:.prettierrc.json",
@@ -11556,13 +11521,6 @@
     },
     {
       "source": "document:README.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
       "target": "config:presets/frontend.yaml",
       "type": "documents",
       "direction": "forward",
@@ -11654,13 +11612,6 @@
     },
     {
       "source": "document:README.ja.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
       "target": "config:presets/frontend.yaml",
       "type": "documents",
       "direction": "forward",
@@ -11737,76 +11688,6 @@
       "weight": 0.5
     },
     {
-      "source": "document:CHANGELOG.md",
-      "target": "document:docs/migration/v0.8.1.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CHANGELOG.md",
-      "target": "config:action.yml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CHANGELOG.md",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CHANGELOG.md",
-      "target": "file:packages/core/src/sync.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CHANGELOG.md",
-      "target": "file:packages/core/src/bump.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CHANGELOG.ja.md",
-      "target": "document:docs/migration/v0.8.1.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CHANGELOG.ja.md",
-      "target": "config:action.yml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CHANGELOG.ja.md",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CHANGELOG.ja.md",
-      "target": "file:packages/core/src/sync.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CHANGELOG.ja.md",
-      "target": "file:packages/core/src/bump.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "document:CLAUDE.md",
       "target": "document:docs/LAYERING.md",
       "type": "depends_on",
@@ -11822,13 +11703,6 @@
     },
     {
       "source": "document:CLAUDE.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CLAUDE.md",
       "target": "config:package.json",
       "type": "documents",
       "direction": "forward",
@@ -11836,21 +11710,7 @@
     },
     {
       "source": "document:CONTRIBUTING.md",
-      "target": "pipeline:Makefile",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CONTRIBUTING.md",
       "target": "config:package.json",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CONTRIBUTING.md",
-      "target": "config:presets/baseline.yaml",
       "type": "documents",
       "direction": "forward",
       "weight": 0.5
@@ -11864,21 +11724,7 @@
     },
     {
       "source": "document:CONTRIBUTING.ja.md",
-      "target": "pipeline:Makefile",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CONTRIBUTING.ja.md",
       "target": "config:package.json",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CONTRIBUTING.ja.md",
-      "target": "config:presets/baseline.yaml",
       "type": "documents",
       "direction": "forward",
       "weight": 0.5
@@ -11899,13 +11745,6 @@
     },
     {
       "source": "document:docs/migration/v0.5.0.ja.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:docs/migration/v0.5.0.ja.md",
       "target": "config:presets/frontend.yaml",
       "type": "documents",
       "direction": "forward",
@@ -11914,13 +11753,6 @@
     {
       "source": "document:docs/migration/v0.5.0.ja.md",
       "target": "document:standards/docs/FRONTEND_STANDARDS.md",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:docs/migration/v0.5.0.md",
-      "target": "config:presets/baseline.yaml",
       "type": "documents",
       "direction": "forward",
       "weight": 0.5
@@ -11954,25 +11786,11 @@
       "weight": 0.6
     },
     {
-      "source": "document:docs/migration/v0.5.1.ja.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "document:docs/migration/v0.5.1.md",
       "target": "document:docs/migration/v0.5.0.md",
       "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
-    },
-    {
-      "source": "document:docs/migration/v0.5.1.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "document:docs/migration/v0.5.2.ja.md",
@@ -11989,25 +11807,11 @@
       "weight": 0.6
     },
     {
-      "source": "document:docs/migration/v0.5.2.ja.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "document:docs/migration/v0.5.2.md",
       "target": "document:docs/migration/v0.5.1.md",
       "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
-    },
-    {
-      "source": "document:docs/migration/v0.5.2.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "document:docs/migration/v0.6.0.ja.md",
@@ -12024,25 +11828,11 @@
       "weight": 0.6
     },
     {
-      "source": "document:docs/migration/v0.6.0.ja.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "document:docs/migration/v0.6.0.md",
       "target": "document:docs/migration/v0.5.2.md",
       "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
-    },
-    {
-      "source": "document:docs/migration/v0.6.0.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "document:docs/migration/v0.7.0.ja.md",
@@ -12172,13 +11962,6 @@
     },
     {
       "source": "document:packages/cli/README.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.md",
       "target": "config:presets/frontend.yaml",
       "type": "documents",
       "direction": "forward",
@@ -12208,13 +11991,6 @@
     {
       "source": "document:packages/cli/README.ja.md",
       "target": "config:packages/cli/package.json",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.ja.md",
-      "target": "config:presets/baseline.yaml",
       "type": "documents",
       "direction": "forward",
       "weight": 0.5
@@ -12375,13 +12151,6 @@
     },
     {
       "source": "document:packages/core/README.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/core/README.md",
       "target": "config:presets/frontend.yaml",
       "type": "documents",
       "direction": "forward",
@@ -12480,13 +12249,6 @@
     },
     {
       "source": "document:packages/core/README.ja.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/core/README.ja.md",
       "target": "config:presets/frontend.yaml",
       "type": "documents",
       "direction": "forward",
@@ -12570,62 +12332,6 @@
       "weight": 0.6
     },
     {
-      "source": "config:presets/baseline.yaml",
-      "target": "file:packages/core/src/checks.ts",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:presets/baseline.yaml",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:presets/baseline.yaml",
-      "target": "file:packages/core/src/drift3.ts",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:presets/baseline.yaml",
-      "target": "file:packages/core/src/import-budget.ts",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:presets/baseline.yaml",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:presets/baseline.yaml",
-      "target": "file:packages/core/src/remote.ts",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:presets/baseline.yaml",
-      "target": "file:packages/core/test/baseline.test.ts",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:presets/baseline.yaml",
-      "target": "document:docs/LAYERING.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "config:presets/frontend.yaml",
       "target": "file:packages/core/src/checks.ts",
       "type": "configures",
@@ -12638,13 +12344,6 @@
       "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
-    },
-    {
-      "source": "config:presets/frontend.yaml",
-      "target": "config:presets/baseline.yaml",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "config:presets/frontend.yaml",
@@ -12687,13 +12386,6 @@
       "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
-    },
-    {
-      "source": "config:presets/self.yaml",
-      "target": "config:presets/baseline.yaml",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "config:presets/self.yaml",
@@ -12976,48 +12668,6 @@
       "weight": 0.5
     },
     {
-      "source": "pipeline:standards/Makefile",
-      "target": "service:standards/docker-compose.ci.yml",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "pipeline:standards/Makefile",
-      "target": "file:standards/docker/ci/run-ci.sh",
-      "type": "triggers",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "service:standards/docker-compose.ci.yml",
-      "target": "service:standards/docker/ci/Dockerfile.backend",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "service:standards/docker-compose.ci.yml",
-      "target": "service:standards/docker/ci/Dockerfile.frontend",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "pipeline:standards/Makefile",
-      "target": "document:standards/docs/CI_CD.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "service:standards/docker-compose.ci.yml",
-      "target": "document:standards/CLAUDE.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "document:standards/README.md",
       "target": "document:standards/CLAUDE.md",
       "type": "documents",
@@ -13054,13 +12704,6 @@
     },
     {
       "source": "document:standards/README.md",
-      "target": "document:standards/.claude/skills/init-project/SKILL.md",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/README.md",
       "target": "document:standards/.claude/skills/start-task/SKILL.md",
       "type": "documents",
       "direction": "forward",
@@ -13082,13 +12725,6 @@
     },
     {
       "source": "document:standards/CLAUDE.md",
-      "target": "document:standards/.claude/skills/init-project/SKILL.md",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "document:standards/CLAUDE.md",
       "target": "document:standards/.claude/agents/qa-engineer.md",
       "type": "related",
       "direction": "forward",
@@ -13104,55 +12740,6 @@
     {
       "source": "document:standards/DESIGN.md",
       "target": "file:standards/.claude/templates/frontend/src/styles/globals.css",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/CHANGELOG.md",
-      "target": "document:standards/docs/SETUP.md",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/CHANGELOG.md",
-      "target": "document:standards/docs/AGENTS.md",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/CHANGELOG.md",
-      "target": "document:standards/.claude/agents/qa-engineer.md",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/CHANGELOG.md",
-      "target": "document:standards/.claude/skills/init-project/SKILL.md",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:standards/docker/ci/run-ci.sh",
-      "target": "document:standards/docs/CI_CD.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "service:standards/docker/ci/Dockerfile.backend",
-      "target": "service:standards/docker-compose.ci.yml",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "service:standards/docker/ci/Dockerfile.frontend",
-      "target": "service:standards/docker-compose.ci.yml",
       "type": "related",
       "direction": "forward",
       "weight": 0.5
@@ -13200,27 +12787,6 @@
       "weight": 0.5
     },
     {
-      "source": "document:standards/docs/AGENTS.md",
-      "target": "config:presets/baseline.yaml",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/docs/CI_CD.md",
-      "target": "pipeline:standards/Makefile",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/docs/CI_CD.md",
-      "target": "config:standards/.github/workflows/deploy.yml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "document:standards/docs/CODING_STANDARDS.md",
       "target": "document:standards/.claude/agents/qa-engineer.md",
       "type": "related",
@@ -13243,13 +12809,6 @@
     },
     {
       "source": "document:standards/docs/DEVELOPMENT_WORKFLOW.md",
-      "target": "document:standards/docs/SETUP.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/docs/DEVELOPMENT_WORKFLOW.md",
       "target": "document:standards/.claude/agents/qa-engineer.md",
       "type": "documents",
       "direction": "forward",
@@ -13265,13 +12824,6 @@
     {
       "source": "document:standards/docs/FRONTEND_STANDARDS.md",
       "target": "document:standards/DESIGN.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/docs/FRONTEND_STANDARDS.md",
-      "target": "document:standards/.claude/skills/init-project/SKILL.md",
       "type": "related",
       "direction": "forward",
       "weight": 0.5
@@ -13301,34 +12853,6 @@
       "source": "document:standards/docs/FRONTEND_STANDARDS.md",
       "target": "document:standards/.claude/agents/frontend-engineer.md",
       "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/docs/SETUP.md",
-      "target": "document:standards/docs/CI_CD.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/docs/SETUP.md",
-      "target": "document:standards/docs/DEVELOPMENT_WORKFLOW.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/docs/SETUP.md",
-      "target": "config:standards/.claude/settings.json",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/docs/SETUP.md",
-      "target": "file:standards/.claude/settings.local.json.example",
-      "type": "documents",
       "direction": "forward",
       "weight": 0.5
     },
@@ -13473,23 +12997,9 @@
       "weight": 0.5
     },
     {
-      "source": "document:standards/.claude/skills/finish-task/SKILL.md",
-      "target": "file:docker/ci/run-ci.sh",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "document:standards/.claude/skills/new-system/SKILL.md",
       "target": "document:standards/.claude/templates/CLAUDE.system.md",
       "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/.claude/skills/init-project/SKILL.md",
-      "target": "config:standards/.claude/settings.json",
-      "type": "related",
       "direction": "forward",
       "weight": 0.5
     },
@@ -13531,20 +13041,6 @@
     {
       "source": "document:standards/.github/PULL_REQUEST_TEMPLATE.md",
       "target": "document:standards/docs/DEVELOPMENT_WORKFLOW.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:standards/.github/workflows/deploy.yml",
-      "target": "document:standards/docs/CI_CD.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:standards/.github/workflows/deploy.yml",
-      "target": "pipeline:standards/Makefile",
       "type": "related",
       "direction": "forward",
       "weight": 0.5
@@ -13621,20 +13117,6 @@
       "weight": 0.7
     },
     {
-      "source": "service:docker/ci/Dockerfile",
-      "target": "file:docker/ci/run-ci.sh",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "service:docker/ci/Dockerfile",
-      "target": "pipeline:Makefile",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "pipeline:.github/workflows/ci.yml",
       "target": "service:docker/ci/Dockerfile",
       "type": "related",
@@ -13645,13 +13127,6 @@
       "source": "service:.dockerignore",
       "target": "service:docker/ci/Dockerfile",
       "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "pipeline:Makefile",
-      "target": "service:docker/ci/Dockerfile",
-      "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
     },
@@ -13710,6 +13185,653 @@
       "type": "documents",
       "direction": "forward",
       "weight": 0.5
+    },
+    {
+      "source": "file:packages/core/test/baseline.test.ts",
+      "target": "function:packages/core/test/baseline.test.ts:buildGood",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:packages/core/test/baseline.test.ts",
+      "target": "function:packages/core/test/baseline.test.ts:buildBad",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:packages/core/test/baseline.test.ts:buildGood",
+      "target": "function:packages/core/test/helpers.ts:write",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:packages/core/test/baseline.test.ts:buildBad",
+      "target": "function:packages/core/test/helpers.ts:write",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:packages/core/src/lint.ts",
+      "target": "file:packages/core/test/baseline.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:packages/core/src/schema.ts",
+      "target": "file:packages/core/test/baseline.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "document:CHANGELOG.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "pipeline:Makefile",
+      "target": "file:docker/ci/run-ci.sh",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:Makefile",
+      "target": "service:docker/ci/Dockerfile",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:Makefile",
+      "target": "config:package.json",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "document:docs/migration/v0.8.1.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "config:action.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "file:packages/core/src/sync.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "file:packages/core/src/bump.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "pipeline:Makefile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "pipeline:standards/Makefile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "service:standards/docker-compose.ci.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "file:standards/docker/ci/run-ci.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "document:standards/docs/CI_CD.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "config:presets/baseline.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.ja.md",
+      "target": "document:docs/migration/v0.8.1.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.ja.md",
+      "target": "config:action.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.ja.md",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.ja.md",
+      "target": "file:packages/core/src/sync.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.ja.md",
+      "target": "file:packages/core/src/bump.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.ja.md",
+      "target": "pipeline:Makefile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.ja.md",
+      "target": "pipeline:standards/Makefile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.ja.md",
+      "target": "service:standards/docker-compose.ci.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.ja.md",
+      "target": "file:standards/docker/ci/run-ci.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.ja.md",
+      "target": "document:standards/docs/CI_CD.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.ja.md",
+      "target": "config:presets/baseline.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:presets/baseline.yaml",
+      "target": "file:packages/core/src/checks.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:presets/baseline.yaml",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:presets/baseline.yaml",
+      "target": "file:packages/core/src/drift3.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:presets/baseline.yaml",
+      "target": "file:packages/core/src/import-budget.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:presets/baseline.yaml",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:presets/baseline.yaml",
+      "target": "file:packages/core/src/remote.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:presets/baseline.yaml",
+      "target": "file:packages/core/test/baseline.test.ts",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:presets/baseline.yaml",
+      "target": "document:docs/LAYERING.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:presets/baseline.yaml",
+      "target": "document:standards/CLAUDE.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:presets/baseline.yaml",
+      "target": "document:standards/docs/CI_CD.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:presets/baseline.yaml",
+      "target": "document:standards/docs/DEVELOPMENT_WORKFLOW.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:presets/baseline.yaml",
+      "target": "service:standards/docker-compose.ci.yml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:presets/baseline.yaml",
+      "target": "pipeline:standards/Makefile",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/CHANGELOG.md",
+      "target": "service:standards/docker-compose.ci.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/CHANGELOG.md",
+      "target": "pipeline:standards/Makefile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/CHANGELOG.md",
+      "target": "file:standards/docker/ci/run-ci.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/CHANGELOG.md",
+      "target": "document:standards/docs/CI_CD.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/CHANGELOG.md",
+      "target": "document:standards/docs/SETUP.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/CHANGELOG.md",
+      "target": "config:presets/baseline.yaml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "pipeline:standards/Makefile",
+      "target": "service:standards/docker-compose.ci.yml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:standards/Makefile",
+      "target": "file:standards/docker/ci/run-ci.sh",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:standards/Makefile",
+      "target": "document:standards/docs/CI_CD.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "service:standards/docker-compose.ci.yml",
+      "target": "service:standards/docker/ci/Dockerfile.backend",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:standards/docker-compose.ci.yml",
+      "target": "service:standards/docker/ci/Dockerfile.frontend",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:standards/docker-compose.ci.yml",
+      "target": "document:standards/docs/CI_CD.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:standards/docker/ci/run-ci.sh",
+      "target": "function:standards/docker/ci/run-ci.sh:cleanup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:standards/docs/CI_CD.md",
+      "target": "pipeline:standards/Makefile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/docs/CI_CD.md",
+      "target": "config:standards/.github/workflows/deploy.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/docs/CI_CD.md",
+      "target": "file:standards/docker/ci/run-ci.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/docs/CI_CD.md",
+      "target": "service:standards/docker-compose.ci.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/docs/CI_CD.md",
+      "target": "config:presets/baseline.yaml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/docs/SETUP.md",
+      "target": "document:standards/docs/CI_CD.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/docs/SETUP.md",
+      "target": "document:standards/docs/DEVELOPMENT_WORKFLOW.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/docs/SETUP.md",
+      "target": "config:standards/.claude/settings.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/docs/SETUP.md",
+      "target": "file:standards/.claude/settings.local.json.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docker/ci/run-ci.sh",
+      "target": "function:docker/ci/run-ci.sh:cleanup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/CLAUDE.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/docs/REQUIREMENTS.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/docs/ARCHITECTURE.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/docs/CODING_STANDARDS.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/docs/DEVELOPMENT_WORKFLOW.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/docs/SETUP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/docs/CI_CD.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/docs/FRONTEND_STANDARDS.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/DESIGN.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/.claude/agents/backend-engineer.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/.claude/agents/db-engineer.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/.claude/agents/frontend-engineer.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "service:standards/docker-compose.ci.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "pipeline:standards/Makefile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "config:presets/baseline.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "config:presets/frontend.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/.claude/templates/CLAUDE.system.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/.claude/skills/new-system/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/.claude/skills/start-task/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "document:standards/.claude/skills/finish-task/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "config:standards/.claude/settings.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:packages/core/test/baseline.test.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/baseline.test.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/baseline.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
     }
   ],
   "layers": [
@@ -13989,7 +14111,7 @@
     {
       "order": 4,
       "title": "preset ルールセット",
-      "description": "ステップ 3 のスキーマに沿って書かれた、同梱のルールセットです。baseline.yaml は standards/ テンプレートから生成されたプロジェクト向けの OSS 標準ルール(Layer 1)、frontend.yaml は UI を持つプロジェクトだけが追加する DESIGN.md や components.json などのルール、self.yaml は GuardSmith 自身をセルフ検査するためのルールセットです。baseline.yaml は非コードファイルの中で最も多く参照されており、ルール変更時はテンプレートとテストフィクスチャの同期が求められます。",
+      "description": "ステップ 3 のスキーマに沿って書かれた、同梱のルールセットです。baseline.yaml は standards/ テンプレートの規約を機械判定化したプロジェクト向けの OSS 標準ルール(Layer 1)で、標準構成や CLAUDE.md の契約見出し、drift、secret-scan に加えて、ローカル CI のイメージ名固定(ci/fixed-image-names)と実行後の片付け(ci/cleanup-after-run)も warn で検査します。frontend.yaml は UI を持つプロジェクトだけが追加する DESIGN.md や components.json などのルール、self.yaml は GuardSmith 自身をセルフ検査するためのルールセットです。baseline.yaml は非コードファイルの中でも特に多く参照されており、ルール変更時はテンプレートとテストフィクスチャの同期が求められます。",
       "nodeIds": [
         "config:presets/baseline.yaml",
         "config:presets/frontend.yaml",
@@ -14081,7 +14203,7 @@
     {
       "order": 13,
       "title": "CI とリリース基盤",
-      "description": "検証を CI で強制し、CLI を配るための基盤です。action.yml は guard CLI を npm または GitHub Releases のバンドルから用意して実行する composite Action の定義で、build-release-bundle.mjs がそのオフラインバンドルを esbuild で生成します。GuardSmith 自身の CI は Makefile と docker/ci の Dockerfile によるローカル Docker 実行が基本で、ci.yml は外部コントリビュータ(fork)からの PR 専用の workflow です。",
+      "description": "検証を CI で強制し、CLI を配るための基盤です。action.yml は guard CLI を npm または GitHub Releases のバンドルから用意して実行する composite Action の定義で、build-release-bundle.mjs がそのオフラインバンドルを esbuild で生成します。GuardSmith 自身の CI は Makefile と docker/ci の Dockerfile によるローカル Docker 実行が基本で、make ci は固定名・ラベル付きのイメージをビルドして lint / typecheck / test / guard lint を順に走らせ、終了時に CI_CLEANUP でタグの外れた旧 CI イメージだけを削除します。ci.yml は外部コントリビュータ(fork)からの PR 専用の workflow です。",
       "nodeIds": [
         "config:action.yml",
         "file:scripts/build-release-bundle.mjs",
@@ -14093,8 +14215,21 @@
     },
     {
       "order": 14,
+      "title": "配布されるローカル CI",
+      "description": "ステップ 13 のローカル Docker CI は、ステップ 8 の配布マスターにも雛形として含まれ、各プロジェクトへ配られます。docker-compose.ci.yml は backend-ci / frontend-ci の各サービスに固定の image: 名とラベルを明示し、git worktree ごとに別タグのイメージが溜まるのを防ぎます。run-ci.sh は「ジョブ名=コマンド」を順に実行して結果 JSON を出力し、環境変数 CI_CLEANUP の片付けコマンドを成功・失敗・中断のいずれでも終了時に実行するランナーで、GuardSmith 自身の docker/ci/run-ci.sh も同じ仕組みです。CI_CD.md がこのディスク使用量抑制の方針を文書化しており、ステップ 4 の baseline の 2 つの warn ルールが各プロジェクトでの遵守を検査します。",
+      "nodeIds": [
+        "service:standards/docker-compose.ci.yml",
+        "pipeline:standards/Makefile",
+        "file:standards/docker/ci/run-ci.sh",
+        "file:docker/ci/run-ci.sh",
+        "document:standards/docs/CI_CD.md"
+      ],
+      "languageLesson": "シェルスクリプトの trap は EXIT や INT などのシグナルに処理を結び付ける仕組みで、成功・失敗・中断のどの経路でも後片付けを確実に走らせたいときの定番です。compose で image: を明示しないとプロジェクト名(既定ではディレクトリ名)由来のイメージ名になるため、worktree ごとに別のイメージができてしまいます。"
+    },
+    {
+      "order": 15,
       "title": "dogfooding と開発の流れ",
-      "description": "最後に、GuardSmith が自分自身へ標準を適用している様子を確認します。リポジトリ直下の CLAUDE.md はこのプロジェクト自身の AI 開発向け指示書で、standards/ を配布マスターとして扱うことなどの PJ 固有ルールを定めています。CONTRIBUTING.md は開発環境と PR までの流れ、baseline.yaml と standards/ テンプレートの同期ルールを説明し、CHANGELOG.md で v0.4.0 から v0.8.1 までの変遷をたどれます。ステップ 3 の guard.policy.yaml とステップ 4 の self.yaml が、このセルフ検査を支えています。",
+      "description": "最後に、GuardSmith が自分自身へ標準を適用している様子を確認します。リポジトリ直下の CLAUDE.md はこのプロジェクト自身の AI 開発向け指示書で、standards/ を配布マスターとして扱うことなどの PJ 固有ルールを定めています。CONTRIBUTING.md は開発環境と PR までの流れ、baseline.yaml と standards/ テンプレートの同期ルールを説明し、CHANGELOG.md では v0.1.0 から v0.8.1 までの変遷と、ステップ 14 で見たローカル CI のイメージ蓄積対策を含む未リリース分をたどれます。ステップ 3 の guard.policy.yaml とステップ 4 の self.yaml が、このセルフ検査を支えています。",
       "nodeIds": [
         "document:CLAUDE.md",
         "document:CONTRIBUTING.md",

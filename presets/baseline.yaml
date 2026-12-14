@@ -141,6 +141,31 @@ rules:
       path: .github/workflows/*.yml
       must_not: ['\bpull_request\b', "pnpm test", "npm test", "pytest", "vitest"]
 
+  # --- ローカル CI のディスク使用量 (docs/CI_CD.md「ディスク使用量の抑制」) ---
+  # git worktree ごとに Compose のプロジェクト名が変わるため、image: を省略すると worktree の数だけ
+  # イメージが残る。対象ファイルが無い PJ(Docker CI を持たない)は info でスキップされる。
+  - id: ci/fixed-image-names
+    severity: warn
+    description: CI 用 compose の各サービスにイメージ名(image)を明示する(worktree ごとに別タグのイメージが残るのを防ぐ)
+    check: content-match
+    with:
+      path: docker-compose.ci.yml
+      must: ['^[ \t]+image:[ \t]*\S']
+      # build: を持ち image: を持たないサービス(インデント 2 / 4 スペースの標準形)を検出する。
+      # サービス見出しの直後から、次の見出し(インデント 2 以下の非コメント行)までを 1 ブロックとして、
+      # 「build: がある」「image: が無い」を先読み 2 本で判定する(行単位の走査のみで、入力長に対して線形)
+      must_not:
+        - '^ {2}[\x22\x27]?[\w.-]+[\x22\x27]?:(?:[ \t]+[&#!][^\n]*)?[ \t]*\r?\n(?=(?:(?! {0,2}[^\s#])[^\n]*\n)*? {4}build:)(?!(?:(?! {0,2}[^\s#])[^\n]*\n)*? {4}[\x22\x27]?image[\x22\x27]?:)'
+  - id: ci/cleanup-after-run
+    severity: warn
+    description: make ci の終了時に docker compose down --rmi local --volumes で片付ける(ネットワーク・ボリューム・タグ無指定イメージを残さない)
+    check: content-match
+    with:
+      path: Makefile
+      # 同じ行の down の後ろ 200 文字以内に --rmi local と --volumes(-v)があること(順不同)
+      must:
+        - '\bdown\b(?=[^\n]{0,200}--rmi[ \t]+local\b)(?=[^\n]{0,200}(?:--volumes\b|[ \t]-v\b))'
+
   # --- セキュリティ ---
   - id: security/no-secrets-in-context
     severity: error

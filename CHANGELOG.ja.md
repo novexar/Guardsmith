@@ -2,6 +2,23 @@
 
 [English](CHANGELOG.md) | **日本語**
 
+## 未リリース
+
+### 標準
+
+- **ローカル CI が git worktree ごとに Docker イメージを溜め込まなくなった。** Compose はディレクトリ名から
+  プロジェクト名を決めるため、worktree ごとに別タグのイメージが作られ、消されずに残っていた。CI 用 compose の
+  雛形は各サービスのイメージ名を明示し(`image: {{CI_IMAGE_PREFIX}}-<service>`)、`make ci` は終了時
+  (成功・失敗・中断のいずれでも)に `docker compose down --rmi local --volumes` と、
+  ラベルで本 PJ に限定した旧 CI イメージの削除を行う(`run-ci.sh` が `CI_CLEANUP` のコマンドを実行する)。
+  `docs/CI_CD.md` と `docs/SETUP.md` に Docker Engine のビルドキャッシュ上限の設定を追記した。既存 PJ は
+  compose / Makefile / `run-ci.sh` の変更を手で反映する(この 3 ファイルは `guard bump` の対象外)
+- **baseline に warn ルールを 2 本追加** — `ci/fixed-image-names`(`docker-compose.ci.yml` で `build:` を持つ
+  サービスがすべて `image:` を明示していること)と `ci/cleanup-after-run`(`Makefile` が
+  `down --rmi local --volumes` を実行すること)。未対応の既存 PJ を検出する。これらのファイルを持たない PJ は
+  info でスキップされる
+- GuardSmith 自身の `make ci` も同じ方式でイメージにラベルを付け、旧イメージを削除する
+
 ## v0.8.1 (2026-12-08)
 
 セキュリティ修正と手順訂正のリリース。GuardSmith 自身へのフル監査を 2 回(quick、続いて修正後の

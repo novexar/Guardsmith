@@ -1,5 +1,14 @@
 # Changelog
 
+## 未リリース
+- **ローカル CI のディスク使用量を抑制**: git worktree ごとに Compose のプロジェクト名が変わり、別タグの
+  イメージが残り続ける問題への対策を標準化(`docs/CI_CD.md`「ディスク使用量の抑制」)
+  - `docker-compose.ci.yml`: 各サービスに `image: {{CI_IMAGE_PREFIX}}-<service>` と `build.labels` を明示
+  - `Makefile` / `docker/ci/run-ci.sh`: 終了時(成功・失敗・中断)に `docker compose down --rmi local --volumes` と、タグが外れた本 PJ の旧 CI イメージの削除を実行(`CI_CLEANUP`)
+  - `docs/CI_CD.md` / `docs/SETUP.md`: Docker Engine のビルドキャッシュ上限(builder GC)の設定を追記
+  - **既存 PJ**: この 3 ファイルは `guard bump` の取り込み対象外。`docs/CI_CD.md` の表に沿って手で反映する。
+    未対応は baseline の `ci/fixed-image-names` / `ci/cleanup-after-run`(warn)が検出する
+
 ## v0.8.1
 - `docs/SETUP.md`: Understand-Anything の導入手順を訂正(リポジトリのルートでセッションを開いてフォルダを
   信頼してからインストールする。v0.8.0 の手順だけでは「marketplace に無い」と失敗する)

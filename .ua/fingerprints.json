@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "978206a23eb5a829a5b21a2d3c799ded4d73d368",
-  "generatedAt": "2026-12-08T16:38:26.264Z",
+  "gitCommitHash": "7e207275f19838a947d9fc274238637d6db02c16",
+  "generatedAt": "2026-12-14T22:54:49.619Z",
   "files": {
     ".claude/settings.json": {
       "filePath": ".claude/settings.json",
@@ -912,22 +912,22 @@
     },
     "CHANGELOG.ja.md": {
       "filePath": "CHANGELOG.ja.md",
-      "contentHash": "7c18a5f0a64831f819c074f11eec24c2ac0cf3ef184a0c54cd33f9d875ccc802",
+      "contentHash": "464899135d4c0c323331f512e484b15ee853d4dd4bd65734aaf05da5db3ebcdf",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 489,
+      "totalLines": 506,
       "hasStructuralAnalysis": false
     },
     "CHANGELOG.md": {
       "filePath": "CHANGELOG.md",
-      "contentHash": "331b077b1eb5db78e13a25040681302425fb8a0d4857f4bfda8a50b6049df8bf",
+      "contentHash": "aa9893a18e7918e0685353079eaf69ebf891a3bc4547133a9aea2831274dab11",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 559,
+      "totalLines": 580,
       "hasStructuralAnalysis": false
     },
     "CLAUDE.md": {
@@ -962,12 +962,12 @@
     },
     "Makefile": {
       "filePath": "Makefile",
-      "contentHash": "4316d0d403ecf5659f4709e4ab27f3abd858e2e9af24f07c98e420b1037ae1cd",
+      "contentHash": "9eefcd3f321497f0e327b3a472686998b79c935832bca400305fd3b5e2a36c11",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 18,
+      "totalLines": 23,
       "hasStructuralAnalysis": false
     },
     "README.ja.md": {
@@ -1032,12 +1032,12 @@
     },
     "docker/ci/run-ci.sh": {
       "filePath": "docker/ci/run-ci.sh",
-      "contentHash": "0eda60b6caba8798281d1315824e6922112beecc116c22f7a2152ed73ec7da83",
+      "contentHash": "9674cd2c9b4f48d4c35311940a987c7c9d2df1508bb0f1fab85a8cfb9506d068",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 101,
+      "totalLines": 114,
       "hasStructuralAnalysis": false
     },
     "docs/LAYERING.ja.md": {
@@ -4413,15 +4413,24 @@
     },
     "packages/core/test/baseline.test.ts": {
       "filePath": "packages/core/test/baseline.test.ts",
-      "contentHash": "c8b03bd38ca32ffab986008828ccadf86f53c23c9d620507771047f6a9a34830",
+      "contentHash": "8d2099ff6da6324ad494cff3a4e1f2b173e918ab5353edf1ffc274c8f102eedc",
       "functions": [
+        {
+          "name": "renderStandard",
+          "params": [
+            "file"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
         {
           "name": "buildGood",
           "params": [
             "root"
           ],
           "exported": false,
-          "lineCount": 57
+          "lineCount": 61
         },
         {
           "name": "buildBad",
@@ -4429,7 +4438,7 @@
             "root"
           ],
           "exported": false,
-          "lineCount": 48
+          "lineCount": 55
         }
       ],
       "classes": [],
@@ -4488,7 +4497,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 450,
+      "totalLines": 543,
       "hasStructuralAnalysis": true
     },
     "packages/core/test/bump.test.ts": {
@@ -6685,12 +6694,12 @@
     },
     "presets/baseline.yaml": {
       "filePath": "presets/baseline.yaml",
-      "contentHash": "884720b226da159fad2c7d5273d2934f6a96765f5c27e476ec06b312188645b7",
+      "contentHash": "6cd0120d3bce959623f527fecd76c28290188b116a4ff139e0111c9c6144fec4",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 227,
+      "totalLines": 248,
       "hasStructuralAnalysis": false
     },
     "presets/frontend.yaml": {
@@ -6874,7 +6883,7 @@
     },
     "standards/.claude/skills/init-project/SKILL.md": {
       "filePath": "standards/.claude/skills/init-project/SKILL.md",
-      "contentHash": "3f9fad748d8ec93867d2d8fdd1a6800752ebe2757c7e3aad147ebf7c96aa4244",
+      "contentHash": "8b96c033e71e6d0f1abffe7bcf8dc3ed4a39d123d77464734078ea631d359303",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -7242,12 +7251,12 @@
     },
     "standards/CHANGELOG.md": {
       "filePath": "standards/CHANGELOG.md",
-      "contentHash": "1bebb3e7fe8a61a3bcabd14cc02b72c12f6be7982857bf713b9b04dbb0397229",
+      "contentHash": "b5499620f1c5055d756b551ee3999b7ff81188417001f51e89c3ff87c48b6c4d",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 55,
+      "totalLines": 65,
       "hasStructuralAnalysis": false
     },
     "standards/CLAUDE.md": {
@@ -7272,12 +7281,12 @@
     },
     "standards/Makefile": {
       "filePath": "standards/Makefile",
-      "contentHash": "81a9f0f895e081b619e2b11bab4a9cd8d3e11792f1cd0079556b5d8989dce28f",
+      "contentHash": "7d8bb52ced0b2b12ca10e5f4b49cbb2e8adf0d1090f40748af3dbb5fd53eb6e5",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 23,
+      "totalLines": 32,
       "hasStructuralAnalysis": false
     },
     "standards/README.md": {
@@ -7292,12 +7301,12 @@
     },
     "standards/docker-compose.ci.yml": {
       "filePath": "standards/docker-compose.ci.yml",
-      "contentHash": "bffba18e563673065e8c9d7bc1e10a43255696dcda8fe4f642d6d7220d075b74",
+      "contentHash": "5a8c41b000694c3a909fe3e7b3f57bfc3bbf8d59ab53d5049ce80da9a1aa9674",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 27,
+      "totalLines": 38,
       "hasStructuralAnalysis": false
     },
     "standards/docker/ci/Dockerfile.backend": {
@@ -7322,12 +7331,12 @@
     },
     "standards/docker/ci/run-ci.sh": {
       "filePath": "standards/docker/ci/run-ci.sh",
-      "contentHash": "0eda60b6caba8798281d1315824e6922112beecc116c22f7a2152ed73ec7da83",
+      "contentHash": "9674cd2c9b4f48d4c35311940a987c7c9d2df1508bb0f1fab85a8cfb9506d068",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 101,
+      "totalLines": 114,
       "hasStructuralAnalysis": false
     },
     "standards/docs/AGENTS.md": {
@@ -7352,12 +7361,12 @@
     },
     "standards/docs/CI_CD.md": {
       "filePath": "standards/docs/CI_CD.md",
-      "contentHash": "79fadcbda84b2e79ed885120f6e5b13bdf7801f46d1f07eeb6470fbc7627095d",
+      "contentHash": "2cdf6fc67d7c89f274be103041e110db4e85a6b19eeaacc332fea2ce250ce1d3",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 85,
+      "totalLines": 121,
       "hasStructuralAnalysis": false
     },
     "standards/docs/CODING_STANDARDS.md": {
@@ -7402,12 +7411,12 @@
     },
     "standards/docs/SETUP.md": {
       "filePath": "standards/docs/SETUP.md",
-      "contentHash": "4da5dd9cb31e6e6a60536a30602bd343670050979cd1a4f03ab319e8132da6cb",
+      "contentHash": "c848545586c99692396f48684407416054130ea44dc3020430d57463b88fe3b6",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 101,
+      "totalLines": 107,
       "hasStructuralAnalysis": false
     },
     "tsconfig.json": {
