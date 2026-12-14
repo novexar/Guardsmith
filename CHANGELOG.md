@@ -2,6 +2,27 @@
 
 **English** | [日本語](CHANGELOG.ja.md)
 
+## Unreleased
+
+### Standards
+
+- **Local CI no longer piles up Docker images across git worktrees.** Compose derives the
+  project name from the directory, so every worktree built its own image tag and none was
+  removed. The CI compose template now names each service's image explicitly
+  (`image: {{CI_IMAGE_PREFIX}}-<service>`), and `make ci` cleans up when it ends — on
+  success, failure or interruption — with `docker compose down --rmi local --volumes
+--remove-orphans` plus a label-scoped prune of this project's superseded CI images
+  (`run-ci.sh` runs the command passed in `CI_CLEANUP`). `docs/CI_CD.md` and
+  `docs/SETUP.md` document the builder cache limit to set in Docker Engine. Existing
+  projects apply the compose / Makefile / `run-ci.sh` changes by hand; `guard bump` does not
+  carry those three files
+- **baseline: two new warn rules** — `ci/fixed-image-names` (every service in
+  `docker-compose.ci.yml` that has `build:` also names its `image:`) and
+  `ci/cleanup-after-run` (the `Makefile` runs `down --rmi local --volumes`). They surface
+  existing projects that have not applied the change yet; a project without those files gets
+  an info-level skip
+- GuardSmith's own `make ci` labels its image and prunes superseded ones the same way
+
 ## v0.8.1 (2026-12-08)
 
 A security and correction release. Two full security audits of GuardSmith itself (a quick

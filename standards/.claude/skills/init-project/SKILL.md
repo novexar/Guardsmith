@@ -28,7 +28,7 @@ description: マスターテンプレートからコピーされた本リポジ�
 | `docs/*.md` | 各雛形を具体化(REQUIREMENTS / ARCHITECTURE / CODING_STANDARDS / DEVELOPMENT_WORKFLOW / SETUP) |
 | `.claude/agents/*.md` | 手順1で決めた構成のみ残して具体化。**不要なエージェントはファイルごと削除** |
 | `.github/` | Issue / PR テンプレのラベル・項目を PJ に合わせ微調整(原則そのまま)。workflows/deploy.yml はデプロイ先確定まで no-op のまま(**テスト系ワークフローを追加しない**) |
-| `docker/ci/*` / `docker-compose.ci.yml` / `Makefile` | ローカル CI 構成を PJ のスタックへ具体化(FE / BE の片方しか無い PJ は不要なサービス・Dockerfile・ターゲットを削除)。具体化後に `make ci` が通ることを確認する |
+| `docker/ci/*` / `docker-compose.ci.yml` / `Makefile` | ローカル CI 構成を PJ のスタックへ具体化(FE / BE の片方しか無い PJ は不要なサービス・Dockerfile・ターゲットを削除)。`{{CI_IMAGE_PREFIX}}` は PJ を一意に表す英小文字・数字・ハイフンの短い名前にし、compose と Makefile で同じ値にする(各サービスの `image:` と終了時の片付けは `docs/CI_CD.md`「ディスク使用量の抑制」の標準。削除しない)。具体化後に `make ci` が通ることを確認する |
 | `/guardsmith.vars.yaml` | 置換した全プレースホルダの値を記録する(下記「guardsmith.vars.yaml の記録」) |
 
 - エージェントの「作業フロー」「共通規約」「原則」など Novexar 標準と明記された節は**削除・緩和・改変禁止**(PJ 固有の追記は可)。

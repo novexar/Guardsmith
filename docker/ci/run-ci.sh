@@ -10,6 +10,9 @@
 #   - CI 結果 JSON を .guardsmith/ci-results/<UTCタイムスタンプ>.json と latest.json に出力する
 #     (スキーマは docs/CI_CD.md を参照。外部ツールは latest.json を読む)
 #   - 全ジョブ成功なら exit 0、失敗があれば exit 1
+#   - 環境変数 CI_CLEANUP にコマンドがあれば、終了時(成功・失敗・中断のいずれでも)に実行する。
+#     Makefile が `docker compose down --rmi local --volumes` などの片付けを渡す。
+#     片付けの失敗は警告のみで、CI の終了コードには影響しない
 #
 # 依存: bash / git / docker(jq には依存しない。JSON は printf で生成する)
 set -u -o pipefail
@@ -18,6 +21,16 @@ if [ "$#" -eq 0 ]; then
   echo "usage: $0 \"<job-name>=<command>\" [\"<job-name>=<command>\" ...]" >&2
   exit 2
 fi
+
+# 終了時の片付け(ディスク使用量の抑制。詳細: docs/CI_CD.md)。trap 内で exit しないため終了コードは保たれる
+cleanup() {
+  [ -n "${CI_CLEANUP:-}" ] || return 0
+  echo ""
+  echo "=== CI cleanup"
+  echo "    $ ${CI_CLEANUP}"
+  bash -c "$CI_CLEANUP" || echo "warning: CI cleanup failed (CI result is unaffected)" >&2
+}
+trap cleanup EXIT
 
 RESULTS_DIR=".guardsmith/ci-results"
 mkdir -p "$RESULTS_DIR"

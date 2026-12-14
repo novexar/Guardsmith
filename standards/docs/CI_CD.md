@@ -46,6 +46,42 @@ make ci-frontend  # フロントエンドのみ
 - 前提: GNU make + bash + Docker。**Windows は Git Bash または WSL から実行する**(PowerShell / cmd 不可)
 - 実体は `docker/ci/run-ci.sh` が `docker compose -f docker-compose.ci.yml` の各サービスを実行する
 - 失敗したジョブがあると exit 1(以降のジョブは実行されない)
+- 終了時に片付けが走る(「ディスク使用量の抑制」を参照)。片付けの失敗は警告のみで、CI の結果には影響しない
+
+## ディスク使用量の抑制(Novexar 標準)
+
+git worktree で並行作業すると、Compose のプロジェクト名(既定はディレクトリ名)が worktree ごとに変わる。
+イメージ名を明示していないと worktree の数だけ別タグのイメージが作られ、消されないまま残る。
+以下の 3 点を守る(1・2 は雛形に実装済み。削除・緩和しない)。
+
+| 対策 | 内容 | 実装場所 |
+|---|---|---|
+| イメージ名を固定する | 各サービスに `image: <PJ名>-backend-ci` のように明示する。worktree が違っても同じタグを上書きする | `docker-compose.ci.yml` |
+| CI 終了時に片付ける | `docker compose down --rmi local --volumes --remove-orphans` と、タグが外れた本 PJ の旧 CI イメージの削除を、成功・失敗・中断のいずれでも実行する | `Makefile`(`CI_CLEANUP`)→ `docker/ci/run-ci.sh` |
+| ビルドキャッシュに上限を付ける | Docker Engine の設定で builder の GC を有効にする(下記。端末ごとに 1 回) | 各自の Docker 設定 |
+
+- 片付けで消えるのは、その実行のネットワーク・ボリュームと、compose がビルドした CI イメージである。
+  イメージは毎回消えるが、レイヤーはビルドキャッシュに残るため次回のビルドは速い
+  (だからキャッシュ側に上限が要る)。片付けが走らなかった実行(強制終了など)が残した旧イメージは、
+  次回の片付けが `guardsmith.ci.project` ラベルで本 PJ のものに限定して削除する
+- イメージ名の固定は、片付けが走らなかったときの保険である。名前が固定なら、残っても次の実行が
+  同じタグを上書きするので、worktree の数だけ増えることがない
+- baseline の `ci/fixed-image-names`(`image:` の明示)と `ci/cleanup-after-run`(終了時の片付け)が
+  `guard lint` でこの 2 点を検査する(warn)
+- CI 用 compose にサービスを追加するときは、必ず `image:` と `build.labels` を同じ形で付ける
+- 同じタグを共有するため、依存マニフェストが異なる複数の worktree で `make ci` を**同時に**実行すると、
+  互いのイメージを上書きし合う。並行実行は避けるか、完了を待ってから次を実行する
+
+ビルドキャッシュの上限(Docker Desktop は Settings → Docker Engine、Linux は `/etc/docker/daemon.json`):
+
+```json
+{
+  "builder": { "gc": { "enabled": true, "defaultKeepStorage": "20GB" } }
+}
+```
+
+`defaultKeepStorage` は新しい Docker Engine で `defaultReservedSpace` に改称されている。
+設定画面で警告が出る場合は、使用中のバージョンのドキュメントに従って読み替える。
 
 ## CI 結果 JSON
 

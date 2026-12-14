@@ -1,12 +1,20 @@
 # gen: ローカル CI 用 compose 定義(init-project で PJ のスタックへ具体化する)
 # gen: FE / BE の片方しか無い PJ は、不要なサービスと対応する docker/ci/Dockerfile.* を削除する。
 #      {{FE_DIR}} / {{BE_DIR}} は CLAUDE.md「よく使うコマンド」表のディレクトリと一致させる。
+# gen: {{CI_IMAGE_PREFIX}} は PJ を一意に表す短い名前(英小文字・数字・ハイフンのみ。例: store-management)。
+#      Makefile の CI_IMAGE_PREFIX と一致させる。
+# 各サービスの image: は必ず明示する(削除しない)。省略すると Compose がプロジェクト名
+# (= ディレクトリ名。git worktree ごとに変わる)からタグを作り、worktree の数だけイメージが残る。
 # 実行は Makefile(make ci / ci-backend / ci-frontend)経由を正とする。詳細: docs/CI_CD.md
 services:
   backend-ci:
+    image: {{CI_IMAGE_PREFIX}}-backend-ci
     build:
       context: .
       dockerfile: docker/ci/Dockerfile.backend
+      # 再ビルドでタグが外れた旧イメージを、make ci の片付けがこのラベルで特定して削除する
+      labels:
+        guardsmith.ci.project: "{{CI_IMAGE_PREFIX}}"
     # gen: ソースは bind mount(イメージ再ビルド無しで最新ソースを検査する)
     volumes:
       - ./{{BE_DIR}}:/app
@@ -15,9 +23,12 @@ services:
     command: ["bash", "-lc", "{{BE_LINT}} && {{BE_TEST}}"]
 
   frontend-ci:
+    image: {{CI_IMAGE_PREFIX}}-frontend-ci
     build:
       context: .
       dockerfile: docker/ci/Dockerfile.frontend
+      labels:
+        guardsmith.ci.project: "{{CI_IMAGE_PREFIX}}"
     volumes:
       - ./{{FE_DIR}}:/app
       # gen: ホスト側 node_modules を持ち込まない(コンテナ内 install を優先する匿名ボリューム)

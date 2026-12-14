@@ -13,6 +13,15 @@ const policyDoc = parsePolicy(
 if (!policyDoc.ok) throw new Error(policyDoc.errors.join("; "));
 const policy: PolicyDocument = policyDoc.policy;
 
+/** 配布マスターのローカル CI 構成({{CI_IMAGE_PREFIX}} を具体化した PJ 相当) */
+const renderStandard = (file: string): string =>
+  readFileSync(resolve(REPO_ROOT, "standards", file), "utf8").replaceAll(
+    "{{CI_IMAGE_PREFIX}}",
+    "acme",
+  );
+const STANDARD_COMPOSE = renderStandard("docker-compose.ci.yml");
+const STANDARD_MAKEFILE = renderStandard("Makefile");
+
 const GOOD_CLAUDE_MD = `# CLAUDE.md — sample
 ## 技術スタック
 React / FastAPI
@@ -81,6 +90,10 @@ function buildGood(root: string) {
     ".github/workflows/deploy.yml",
     "name: Deploy\non:\n  push:\n    branches: [main]\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo deploy placeholder\n",
   );
+  // ローカル CI 構成は配布マスターそのもの(ci/fixed-image-names / ci/cleanup-after-run の正例。
+  // baseline とテンプレートの同期もここで保証する)
+  write(root, "docker-compose.ci.yml", STANDARD_COMPOSE);
+  write(root, "Makefile", STANDARD_MAKEFILE);
 }
 
 function buildBad(root: string) {
@@ -111,6 +124,13 @@ function buildBad(root: string) {
     root,
     ".github/workflows/test.yml",
     "name: Test\non:\n  pull_request:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: pnpm test\n",
+  );
+  // v0.8.1 以前の雛形相当: image: 無指定 + 終了時の片付け無し(ci/fixed-image-names / ci/cleanup-after-run)
+  write(root, "docker-compose.ci.yml", STANDARD_COMPOSE.replace(/^ {4}image:.*\r?\n/gm, ""));
+  write(
+    root,
+    "Makefile",
+    'COMPOSE = docker compose -f docker-compose.ci.yml\nci:\n\tbash docker/ci/run-ci.sh "backend-ci=$(COMPOSE) run --rm --build backend-ci"\n',
   );
   // GuardSmith ランタイム成果物の除外行が両方無い(hygiene/guardsmith-artifacts-ignored)
   write(root, ".gitignore", "node_modules/\ndist/\n");
@@ -373,6 +393,79 @@ describe("knowledge-graph / security-audit ルール", () => {
       const result = await runLint(policy, root);
       expect(of(result, "knowledge-graph/plugin-enabled")).toEqual([]);
       expect(of(result, "knowledge-graph/scratch-ignored")).toEqual([]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("ci/fixed-image-names / ci/cleanup-after-run", () => {
+  const of = (r: LintResult, id: string) => r.findings.filter((f) => f.ruleId === id);
+
+  /** compose だけ差し替えた PJ を lint し、ci/fixed-image-names の指摘を返す */
+  async function lintCompose(compose: string) {
+    const root = makeFixtureDir("gs-ci-image");
+    try {
+      buildGood(root);
+      write(root, "docker-compose.ci.yml", compose);
+      return of(await runLint(policy, root), "ci/fixed-image-names");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+
+  it("配布マスターの compose / Makefile は指摘されない", () => {
+    expect(of(good, "ci/fixed-image-names")).toEqual([]);
+    expect(of(good, "ci/cleanup-after-run")).toEqual([]);
+  });
+
+  it("image: が 1 つも無い compose は must と must_not の両方で warn になる", () => {
+    const hits = of(bad, "ci/fixed-image-names");
+    expect(hits).toHaveLength(2);
+    expect(hits.every((f) => f.severity === "warn")).toBe(true);
+  });
+
+  it("片付けの無い Makefile は warn になる", () => {
+    const hits = of(bad, "ci/cleanup-after-run");
+    expect(hits).toHaveLength(1);
+    expect(hits[0].severity).toBe("warn");
+  });
+
+  it.each([
+    ["先頭のサービスだけ image: が無い", /^ {4}image:.*backend.*\r?\n/m, "backend-ci"],
+    ["末尾のサービスだけ image: が無い", /^ {4}image:.*frontend.*\r?\n/m, "frontend-ci"],
+  ])("%s", async (_name, drop, service) => {
+    const compose = STANDARD_COMPOSE.replace(drop, "");
+    const hits = await lintCompose(compose);
+    expect(hits).toHaveLength(1);
+    // 指摘行は image: を欠くサービスの見出し行
+    expect(compose.split(/\r?\n/)[hits[0].line! - 1]).toBe(`  ${service}:`);
+  });
+
+  it("CRLF の compose でも同じ結果になる", async () => {
+    const crlf = STANDARD_COMPOSE.replace(/\r?\n/g, "\r\n");
+    expect(await lintCompose(crlf)).toEqual([]);
+    expect(await lintCompose(crlf.replace(/^ {4}image:.*frontend.*\r\n/m, ""))).toHaveLength(1);
+  });
+
+  it("image: が build: の後にあっても、build を持たないサービス(既製イメージ)でも指摘されない", async () => {
+    const compose =
+      "services:\n  app-ci:\n    build:\n      context: .\n\n    image: acme-app-ci\n  db:\n    image: postgres:16\nvolumes:\n  data:\n";
+    expect(await lintCompose(compose)).toEqual([]);
+  });
+
+  it("Docker CI を持たない PJ(両ファイル無し)は info でスキップされる", async () => {
+    const root = makeFixtureDir("gs-no-docker-ci");
+    try {
+      buildGood(root);
+      rmSync(join(root, "docker-compose.ci.yml"));
+      rmSync(join(root, "Makefile"));
+      const result = await runLint(policy, root);
+      for (const id of ["ci/fixed-image-names", "ci/cleanup-after-run"]) {
+        const hits = of(result, id);
+        expect(hits).toHaveLength(1);
+        expect(hits[0].severity).toBe("info");
+      }
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
