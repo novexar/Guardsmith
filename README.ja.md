@@ -86,16 +86,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: novexar/Guardsmith@v0.8.1
+      - uses: novexar/Guardsmith@v0.9.0
 ```
 
 | input              | 既定値                    | 説明                                                                                                  |
 | ------------------ | ------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `cli-version`      | `0.7.2`                   | 実行する CLI の npm バージョン                                                                        |
+| `cli-version`      | `0.8.0`                   | 実行する CLI の npm バージョン                                                                        |
 | `root` / `policy`  | `.` / `guard.policy.yaml` | 検査対象 / ポリシーファイル                                                                           |
 | `upload-sarif`     | `true`                    | Code Scanning への SARIF アップロード(GHAS の無い private では `"false"`。SARIF は artifact にも残る) |
 | `pr-comment`       | `true`                    | 失敗時の PR コメント                                                                                  |
 | `guardsmith-token` | `github.token`            | `github:` リモート参照用(private overlay を使う場合のみ PAT)                                          |
+| `release-tag`      | `v0.9.0`                  | `source: release` のときにバンドルを取得するリリースタグ                                              |
 | `source`           | `npm`                     | `release` にすると npm レジストリ不要(GitHub Releases のバンドルを使用。`release-tag` で固定)         |
 
 ## 閉域網・egress 制限環境で使う
@@ -104,7 +105,7 @@ jobs:
 添付しています。必要なのは GitHub への到達と Node.js 20+ のみで、npm レジストリには一切接続しません:
 
 ```bash
-gh release download v0.8.1 --repo novexar/Guardsmith --pattern 'guardsmith-cli-*.tar.gz'
+gh release download v0.9.0 --repo novexar/Guardsmith --pattern 'guardsmith-cli-*.tar.gz'
 tar -xzf guardsmith-cli-*.tar.gz
 node guardsmith-cli/guard.mjs lint
 ```
@@ -120,9 +121,9 @@ node guardsmith-cli/guard.mjs lint
 version: 1
 target: claude-code
 extends:
-  - github:novexar/guardsmith//presets/baseline.yaml@v0.8.1
+  - github:novexar/guardsmith//presets/baseline.yaml@v0.9.0
   # フロントエンドを持つプロジェクトはさらに:
-  # - github:novexar/guardsmith//presets/frontend.yaml@v0.8.1
+  # - github:novexar/guardsmith//presets/frontend.yaml@v0.9.0
 ignore: [] # 全走査から除外する glob(extends 間で連結される)
 rules: [] # 追加・上書き(同じ id の再定義=上書き)
 exemptions: [] # 期限付き例外(reason + approved_by + expires 必須)
@@ -130,12 +131,13 @@ exemptions: [] # 期限付き例外(reason + approved_by + expires 必須)
 
 - **`preset:baseline`** — 全プロジェクト共通の標準: 初期化完了、契約見出し、agent/skill の
   frontmatter、シークレット検査、マスターとの乖離、日付付き model ID の禁止、
-  GitHub Actions にテスト系ワークフローを置かない(CI はローカル Docker)
+  GitHub Actions にテスト系ワークフローを置かない(CI はローカル Docker)、
+  ローカル CI のイメージ名固定と終了時の片付け、security-audit スキルとナレッジグラフの導入
 - **`preset:frontend`** — UI を持つプロジェクト向け: `DESIGN.md` の存在と具体化、
   shadcn/ui 設定、競合 UI ライブラリの混在検知
 - リモート参照は**タグ固定が必須** — 標準が知らないうちに変わることはありません。
-  タグを上げるタイミングは自分で決められます。`guard sync` が新リリースで何が変わるかを示し、
-  `guard bump <tag>` が取り込みます
+  タグを上げるタイミングは自分で決められます。`guard bump <tag> --dry-run` が新リリースで
+  何が変わるかを示し、`guard bump <tag>` が取り込みます
 - 3層モデル(OSS baseline → 組織 private overlay → プロジェクト)の設計は
   [docs/LAYERING.ja.md](docs/LAYERING.ja.md) を参照
 
@@ -144,8 +146,8 @@ exemptions: [] # 期限付き例外(reason + approved_by + expires 必須)
 新しい標準リリースは 2 コマンドで取り込みます:
 
 ```bash
-guard bump v0.8.1 --dry-run   # dry-run。新タグで何が変わり、どこがぶつかるかを表示
-guard bump v0.8.1             # 適用。extends タグも一緒に進める
+guard bump v0.9.0 --dry-run   # dry-run。新タグで何が変わり、どこがぶつかるかを表示
+guard bump v0.9.0             # 適用。extends タグも一緒に進める
 ```
 
 PJ が現在乗っているタグのマスター(`guardsmith.vars.yaml` の `standards`)と新タグのマスターを
@@ -172,7 +174,7 @@ PJ が現在乗っているタグのマスター(`guardsmith.vars.yaml` の `sta
 ```yaml
 # guardsmith.vars.yaml
 version: 1
-standards: v0.8.1 # この PJ が現在乗っているマスタータグ
+standards: v0.9.0 # この PJ が現在乗っているマスタータグ
 vars:
   PROJECT_NAME: "BizCore"
   ORG/REPO: "novexar/bizcore"
@@ -196,7 +198,7 @@ v0.7.0 より前に作った PJ は `guard sync --init-vars` で生成します�
   severity: warn
   check: drift3
   with:
-    source: github:novexar/guardsmith//standards@v0.8.1 # 新マスター(タグ固定は必須)
+    source: github:novexar/guardsmith//standards@v0.9.0 # 新マスター(タグ固定は必須)
     paths: ["CLAUDE.md", "DESIGN.md", "docs/**/*.md", ".claude/agents/**/*.md"]
 ```
 
@@ -291,28 +293,29 @@ v0.7.0 より前に作った PJ は `guard sync --init-vars` で生成します�
 
 ## コマンド一覧
 
-| コマンド                  | 説明                                                                                                                                                                                                                                                         |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `guard new <dir>`         | 標準マスターから新規プロジェクトを展開(`guardsmith.vars.yaml` の雛形も生成)                                                                                                                                                                                  |
-| `guard init`              | カレントに `guard.policy.yaml` を生成                                                                                                                                                                                                                        |
-| `guard lint`              | 検査。`--format sarif\|json`、`--out <file>`、`--no-cache`、`--no-gitignore`、`--root <dir>`                                                                                                                                                                 |
-| `guard sync`              | 標準更新の dry-run。`--write` で適用、`--conflict-markers` で衝突を書き出し、`--init-vars` で `guardsmith.vars.yaml` を生成、`--no-gitignore` で全走査。終了コード `0` / `1` 衝突 / `2` エラー。`drift3` ルールを持たないポリシーでは従来の節単位復元        |
-| `guard bump <tag>`        | 標準リリースを取り込む。`extends` タグの書き換え・マージ・`guardsmith.vars.yaml` と `CLAUDE.md` スタンプの更新。`--dry-run` で計画だけ表示(何も書かない)、`--repo <owner>/<repo>`、`--conflict-markers`。終了コード `0` / `1` 衝突(何も書かない)/ `2` エラー |
-| `guard explain <rule-id>` | ルールの意図を表示                                                                                                                                                                                                                                           |
-| `guard version`           | CLI と標準のバージョンを表示                                                                                                                                                                                                                                 |
+| コマンド                  | 説明                                                                                                                                                                                                                                                                              |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `guard new <dir>`         | 標準マスターから新規プロジェクトを展開(`guardsmith.vars.yaml` の雛形も生成)                                                                                                                                                                                                       |
+| `guard init`              | カレントに `guard.policy.yaml` を生成                                                                                                                                                                                                                                             |
+| `guard lint`              | 検査。`--format sarif\|json`、`--out <file>`、`--no-cache`、`--no-gitignore`、`--root <dir>`                                                                                                                                                                                      |
+| `guard sync`              | 標準更新の dry-run。`--write` で適用、`--conflict-markers` で衝突を書き出し、`--init-vars` で `guardsmith.vars.yaml` を生成、`--no-gitignore` で全走査、`--allow-downgrade`。終了コード `0` / `1` 衝突 / `2` エラー。`drift3` ルールを持たないポリシーでは従来の節単位復元        |
+| `guard bump <tag>`        | 標準リリースを取り込む。`extends` タグの書き換え・マージ・`guardsmith.vars.yaml` と `CLAUDE.md` スタンプの更新。`--dry-run` で計画だけ表示(何も書かない)、`--repo <owner>/<repo>`、`--conflict-markers`、`--allow-downgrade`。終了コード `0` / `1` 衝突(何も書かない)/ `2` エラー |
+| `guard explain <rule-id>` | ルールの意図を表示                                                                                                                                                                                                                                                                |
+| `guard version`           | CLI と標準のバージョンを表示                                                                                                                                                                                                                                                      |
 
 ## 標準のアップグレード
 
 既存プロジェクトはタグ固定のため、何もしなくても壊れません。新しい標準リリースへ追随する
-際は [docs/migration/v0.8.1.ja.md](docs/migration/v0.8.1.ja.md) のチェックリストに従ってください
-——`guard bump v0.8.1 --dry-run` → `guard bump v0.8.1` に加えて、`.gitignore` に 2 行を足します。
+際は [docs/migration/v0.9.0.ja.md](docs/migration/v0.9.0.ja.md) のチェックリストに従ってください
+——`guard bump v0.9.0 --dry-run` → `guard bump v0.9.0` に加えて、`guard bump` が運ばないローカル CI の
+3 ファイル(`docker-compose.ci.yml` / `Makefile` / `docker/ci/run-ci.sh`)を手で直します。
 v0.7.x のままのプロジェクトは、[v0.8.0](docs/migration/v0.8.0.ja.md) の 1 回限りの手作業 4 つ
 (プラグイン設定、`.gitignore` の 2 行、security-audit スキル、初回のナレッジグラフ生成)も必要です。
 それより古い版からの移行は [v0.5.0](docs/migration/v0.5.0.ja.md)・
 [v0.5.1](docs/migration/v0.5.1.ja.md)・[v0.5.2](docs/migration/v0.5.2.ja.md)・
 [v0.6.0](docs/migration/v0.6.0.ja.md)・[v0.7.0](docs/migration/v0.7.0.ja.md)・
 [v0.7.1](docs/migration/v0.7.1.ja.md)・[v0.7.2](docs/migration/v0.7.2.ja.md)・
-[v0.8.0](docs/migration/v0.8.0.ja.md) を先に適用してください。
+[v0.8.0](docs/migration/v0.8.0.ja.md)・[v0.8.1](docs/migration/v0.8.1.ja.md) を先に適用してください。
 各リリースのチェックリストは [docs/migration/](docs/migration/) にあります。
 
 > **CLI のバージョン**: v0.7.0 の baseline は `@guardsmith/cli` **0.6.0 以上**が必要です

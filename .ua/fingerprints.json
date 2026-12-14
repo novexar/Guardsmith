@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "7e207275f19838a947d9fc274238637d6db02c16",
-  "generatedAt": "2026-12-14T22:54:49.619Z",
+  "gitCommitHash": "73c3e3e7ba3c2379a449762d4dff67ed0b4ba369",
+  "generatedAt": "2026-12-14T23:35:42.876Z",
   "files": {
     ".claude/settings.json": {
       "filePath": ".claude/settings.json",
@@ -912,52 +912,52 @@
     },
     "CHANGELOG.ja.md": {
       "filePath": "CHANGELOG.ja.md",
-      "contentHash": "464899135d4c0c323331f512e484b15ee853d4dd4bd65734aaf05da5db3ebcdf",
+      "contentHash": "3535bc0fac0b45d4cc59f3c88e0466d001702530c2348abdd24ce18fddb6c1ac",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 506,
+      "totalLines": 510,
       "hasStructuralAnalysis": false
     },
     "CHANGELOG.md": {
       "filePath": "CHANGELOG.md",
-      "contentHash": "aa9893a18e7918e0685353079eaf69ebf891a3bc4547133a9aea2831274dab11",
+      "contentHash": "73b80b7ea83a5c57e9dae290c375cfc30d4284498412e28eb9f691ba07df07dd",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 580,
+      "totalLines": 585,
       "hasStructuralAnalysis": false
     },
     "CLAUDE.md": {
       "filePath": "CLAUDE.md",
-      "contentHash": "e837b180aef7456ec9ee15920e97135221c90680a21d00a4e96b4ffc5f05cafc",
+      "contentHash": "927988694bb5c212e2f27d5e90927b2682542f78b124ce5b5e75f231ab50d446",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 62,
+      "totalLines": 64,
       "hasStructuralAnalysis": false
     },
     "CONTRIBUTING.ja.md": {
       "filePath": "CONTRIBUTING.ja.md",
-      "contentHash": "d730dbeb1e567ffc003a2f0fe9580025c758b16d554b234c6fb40a107dca2648",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 53,
-      "hasStructuralAnalysis": false
-    },
-    "CONTRIBUTING.md": {
-      "filePath": "CONTRIBUTING.md",
-      "contentHash": "577a5207756487711f3b1cd652827ef8d1ece0ae1a60117161a3a4bd567f4066",
+      "contentHash": "d14200496764bd3a830fa05a46814dc2847f049636cc8377ba6d297703ee1ef4",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
       "totalLines": 56,
+      "hasStructuralAnalysis": false
+    },
+    "CONTRIBUTING.md": {
+      "filePath": "CONTRIBUTING.md",
+      "contentHash": "89a27152705acfe58c88cfe57bbd4633dd1a8f757519d7bc3dd849c9bfd528f9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 59,
       "hasStructuralAnalysis": false
     },
     "Makefile": {
@@ -972,27 +972,27 @@
     },
     "README.ja.md": {
       "filePath": "README.ja.md",
-      "contentHash": "edde0ab60c21c2d81653cdca99071a97c16d476ff0e002d86b1da7fedc213e1f",
+      "contentHash": "e15f63ab20ac6958e17e1444e7b597512837ceb748e99ca4b670c50c6920ecf4",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 346,
+      "totalLines": 349,
       "hasStructuralAnalysis": false
     },
     "README.md": {
       "filePath": "README.md",
-      "contentHash": "d71a4c9b3961c637b2c86d6ffea4460e4c510c57baa905c230126d98bc5709cf",
+      "contentHash": "3a481acbbf6fec94a73b71ffd3b7b4416401ff69f2b03fb59c527c43202b2753",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 358,
+      "totalLines": 362,
       "hasStructuralAnalysis": false
     },
     "SECURITY.ja.md": {
       "filePath": "SECURITY.ja.md",
-      "contentHash": "b25d9b39489a182e6bbf83d9fc96763bdc50723156a7864ba30e8db6dce695c4",
+      "contentHash": "5a9db67f12c27c791caf50375bd0e4e42e230f39cfb75293266beadaa84072b9",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1002,7 +1002,7 @@
     },
     "SECURITY.md": {
       "filePath": "SECURITY.md",
-      "contentHash": "375154b2ecbf642b7eb3ff320d0c8414a7d812bf88ee61f82c236e0aae4b0246",
+      "contentHash": "2460442a64347f5cf21f38c1a25dced927ecb706431f07b3127def6a8a5d3f08",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1012,7 +1012,7 @@
     },
     "action.yml": {
       "filePath": "action.yml",
-      "contentHash": "d2f81a24a2335962dc4516720d885dfcb0eabc113ca479e7d1b726f45eca7700",
+      "contentHash": "98eeb7672542e1073048f99dd56b7059cc5c5118065b187da6fa5cbda5455b3c",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1042,7 +1042,7 @@
     },
     "docs/LAYERING.ja.md": {
       "filePath": "docs/LAYERING.ja.md",
-      "contentHash": "14a7a8bf608de7919cf894afb715990c5ad2c0ae419407f2bfb5e47633197295",
+      "contentHash": "72258fbbbacde41b36ec4edad7118a32889d03617c8a855ccd1506c4549a2d46",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1052,7 +1052,7 @@
     },
     "docs/LAYERING.md": {
       "filePath": "docs/LAYERING.md",
-      "contentHash": "ca05ad83162932fd0226d5b503b4cee4933c70eb23e69d8d4bd57e40fad0b3a3",
+      "contentHash": "6ebbc8fa895b57ca3c2be268ee946e571a337a29986711b491166a572cd99342",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1291,7 +1291,7 @@
     },
     "packages/cli/README.ja.md": {
       "filePath": "packages/cli/README.ja.md",
-      "contentHash": "bcc95de999e672645256b0131fed5ebe3a1e01f760159e02c3159e089d656397",
+      "contentHash": "24aa7a675115fe83f7ce975368ae528c643bd5fad90269864c878aaca0e47605",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1301,7 +1301,7 @@
     },
     "packages/cli/README.md": {
       "filePath": "packages/cli/README.md",
-      "contentHash": "742fca79623160a0887251113a0415b4357e6fb4ec8bdc98bd2d7e428c1fdb07",
+      "contentHash": "fea1b7fc76f1f0266b6ea28b9e63713adf8ffffa4556b85ef3a527e70580feed",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1328,7 +1328,7 @@
     },
     "packages/cli/package.json": {
       "filePath": "packages/cli/package.json",
-      "contentHash": "7b8a852f93364f2ae6da31ddf955788f30d499568af5dcd97aefcc9e6ab5d910",
+      "contentHash": "e994aec6b1ad0e49f2dc3fb697c6b55c3f96c6de81e9a22d496bdd1af386a913",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1358,7 +1358,7 @@
     },
     "packages/core/package.json": {
       "filePath": "packages/core/package.json",
-      "contentHash": "3658b69c66eb84c14af8e45e2da80aea3f66814e930cb639f27751f5240992d8",
+      "contentHash": "36962833369bc5245646dda8ab9f1f3a150d1e5e0cb431aed84ae47244ac99c3",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1779,7 +1779,7 @@
     },
     "packages/core/src/cli.ts": {
       "filePath": "packages/core/src/cli.ts",
-      "contentHash": "98992fbcedb397eababcb1b04eea4f5cd9cd84e4b634a9ba2a86f408baedffec",
+      "contentHash": "f63a96d5140a16e2bd289f6f38279bf036123db13c95314222bdace952e0bfac",
       "functions": [
         {
           "name": "main",
@@ -3450,7 +3450,7 @@
     },
     "packages/core/src/resolver.ts": {
       "filePath": "packages/core/src/resolver.ts",
-      "contentHash": "16772aa4a9fb89d024a0debf525bc3f08c2b666b6a88e89cac2003f43c479125",
+      "contentHash": "3be7f071c3b733a98acfed59914c7433548d1175f44e7fb1f34c4ea03b23b03c",
       "functions": [
         {
           "name": "loadPolicy",
@@ -4413,7 +4413,7 @@
     },
     "packages/core/test/baseline.test.ts": {
       "filePath": "packages/core/test/baseline.test.ts",
-      "contentHash": "8d2099ff6da6324ad494cff3a4e1f2b173e918ab5353edf1ffc274c8f102eedc",
+      "contentHash": "67fe65873955a432f71fbdcd4c444b710a518fe7c01ce127fcc0a7253debcbde",
       "functions": [
         {
           "name": "renderStandard",
@@ -4497,7 +4497,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 543,
+      "totalLines": 618,
       "hasStructuralAnalysis": true
     },
     "packages/core/test/bump.test.ts": {
@@ -5763,7 +5763,7 @@
     },
     "packages/core/test/new.test.ts": {
       "filePath": "packages/core/test/new.test.ts",
-      "contentHash": "e3953fe9b517f6644f0875f5cd1a60ffe066cc11e8b5a43c9008000eb1ca9e35",
+      "contentHash": "ff309bc3a70dbe6f78ae49f14b6a5bd6087cf42d7d5f53f9225fd42128c2321c",
       "functions": [],
       "classes": [],
       "imports": [
@@ -6694,12 +6694,12 @@
     },
     "presets/baseline.yaml": {
       "filePath": "presets/baseline.yaml",
-      "contentHash": "6cd0120d3bce959623f527fecd76c28290188b116a4ff139e0111c9c6144fec4",
+      "contentHash": "a4c294f18a2f5cf55a73116bf7be64831e8647184b3180b2e87c0a3e247c4f72",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 248,
+      "totalLines": 252,
       "hasStructuralAnalysis": false
     },
     "presets/frontend.yaml": {
@@ -6883,12 +6883,12 @@
     },
     "standards/.claude/skills/init-project/SKILL.md": {
       "filePath": "standards/.claude/skills/init-project/SKILL.md",
-      "contentHash": "8b96c033e71e6d0f1abffe7bcf8dc3ed4a39d123d77464734078ea631d359303",
+      "contentHash": "de4ee8ce6b2fd019850f64b010cbb451a85a6440b9412bfed2fb0474394fa87f",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 171,
+      "totalLines": 172,
       "hasStructuralAnalysis": false
     },
     "standards/.claude/skills/new-system/SKILL.md": {
@@ -7251,12 +7251,12 @@
     },
     "standards/CHANGELOG.md": {
       "filePath": "standards/CHANGELOG.md",
-      "contentHash": "b5499620f1c5055d756b551ee3999b7ff81188417001f51e89c3ff87c48b6c4d",
+      "contentHash": "89e16276cdbb12038a1bb5ae56a86da1187b571f998a5c69ab3bb38a9271a6e8",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 65,
+      "totalLines": 71,
       "hasStructuralAnalysis": false
     },
     "standards/CLAUDE.md": {
@@ -7281,22 +7281,22 @@
     },
     "standards/Makefile": {
       "filePath": "standards/Makefile",
-      "contentHash": "7d8bb52ced0b2b12ca10e5f4b49cbb2e8adf0d1090f40748af3dbb5fd53eb6e5",
+      "contentHash": "01c34d75161012b7b426085616f8a089358cafba34cc00e995119d28f0cce381",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 32,
+      "totalLines": 33,
       "hasStructuralAnalysis": false
     },
     "standards/README.md": {
       "filePath": "standards/README.md",
-      "contentHash": "a8aad765957f089bf095f2de4fcf16aaf5b14fcb504a1f750184895ef3814131",
+      "contentHash": "715155916d2f3777549b0c4a5169c178cfbc1423acf7a980995beaec77e5e9b2",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 45,
+      "totalLines": 54,
       "hasStructuralAnalysis": false
     },
     "standards/docker-compose.ci.yml": {
@@ -7361,12 +7361,12 @@
     },
     "standards/docs/CI_CD.md": {
       "filePath": "standards/docs/CI_CD.md",
-      "contentHash": "2cdf6fc67d7c89f274be103041e110db4e85a6b19eeaacc332fea2ce250ce1d3",
+      "contentHash": "18afa796af9906f5444ed77584a6e9139e3cc57eaea048f0e38de49dc60a06a7",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 121,
+      "totalLines": 123,
       "hasStructuralAnalysis": false
     },
     "standards/docs/CODING_STANDARDS.md": {
@@ -7445,6 +7445,26 @@
       "exports": [],
       "totalLines": 21,
       "hasStructuralAnalysis": true
+    },
+    "docs/migration/v0.9.0.ja.md": {
+      "filePath": "docs/migration/v0.9.0.ja.md",
+      "contentHash": "b99318b08ff1ec9ee5147729f0d5fe0491843df19cb0b221c1aab10c2cb07986",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 143,
+      "hasStructuralAnalysis": false
+    },
+    "docs/migration/v0.9.0.md": {
+      "filePath": "docs/migration/v0.9.0.md",
+      "contentHash": "a81cc14c7deaff0b7ee05025939b07d960f09d1f42aefb66c76598a4c210918d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 154,
+      "hasStructuralAnalysis": false
     }
   }
 }

@@ -1,13 +1,20 @@
 # Changelog
 
-## 未リリース
+## v0.9.0
 - **ローカル CI のディスク使用量を抑制**: git worktree ごとに Compose のプロジェクト名が変わり、別タグの
   イメージが残り続ける問題への対策を標準化(`docs/CI_CD.md`「ディスク使用量の抑制」)
   - `docker-compose.ci.yml`: 各サービスに `image: {{CI_IMAGE_PREFIX}}-<service>` と `build.labels` を明示
   - `Makefile` / `docker/ci/run-ci.sh`: 終了時(成功・失敗・中断)に `docker compose down --rmi local --volumes` と、タグが外れた本 PJ の旧 CI イメージの削除を実行(`CI_CLEANUP`)
   - `docs/CI_CD.md` / `docs/SETUP.md`: Docker Engine のビルドキャッシュ上限(builder GC)の設定を追記
-  - **既存 PJ**: この 3 ファイルは `guard bump` の取り込み対象外。`docs/CI_CD.md` の表に沿って手で反映する。
-    未対応は baseline の `ci/fixed-image-names` / `ci/cleanup-after-run`(warn)が検出する
+  - `init-project`: 新プレースホルダ `{{CI_IMAGE_PREFIX}}`(英小文字・数字・ハイフン)を compose と Makefile で同じ値に
+    具体化する手順と、その残置を確認する自己検証項目を追加。マスターの名称を `novexar/guardsmith` に、
+    スタンプの確認文字列を `guard new` が書く形式に訂正
+  - `README.md`: 構成図に DESIGN.md・vars・ローカル CI・settings.json を追加し、「標準更新への追随」を
+    `guard bump` の手順に更新
+  - `docs/CI_CD.md`: 結果 JSON の例のジョブ名を雛形の `backend-ci` に合わせた
+  - **既存 PJ**: この 3 ファイルは `guard bump` の取り込み対象外。`docs/CI_CD.md` の表に沿って手で反映する
+    (手順: GuardSmith リポジトリの `docs/migration/v0.9.0.ja.md`)。未対応は baseline の `ci/fixed-image-names` / `ci/cleanup-after-run`(warn)が検出する
+- policy / vars の例のタグを `@v0.9.0` へ更新
 
 ## v0.8.1
 - `docs/SETUP.md`: Understand-Anything の導入手順を訂正(リポジトリのルートでセッションを開いてフォルダを

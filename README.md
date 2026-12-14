@@ -87,16 +87,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: novexar/Guardsmith@v0.8.1
+      - uses: novexar/Guardsmith@v0.9.0
 ```
 
 | Input              | Default                   | Description                                                                                                         |
 | ------------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `cli-version`      | `0.7.2`                   | npm version of the CLI to run                                                                                       |
+| `cli-version`      | `0.8.0`                   | npm version of the CLI to run                                                                                       |
 | `root` / `policy`  | `.` / `guard.policy.yaml` | Directory / policy file to lint                                                                                     |
 | `upload-sarif`     | `true`                    | Upload SARIF to Code Scanning (set `"false"` on private repos without GHAS; the SARIF is still kept as an artifact) |
 | `pr-comment`       | `true`                    | Post a summary comment when lint fails                                                                              |
 | `guardsmith-token` | `github.token`            | Token for `github:` remote refs (a PAT is only needed for private overlay repos)                                    |
+| `release-tag`      | `v0.9.0`                  | Release tag the bundle is downloaded from when `source` is `release`                                                |
 | `source`           | `npm`                     | Set to `release` to run from the GitHub Releases bundle — no npm registry access required (pin with `release-tag`)  |
 
 ## Air-gapped / restricted networks
@@ -106,7 +107,7 @@ A self-contained bundle (all dependencies included) is attached to every
 Node.js 20+ are required — the npm registry is never contacted:
 
 ```bash
-gh release download v0.8.1 --repo novexar/Guardsmith --pattern 'guardsmith-cli-*.tar.gz'
+gh release download v0.9.0 --repo novexar/Guardsmith --pattern 'guardsmith-cli-*.tar.gz'
 tar -xzf guardsmith-cli-*.tar.gz
 node guardsmith-cli/guard.mjs lint
 ```
@@ -122,9 +123,9 @@ A project policy is a few lines of YAML with pinned remote references:
 version: 1
 target: claude-code
 extends:
-  - github:novexar/guardsmith//presets/baseline.yaml@v0.8.1
+  - github:novexar/guardsmith//presets/baseline.yaml@v0.9.0
   # Projects with a frontend also add:
-  # - github:novexar/guardsmith//presets/frontend.yaml@v0.8.1
+  # - github:novexar/guardsmith//presets/frontend.yaml@v0.9.0
 ignore: [] # globs excluded from every scan (concatenated across extends layers)
 rules: [] # add or override rules (redefining an id overrides it)
 exemptions: [] # time-boxed waivers: reason + approved_by + expires required
@@ -132,12 +133,14 @@ exemptions: [] # time-boxed waivers: reason + approved_by + expires required
 
 - **`preset:baseline`** — standards for every generated project: initialization completeness,
   contract headings, agent/skill frontmatter, secret scanning, drift against the master,
-  no dated model IDs, no test workflows on GitHub Actions (CI runs locally in Docker)
+  no dated model IDs, no test workflows on GitHub Actions (CI runs locally in Docker),
+  fixed image names and end-of-run cleanup for that local CI, the security-audit skill and
+  the knowledge graph being in place
 - **`preset:frontend`** — for projects with a UI: `DESIGN.md` present and concretized,
   shadcn/ui configuration, no competing UI libraries
 - Remote refs **must pin a tag** — your standards never change underneath you.
-  Bump the tag on your schedule: `guard sync` shows what a new release would change, and
-  `guard bump <tag>` takes it in
+  Bump the tag on your schedule: `guard bump <tag> --dry-run` shows what a new release
+  would change, and `guard bump <tag>` takes it in
 - The 3-layer model (OSS baseline → private org overlay → project) is described in
   [docs/LAYERING.md](docs/LAYERING.md)
 
@@ -146,8 +149,8 @@ exemptions: [] # time-boxed waivers: reason + approved_by + expires required
 A new standards release is taken in with two commands:
 
 ```bash
-guard bump v0.8.1 --dry-run   # dry-run: what the new tag would change, and where it collides
-guard bump v0.8.1             # apply it, and move the extends tags along with it
+guard bump v0.9.0 --dry-run   # dry-run: what the new tag would change, and where it collides
+guard bump v0.9.0             # apply it, and move the extends tags along with it
 ```
 
 The master at the tag the project currently sits on (`standards` in
@@ -175,7 +178,7 @@ dictionary lives at the project root and is **committed**:
 ```yaml
 # guardsmith.vars.yaml
 version: 1
-standards: v0.8.1 # the master tag this project currently sits on
+standards: v0.9.0 # the master tag this project currently sits on
 vars:
   PROJECT_NAME: "BizCore"
   ORG/REPO: "novexar/bizcore"
@@ -201,7 +204,7 @@ without anyone running `sync`:
   severity: warn
   check: drift3
   with:
-    source: github:novexar/guardsmith//standards@v0.8.1 # new master (tag pinning is mandatory)
+    source: github:novexar/guardsmith//standards@v0.9.0 # new master (tag pinning is mandatory)
     paths: ["CLAUDE.md", "DESIGN.md", "docs/**/*.md", ".claude/agents/**/*.md"]
 ```
 
@@ -301,29 +304,30 @@ audit keeps working on projects that keep `.claude/settings.json` local. Use
 
 ## Commands
 
-| Command                   | Description                                                                                                                                                                                                                                                                   |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `guard new <dir>`         | Scaffold a new project from the standards master (writes a `guardsmith.vars.yaml` skeleton)                                                                                                                                                                                   |
-| `guard init`              | Generate `guard.policy.yaml` in the current directory                                                                                                                                                                                                                         |
-| `guard lint`              | Verify. `--format sarif\|json`, `--out <file>`, `--no-cache`, `--no-gitignore`, `--root <dir>`                                                                                                                                                                                |
-| `guard sync`              | Dry-run of the standards update; `--write` applies it, `--conflict-markers` writes conflicts out, `--init-vars` generates `guardsmith.vars.yaml`, `--no-gitignore`. Exit `0` / `1` conflicts / `2` error. Section-level repair for policies with no `drift3` rule             |
-| `guard bump <tag>`        | Take a standards release in: rewrite the `extends` tags, merge, update `guardsmith.vars.yaml` and the `CLAUDE.md` stamp. `--dry-run` shows the plan and writes nothing, `--repo <owner>/<repo>`, `--conflict-markers`. Exit `0` / `1` conflicts (nothing written) / `2` error |
-| `guard explain <rule-id>` | Explain a rule                                                                                                                                                                                                                                                                |
-| `guard version`           | Show CLI and standards versions                                                                                                                                                                                                                                               |
+| Command                   | Description                                                                                                                                                                                                                                                                                        |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `guard new <dir>`         | Scaffold a new project from the standards master (writes a `guardsmith.vars.yaml` skeleton)                                                                                                                                                                                                        |
+| `guard init`              | Generate `guard.policy.yaml` in the current directory                                                                                                                                                                                                                                              |
+| `guard lint`              | Verify. `--format sarif\|json`, `--out <file>`, `--no-cache`, `--no-gitignore`, `--root <dir>`                                                                                                                                                                                                     |
+| `guard sync`              | Dry-run of the standards update; `--write` applies it, `--conflict-markers` writes conflicts out, `--init-vars` generates `guardsmith.vars.yaml`, `--no-gitignore`, `--allow-downgrade`. Exit `0` / `1` conflicts / `2` error. Section-level repair for policies with no `drift3` rule             |
+| `guard bump <tag>`        | Take a standards release in: rewrite the `extends` tags, merge, update `guardsmith.vars.yaml` and the `CLAUDE.md` stamp. `--dry-run` shows the plan and writes nothing, `--repo <owner>/<repo>`, `--conflict-markers`, `--allow-downgrade`. Exit `0` / `1` conflicts (nothing written) / `2` error |
+| `guard explain <rule-id>` | Explain a rule                                                                                                                                                                                                                                                                                     |
+| `guard version`           | Show CLI and standards versions                                                                                                                                                                                                                                                                    |
 
 ## Upgrading standards
 
 Existing projects are tag-pinned and keep working untouched. When you are ready to adopt a
 new standards release, follow the step-by-step checklist in
-[docs/migration/v0.8.1.md](docs/migration/v0.8.1.md) — `guard bump v0.8.1 --dry-run`, then
-`guard bump v0.8.1`, plus two more `.gitignore` lines. Projects still on v0.7.x also need
-the four one-time manual steps of [v0.8.0](docs/migration/v0.8.0.md) (plugin settings, two
-`.gitignore` lines, the security-audit skill, the first knowledge graph).
+[docs/migration/v0.9.0.md](docs/migration/v0.9.0.md) — `guard bump v0.9.0 --dry-run`, then
+`guard bump v0.9.0`, plus a hand edit of the three local-CI files that `guard bump` does not
+carry (`docker-compose.ci.yml`, `Makefile`, `docker/ci/run-ci.sh`). Projects still on v0.7.x
+also need the four one-time manual steps of [v0.8.0](docs/migration/v0.8.0.md) (plugin
+settings, two `.gitignore` lines, the security-audit skill, the first knowledge graph).
 Coming from an older release? Apply [v0.5.0](docs/migration/v0.5.0.md),
 [v0.5.1](docs/migration/v0.5.1.md), [v0.5.2](docs/migration/v0.5.2.md),
 [v0.6.0](docs/migration/v0.6.0.md), [v0.7.0](docs/migration/v0.7.0.md),
-[v0.7.1](docs/migration/v0.7.1.md), [v0.7.2](docs/migration/v0.7.2.md) and
-[v0.8.0](docs/migration/v0.8.0.md) first; every
+[v0.7.1](docs/migration/v0.7.1.md), [v0.7.2](docs/migration/v0.7.2.md),
+[v0.8.0](docs/migration/v0.8.0.md) and [v0.8.1](docs/migration/v0.8.1.md) first; every
 release's checklist lives in [docs/migration/](docs/migration/).
 
 > **CLI version**: the v0.7.0 baseline needs `@guardsmith/cli` **0.6.0 or newer** (it

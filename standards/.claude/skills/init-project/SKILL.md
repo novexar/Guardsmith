@@ -5,7 +5,7 @@ description: マスターテンプレートからコピーされた本リポジ�
 
 # init-project — プロジェクト初期化ワークフロー
 
-本リポジトリは novexar/claude-standards マスターのコピーである。
+本リポジトリは GuardSmith(novexar/guardsmith)の `standards/` マスターを `guard new` で展開したコピーである。
 **PJ 固有の内容はすべて本スキルの手順で Claude がその場で編集・生成する。**
 
 ## 手順
@@ -42,7 +42,7 @@ description: マスターテンプレートからコピーされた本リポジ�
 
 ```yaml
 version: 1
-standards: v0.8.1 # 展開元のマスタータグ。CLAUDE.md 末尾スタンプと一致させる
+standards: v0.9.0 # 展開元のマスタータグ。CLAUDE.md 末尾スタンプと一致させる
 vars:
   PROJECT_NAME: "BizCore"
   OWNER: "Novexar"
@@ -77,7 +77,7 @@ vars:
       - github:novexar/guardsmith//presets/frontend.yaml@vX.Y.Z # ← FE を持つ PJ のみ追加
     ```
 
-    - リモート参照はタグ固定(`@vX.Y.Z`)必須。実例: `github:novexar/guardsmith//presets/frontend.yaml@v0.8.1`
+    - リモート参照はタグ固定(`@vX.Y.Z`)必須。実例: `github:novexar/guardsmith//presets/frontend.yaml@v0.9.0`
     - ローカル開発(guardsmith リポジトリ内や CLI 同梱プリセット)では `preset:frontend` と書ける。
     - 検査内容: `DESIGN.md` の存在(`frontend/design-md`)/ shadcn 設定 `components.json` の存在
       (`frontend/shadcn-config`)/ 競合 UI ライブラリ不在(`frontend/no-competing-ui-libs`)/
@@ -97,7 +97,8 @@ vars:
 
 - [ ] `grep -rn '{{' CLAUDE.md docs/ .claude/` がヒット 0 件(プレースホルダ残置なし。※ .claude/templates/ は除外可)
 - [ ] `grep -rn 'gen:' CLAUDE.md docs/ .claude/agents/` がヒット 0 件(生成指示コメント削除済み)
-- [ ] CLAUDE.md の未初期化警告ブロックが削除され、末尾に `standards: novexar/claude-standards v` コメントが残っている
+- [ ] `grep -n '{{' Makefile docker-compose.ci.yml` がヒット 0 件(`{{CI_IMAGE_PREFIX}}` を含む。compose と Makefile で同じ値になっている)
+- [ ] CLAUDE.md の未初期化警告ブロックが削除され、末尾に `<!-- standards: novexar/guardsmith vX.Y.Z -->` コメントが残っている
 - [ ] CLAUDE.md に契約見出し「技術スタック」「よく使うコマンド」「ブランチ戦略」「PJ固有ルール」が全て存在する
 - [ ] 「よく使うコマンド」表のコマンドを実際に実行し、全てエラーなく動作する(scaffold 済みの場合)
 - [ ] `make ci` が全ジョブ成功で完走し、`.guardsmith/ci-results/latest.json` が生成される(scaffold 済みの場合)
@@ -122,8 +123,8 @@ vars:
 適用するため、**PJ 固有の記述は上書きされない**。
 
 ```
-guard bump v0.8.1 --dry-run   # dry-run。新タグでの差分と衝突予測を表示する(何も書かない)
-guard bump v0.8.1             # 取り込み。policy の extends タグと vars の standards も更新する
+guard bump v0.9.0 --dry-run   # dry-run。新タグでの差分と衝突予測を表示する(何も書かない)
+guard bump v0.9.0             # 取り込み。policy の extends タグと vars の standards も更新する
 ```
 
 `--write` なしの `guard sync` も dry-run だが、基準は policy が **現在** 固定しているタグなので、

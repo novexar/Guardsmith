@@ -21,8 +21,8 @@
       "GitHub Actions"
     ],
     "description": "AI支援開発のためのガバナンス linter と標準配布ツールキット。AIコーディング標準(CLAUDE.md / agents / skills)を各リポジトリへ配布し、YAML policy に基づいて遵守状況を機械検証する。",
-    "analyzedAt": "2026-12-14T22:54:49.442Z",
-    "gitCommitHash": "7e207275f19838a947d9fc274238637d6db02c16"
+    "analyzedAt": "2026-12-14T23:35:42.826Z",
+    "gitCommitHash": "73c3e3e7ba3c2379a449762d4dff67ed0b4ba369"
   },
   "nodes": [
     {
@@ -4573,93 +4573,6 @@
       "complexity": "simple"
     },
     {
-      "id": "document:CLAUDE.md",
-      "type": "document",
-      "name": "CLAUDE.md",
-      "filePath": "CLAUDE.md",
-      "summary": "GuardSmith リポジトリ自身の AI 開発向けプロジェクト指示書。概要、技術スタック、よく使うコマンド、ブランチ戦略、PJ 固有ルール(standards/ は配布マスター、タグ固定必須、期限付き exemptions など)を定め、docs/LAYERING.md を @import する。",
-      "tags": [
-        "documentation",
-        "ai-instructions",
-        "governance",
-        "development"
-      ],
-      "complexity": "simple",
-      "languageNotes": "末尾の `@docs/LAYERING.md` は Claude Code の import 記法で、起動時に参照先ファイル全体がコンテキストへ読み込まれる。"
-    },
-    {
-      "id": "document:CONTRIBUTING.ja.md",
-      "type": "document",
-      "name": "CONTRIBUTING.ja.md",
-      "filePath": "CONTRIBUTING.ja.md",
-      "summary": "コントリビューションガイド(日本語版)。開発環境、変更の流れ、ハイブリッド CI(メンテナは make ci によるローカル Docker CI、fork からの PR のみ GitHub Actions)、ルール追加・変更時の注意を説明する。",
-      "tags": [
-        "documentation",
-        "development",
-        "contributing",
-        "ci-cd"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "document:CONTRIBUTING.md",
-      "type": "document",
-      "name": "CONTRIBUTING.md",
-      "filePath": "CONTRIBUTING.md",
-      "summary": "コントリビューションガイド(英語版)。開発環境と pnpm コマンド、PR までの流れ、ローカル Docker CI と外部 PR 用 GitHub Actions を組み合わせたハイブリッド CI、baseline.yaml と standards/ テンプレートの同期ルールを説明する。",
-      "tags": [
-        "documentation",
-        "development",
-        "contributing",
-        "ci-cd"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "document:README.ja.md",
-      "type": "document",
-      "name": "README.ja.md",
-      "filePath": "README.ja.md",
-      "summary": "GuardSmith の README(日本語版)。導入の動機、クイックスタート(新規/既存プロジェクト、CI Action)、閉域網での利用、ポリシーと preset、guard bump による標準更新の三方向マージ、guardsmith.vars.yaml、drift3、import budget、走査対象、コマンド一覧を解説する。",
-      "tags": [
-        "documentation",
-        "entry-point",
-        "overview",
-        "getting-started"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "document:README.md",
-      "type": "document",
-      "name": "README.md",
-      "filePath": "README.md",
-      "summary": "GuardSmith の README(英語版)。AI 開発標準を配布し機械検証するという位置づけ、クイックスタート、GitHub Action の入力、ポリシーの書き方、三方向マージによる標準更新、import-budget と drift3 チェック、.gitignore と各チェックの関係、CLI コマンド一覧を解説する。",
-      "tags": [
-        "documentation",
-        "entry-point",
-        "overview",
-        "getting-started"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "config:action.yml",
-      "type": "config",
-      "name": "action.yml",
-      "filePath": "action.yml",
-      "summary": "GuardSmith Lint の composite GitHub Action 定義。guard CLI を npm または GitHub Releases のバンドルからワークスペース外へ導入し、guard lint を実行して SARIF のアップロード、PR へのサマリコメント、lint 失敗時のジョブ失敗までを行う。",
-      "tags": [
-        "ci-cd",
-        "github-action",
-        "configuration",
-        "security",
-        "sarif"
-      ],
-      "complexity": "moderate",
-      "languageNotes": "composite action。入力値は env 経由でスクリプトへ渡し、CLI とレポートを RUNNER_TEMP 配下に置くことで、検査対象のチェックアウトが実行コードや出力先を左右できないようにしている。"
-    },
-    {
       "id": "config:guard.policy.yaml",
       "type": "config",
       "name": "guard.policy.yaml",
@@ -4978,50 +4891,6 @@
       "complexity": "moderate"
     },
     {
-      "id": "document:packages/cli/README.ja.md",
-      "type": "document",
-      "name": "README.ja.md",
-      "filePath": "packages/cli/README.ja.md",
-      "summary": "@guardsmith/cli(guard コマンド)の日本語版 README。インストール、new / init / lint / sync / bump / explain のクイックスタートと主要フラグ、3-way マージや走査範囲の挙動、ポリシーの要点、CI での強制方法をまとめる。",
-      "tags": [
-        "documentation",
-        "entry-point",
-        "cli",
-        "日本語版",
-        "使い方"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "document:packages/cli/README.md",
-      "type": "document",
-      "name": "README.md",
-      "filePath": "packages/cli/README.md",
-      "summary": "@guardsmith/cli(guard コマンド)の英語版 README。インストール、各サブコマンドのクイックスタートとフラグ一覧、sync / bump の 3-way マージと終了コード、.gitignore を尊重する走査範囲、import-budget、ポリシー記法、GitHub Action による CI 強制を説明する。",
-      "tags": [
-        "documentation",
-        "entry-point",
-        "cli",
-        "使い方",
-        "npm-package"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "config:packages/cli/package.json",
-      "type": "config",
-      "name": "package.json",
-      "filePath": "packages/cli/package.json",
-      "summary": "@guardsmith/cli パッケージのマニフェスト。guard バイナリ(bin/guard.js)を公開し、実体である @guardsmith/core に workspace 依存する薄いラッパーとして定義する。",
-      "tags": [
-        "configuration",
-        "npm-package",
-        "cli",
-        "build-system"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "document:packages/core/README.ja.md",
       "type": "document",
       "name": "README.ja.md",
@@ -5050,20 +4919,6 @@
         "npm-package"
       ],
       "complexity": "moderate"
-    },
-    {
-      "id": "config:packages/core/package.json",
-      "type": "config",
-      "name": "package.json",
-      "filePath": "packages/core/package.json",
-      "summary": "@guardsmith/core パッケージのマニフェスト。dist の index / cli を exports で公開し、tsc ビルドと prepack 時のアセット(presets / standards)コピー、zod・yaml・tar・node-diff3 などの依存を定義する。",
-      "tags": [
-        "configuration",
-        "npm-package",
-        "build-system",
-        "dependencies"
-      ],
-      "complexity": "simple"
     },
     {
       "id": "config:packages/core/tsconfig.build.json",
@@ -5286,20 +5141,6 @@
       "complexity": "moderate"
     },
     {
-      "id": "document:standards/README.md",
-      "type": "document",
-      "name": "README.md",
-      "filePath": "standards/README.md",
-      "summary": "`guard new` で展開された標準雛形リポジトリ向けの README。init-project による初期化手順、ディレクトリ構成、標準更新への追随方法、雛形編集時の設計原則(gen: コメント方式・契約見出し)を説明する。",
-      "tags": [
-        "documentation",
-        "entry-point",
-        "テンプレート",
-        "onboarding"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "service:standards/docker/ci/Dockerfile.backend",
       "type": "service",
       "name": "Dockerfile.backend",
@@ -5483,35 +5324,6 @@
         "build-system"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "document:docs/LAYERING.ja.md",
-      "type": "document",
-      "name": "LAYERING.ja.md",
-      "filePath": "docs/LAYERING.ja.md",
-      "summary": "3層 overlay 設計(OSS baseline → private overlay → 各PJの guard.policy.yaml)の日本語版解説。extends のマージ規則、テンプレートの継承、運用フロー、リモート取得仕様を説明する。",
-      "tags": [
-        "documentation",
-        "設計",
-        "overlay",
-        "extends",
-        "日本語版"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "document:docs/LAYERING.md",
-      "type": "document",
-      "name": "LAYERING.md",
-      "filePath": "docs/LAYERING.md",
-      "summary": "3層 overlay 設計の英語版解説。id キーでのルールマージ、exemptions と ignore の連結、タグ固定必須のリモート参照、guard bump による運用フロー、tarball 取得のセキュリティ仕様を扱う。",
-      "tags": [
-        "documentation",
-        "architecture",
-        "overlay",
-        "extends"
-      ],
-      "complexity": "moderate"
     },
     {
       "id": "file:eslint.config.js",
@@ -6002,36 +5814,6 @@
       "complexity": "simple"
     },
     {
-      "id": "document:SECURITY.ja.md",
-      "type": "document",
-      "name": "SECURITY.ja.md",
-      "filePath": "SECURITY.ja.md",
-      "summary": "セキュリティポリシーの日本語版。サポート対象バージョン(0.7.x)と GitHub の Private vulnerability reporting による非公開の報告手順(7 日以内の一次回答目標)を示す。スコープ補足として、リモート tarball 展開のパストラバーサル・リンク対策、import-budget が走査ルート外を読まないこと、.gitignore 追従による secret-scan の対象範囲とベストエフォートである旨を説明する。",
-      "tags": [
-        "documentation",
-        "security",
-        "脆弱性報告",
-        "サポートポリシー",
-        "日本語版"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "document:SECURITY.md",
-      "type": "document",
-      "name": "SECURITY.md",
-      "filePath": "SECURITY.md",
-      "summary": "セキュリティポリシーの英語版(正本)。サポート対象バージョン(0.7.x)と、公開 Issue ではなく GitHub の Private vulnerability reporting で報告する手順(7 日以内の一次回答目標)を定める。スコープ補足として、github: 参照の tarball 展開におけるパストラバーサル・リンク対策と //path のキャッシュルート封じ込め、import-budget のルート封じ込め(realpath 検証)、.gitignore 追従で secret-scan がコミットされうるファイルに限定されること、secret-scan が専用ツールの代替ではないことを記す。",
-      "tags": [
-        "documentation",
-        "security",
-        "脆弱性報告",
-        "サポートポリシー",
-        "path-traversal"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "file:packages/core/test/baseline.test.ts",
       "type": "file",
       "name": "baseline.test.ts",
@@ -6082,34 +5864,6 @@
       "complexity": "moderate"
     },
     {
-      "id": "document:CHANGELOG.ja.md",
-      "type": "document",
-      "name": "CHANGELOG.ja.md",
-      "filePath": "CHANGELOG.ja.md",
-      "summary": "GuardSmith の変更履歴(日本語版)。v0.1.0 から v0.8.1 までの各リリースの追加・変更・修正・破壊的変更・セキュリティ修正・移行手順を記録する。未リリース分として、ローカル CI が worktree ごとに Docker イメージを溜め込まないようにする標準の変更(compose 雛形の image 明示、make ci 終了時の片付け、baseline の warn ルール 2 件追加)を記載する。",
-      "tags": [
-        "documentation",
-        "changelog",
-        "release-notes",
-        "security"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "document:CHANGELOG.md",
-      "type": "document",
-      "name": "CHANGELOG.md",
-      "filePath": "CHANGELOG.md",
-      "summary": "GuardSmith の変更履歴(英語版)。v0.1.0 から v0.8.1 までの各リリースの Added / Changed / Fixed / Breaking / Security と移行ガイドへのリンクをまとめる。Unreleased には、ローカル CI の Docker イメージ蓄積を防ぐ標準の変更(CI compose 雛形での image 名固定、make ci 終了時のクリーンアップ、baseline の ci/fixed-image-names・ci/cleanup-after-run ルール追加)を記載する。",
-      "tags": [
-        "documentation",
-        "changelog",
-        "release-notes",
-        "security"
-      ],
-      "complexity": "complex"
-    },
-    {
       "id": "pipeline:Makefile",
       "type": "pipeline",
       "name": "Makefile",
@@ -6123,52 +5877,6 @@
       ],
       "complexity": "simple",
       "languageNotes": "イメージ名を固定し、片付けコマンドを環境変数 CI_CLEANUP で run-ci.sh に渡すことで、成功・失敗・中断のいずれでも worktree をまたいだイメージの蓄積を防ぐ。"
-    },
-    {
-      "id": "config:presets/baseline.yaml",
-      "type": "config",
-      "name": "baseline.yaml",
-      "filePath": "presets/baseline.yaml",
-      "summary": "claude-standards の規約を機械判定化した Layer 1(OSS)の基準ルールセット。標準構成・CLAUDE.md の初期化と契約見出し・agents/skills の frontmatter・standards との drift(2-way/3-way)・ローカル CI のイメージ名固定と後片付け・secret-scan や危険な permission・ナレッジグラフ・.gitignore ハイジーンを error/warn で検査する。",
-      "tags": [
-        "configuration",
-        "policy",
-        "lint-rules",
-        "governance",
-        "ci-cd"
-      ],
-      "complexity": "complex",
-      "languageNotes": "drift 系ルールの source は github:novexar/guardsmith//standards@v0.8.1 のタグ固定参照。ci/fixed-image-names は先読みを使った複数行正規表現で、build: を持ち image: を持たない compose サービスを検出する。"
-    },
-    {
-      "id": "document:standards/CHANGELOG.md",
-      "type": "document",
-      "name": "CHANGELOG.md",
-      "filePath": "standards/CHANGELOG.md",
-      "summary": "配布標準(standards)の変更履歴。v0.1.0 から v0.8.1 までの各版に加え、未リリース分としてローカル CI のディスク使用量抑制(イメージ名の固定、実行後の片付け、ビルドキャッシュ上限)と既存 PJ への手動反映手順を記録する。",
-      "tags": [
-        "documentation",
-        "changelog",
-        "release",
-        "開発標準"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "pipeline:standards/Makefile",
-      "type": "pipeline",
-      "name": "Makefile",
-      "filePath": "standards/Makefile",
-      "summary": "ローカル CI 実行用の Makefile 雛形。`ci` / `ci-backend` / `ci-frontend` ターゲットが docker compose のジョブを run-ci.sh 経由で実行して結果 JSON を出力させ、終了時には `CI_CLEANUP`(compose down --rmi local とラベル限定の image prune)で CI イメージ・ボリュームを片付ける。",
-      "tags": [
-        "ci-cd",
-        "build-system",
-        "docker",
-        "cleanup",
-        "テンプレート"
-      ],
-      "complexity": "simple",
-      "languageNotes": "片付けコマンドを環境変数 `CI_CLEANUP` として run-ci.sh に渡すことで、成功・失敗・中断のいずれでも同じ後始末が走る。`{{CI_IMAGE_PREFIX}}` は init-project で置換されるプレースホルダ。"
     },
     {
       "id": "service:standards/docker-compose.ci.yml",
@@ -6221,22 +5929,6 @@
       "complexity": "simple"
     },
     {
-      "id": "document:standards/docs/CI_CD.md",
-      "type": "document",
-      "name": "CI_CD.md",
-      "filePath": "standards/docs/CI_CD.md",
-      "summary": "配布用の CI/CD 運用方針テンプレート。日常の CI はローカル Docker(make ci)で実行し GitHub Actions は main への deploy のみに使う方針、ブランチ保護、worktree 並行作業時のディスク使用量抑制(イメージ名固定・終了時の片付け・ビルドキャッシュ上限)、CI 結果 JSON のスキーマを定める。",
-      "tags": [
-        "documentation",
-        "ci-cd",
-        "docker",
-        "配布テンプレート",
-        "ディスク使用量抑制"
-      ],
-      "complexity": "moderate",
-      "languageNotes": "{{PROJECT_NAME}} などのプレースホルダと gen: コメントは init-project が置換・削除する配布マスターの意図的な記法。"
-    },
-    {
       "id": "document:standards/docs/SETUP.md",
       "type": "document",
       "name": "SETUP.md",
@@ -6287,11 +5979,306 @@
       "complexity": "simple"
     },
     {
+      "id": "document:CHANGELOG.ja.md",
+      "type": "document",
+      "name": "CHANGELOG.ja.md",
+      "filePath": "CHANGELOG.ja.md",
+      "summary": "GuardSmith の変更履歴(日本語版)。v0.1.0 から v0.9.0 までの各リリースの追加・変更・修正・破壊的変更・セキュリティ修正・移行手順を記録する。最新の v0.9.0 では、ローカル CI が worktree ごとに Docker イメージを溜め込まないようにする標準の変更(compose 雛形の image 明示、make ci 終了時の片付け)と、baseline の warn ルール 2 件(ci/fixed-image-names・ci/cleanup-after-run)の追加を記載する。",
+      "tags": [
+        "documentation",
+        "changelog",
+        "release-notes",
+        "security"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "type": "document",
+      "name": "CHANGELOG.md",
+      "filePath": "CHANGELOG.md",
+      "summary": "GuardSmith の変更履歴(英語版)。v0.1.0 から v0.9.0 までの各リリースの Added / Changed / Fixed / Breaking / Security と移行ガイドへのリンクをまとめる。最新の v0.9.0 では、ローカル CI の Docker イメージ蓄積を防ぐ標準の変更(CI compose 雛形での image 名固定、make ci 終了時のクリーンアップ、run-ci.sh の CI_CLEANUP 実行)と baseline の ci/fixed-image-names・ci/cleanup-after-run ルール追加を記載し、CLI 本体は変更なし(core / cli 0.8.0)とする。",
+      "tags": [
+        "documentation",
+        "changelog",
+        "release-notes",
+        "security"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:SECURITY.ja.md",
+      "type": "document",
+      "name": "SECURITY.ja.md",
+      "filePath": "SECURITY.ja.md",
+      "summary": "セキュリティポリシーの日本語版。サポート対象バージョン(0.8.x)と GitHub の Private vulnerability reporting による非公開の報告手順(7 日以内の一次回答目標)を示す。スコープ補足として、リモート tarball 展開のパストラバーサル・リンク対策、import-budget が走査ルート外を読まないこと、.gitignore 追従による secret-scan の対象範囲とベストエフォートである旨を説明する。",
+      "tags": [
+        "documentation",
+        "security",
+        "脆弱性報告",
+        "サポートポリシー",
+        "日本語版"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:SECURITY.md",
+      "type": "document",
+      "name": "SECURITY.md",
+      "filePath": "SECURITY.md",
+      "summary": "セキュリティポリシーの英語版(正本)。サポート対象バージョン(0.8.x)と、公開 Issue ではなく GitHub の Private vulnerability reporting で報告する手順(7 日以内の一次回答目標)を定める。スコープ補足として、github: 参照の tarball 展開におけるパストラバーサル・リンク対策と //path のキャッシュルート封じ込め、import-budget のルート封じ込め(realpath 検証)、.gitignore 追従で secret-scan がコミットされうるファイルに限定されること、secret-scan が専用ツールの代替ではないことを記す。",
+      "tags": [
+        "documentation",
+        "security",
+        "脆弱性報告",
+        "サポートポリシー",
+        "path-traversal"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:action.yml",
+      "type": "config",
+      "name": "action.yml",
+      "filePath": "action.yml",
+      "summary": "GuardSmith Lint の composite GitHub Action 定義。guard CLI を npm(既定 0.8.0)または GitHub Releases のバンドル(既定 v0.9.0)からワークスペース外へ導入し、guard lint を実行して SARIF のアップロード、PR へのサマリコメント、lint 失敗時のジョブ失敗までを行う。",
+      "tags": [
+        "ci-cd",
+        "github-action",
+        "configuration",
+        "security",
+        "sarif"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "composite action。入力値は env 経由でスクリプトへ渡し、CLI とレポートを RUNNER_TEMP 配下に置くことで、検査対象のチェックアウトが実行コードや出力先を左右できないようにしている。"
+    },
+    {
+      "id": "config:packages/cli/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "packages/cli/package.json",
+      "summary": "@guardsmith/cli パッケージ(version 0.8.0)のマニフェスト。guard バイナリ(bin/guard.js)を公開し、実体である @guardsmith/core に workspace 依存する薄いラッパーとして定義する。Node.js 20 以上を要求する。",
+      "tags": [
+        "configuration",
+        "npm-package",
+        "cli",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:packages/core/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "packages/core/package.json",
+      "summary": "@guardsmith/core パッケージ(バージョン 0.8.0)のマニフェスト。dist の index / cli を exports で公開し、tsc ビルドと prepack 時のアセット(presets / standards)コピー、zod・yaml・tar・node-diff3 などの依存を定義する。",
+      "tags": [
+        "configuration",
+        "npm-package",
+        "build-system",
+        "dependencies"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:presets/baseline.yaml",
+      "type": "config",
+      "name": "baseline.yaml",
+      "filePath": "presets/baseline.yaml",
+      "summary": "claude-standards の規約を機械判定化した Layer 1(OSS)の基準ルールセット。標準構成・CLAUDE.md の初期化と契約見出し・常駐量上限・agents/skills の frontmatter・standards との drift(2-way/3-way)・ローカル CI のイメージ名固定(ci/fixed-image-names)と実行後の後片付け(ci/cleanup-after-run)・secret-scan や危険な permission・ナレッジグラフ・.gitignore ハイジーンを error/warn で検査する。",
+      "tags": [
+        "configuration",
+        "policy",
+        "lint-rules",
+        "governance",
+        "ci-cd"
+      ],
+      "complexity": "complex",
+      "languageNotes": "drift 系ルール(drift/skills-sync・drift/standards-sync)の source は github:novexar/guardsmith//standards@v0.9.0 のタグ固定参照。ci/fixed-image-names の must_not は先読み 2 本(build: がある/image: が無い)で、build: を持ち image: を持たない compose サービスを行単位・入力長に対して線形に検出する複数行正規表現。"
+    },
+    {
+      "id": "pipeline:standards/Makefile",
+      "type": "pipeline",
+      "name": "Makefile",
+      "filePath": "standards/Makefile",
+      "summary": "ローカル CI 実行用の Makefile 雛形。`ci` / `ci-backend` / `ci-frontend` ターゲットが docker compose のジョブを run-ci.sh 経由で実行して結果 JSON を出力させ、終了時には `CI_CLEANUP`(compose down --rmi local --volumes とラベル限定の image prune)で CI イメージ・ボリュームを片付ける。同じディレクトリの開発用 compose を巻き込まないよう `--remove-orphans` は付けない。",
+      "tags": [
+        "ci-cd",
+        "build-system",
+        "docker",
+        "cleanup",
+        "テンプレート"
+      ],
+      "complexity": "simple",
+      "languageNotes": "片付けコマンドを環境変数 `CI_CLEANUP` として run-ci.sh に渡すことで、成功・失敗・中断のいずれでも同じ後始末が走る。`{{CI_IMAGE_PREFIX}}` は init-project で置換されるプレースホルダ。"
+    },
+    {
+      "id": "document:docs/LAYERING.ja.md",
+      "type": "document",
+      "name": "LAYERING.ja.md",
+      "filePath": "docs/LAYERING.ja.md",
+      "summary": "3層 overlay 設計(OSS baseline → private overlay → 各PJの guard.policy.yaml)の日本語版解説。extends のマージ規則、テンプレートの継承と 3-way マージ、guard bump による運用フロー、タグ固定(例は @v0.9.0)のリモート取得仕様を説明する。",
+      "tags": [
+        "documentation",
+        "設計",
+        "overlay",
+        "extends",
+        "日本語版"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/LAYERING.md",
+      "type": "document",
+      "name": "LAYERING.md",
+      "filePath": "docs/LAYERING.md",
+      "summary": "3層 overlay 設計の英語版解説。id キーでのルールマージ、exemptions と ignore の連結、タグ固定必須のリモート参照(例は @v0.9.0)、guard bump による運用フロー、tarball 取得のキャッシュとセキュリティ仕様を扱う。",
+      "tags": [
+        "documentation",
+        "architecture",
+        "overlay",
+        "extends"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:CLAUDE.md",
+      "type": "document",
+      "name": "CLAUDE.md",
+      "filePath": "CLAUDE.md",
+      "summary": "GuardSmith リポジトリ自身の AI 開発向けプロジェクト指示書。概要、技術スタック(CI はローカル Docker の make ci、GitHub Actions は fork からの PR のみ)、よく使うコマンド、feature/fix → develop → main のブランチ戦略、PJ 固有ルール(standards/ は配布マスター、タグ固定必須、期限付き exemptions、.ua/ ナレッジグラフのコミット、security-audit による確認)を定め、docs/LAYERING.md を @import する。",
+      "tags": [
+        "documentation",
+        "ai-instructions",
+        "governance",
+        "development",
+        "ブランチ戦略"
+      ],
+      "complexity": "simple",
+      "languageNotes": "末尾の `@docs/LAYERING.md` は Claude Code の import 記法で、起動時に参照先ファイル全体がコンテキストへ読み込まれる。"
+    },
+    {
+      "id": "document:CONTRIBUTING.ja.md",
+      "type": "document",
+      "name": "CONTRIBUTING.ja.md",
+      "filePath": "CONTRIBUTING.ja.md",
+      "summary": "コントリビューションガイド(日本語版)。開発環境、develop から feature/fix ブランチを切る変更の流れ、ハイブリッド CI(メンテナは make ci によるローカル Docker CI、fork からの PR のみ GitHub Actions)、固定タグ guardsmith-ci の CI イメージとラベルを絞った終了時 prune、ルール追加・変更時の注意を説明する。",
+      "tags": [
+        "documentation",
+        "development",
+        "contributing",
+        "ci-cd"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CONTRIBUTING.md",
+      "type": "document",
+      "name": "CONTRIBUTING.md",
+      "filePath": "CONTRIBUTING.md",
+      "summary": "コントリビューションガイド(英語版)。開発環境と pnpm コマンド、feature/fix → develop → main の PR フロー、ローカル Docker CI(make ci)と外部 PR 用 GitHub Actions を組み合わせたハイブリッド CI、worktree 間で共有される固定タグ guardsmith-ci イメージとラベル限定の prune、baseline.yaml と standards/ テンプレートの同期ルールを説明する。",
+      "tags": [
+        "documentation",
+        "development",
+        "contributing",
+        "ci-cd"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.ja.md",
+      "type": "document",
+      "name": "README.ja.md",
+      "filePath": "README.ja.md",
+      "summary": "GuardSmith の README(日本語版)。導入の動機、クイックスタート(新規/既存プロジェクト、CI Action と release-tag などの入力)、閉域網での利用、ポリシーと preset(baseline はローカル CI の固定イメージ名と終了時クリーンアップも検査)、guard bump <tag> --dry-run で事前確認する三方向マージの標準更新、guardsmith.vars.yaml、drift3、import budget、走査対象、--allow-downgrade を含むコマンド一覧、v0.9.0 への移行手順を解説する。",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "getting-started"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "GuardSmith の README(英語版)。AI 開発標準を配布し機械検証するという位置づけ、クイックスタート、GitHub Action の入力(release-tag を含む)、ポリシーの書き方と preset、guard bump <tag> --dry-run で計画を確認してから取り込む三方向マージの標準更新、import-budget と drift3 チェック、.gitignore と各チェックの関係、--allow-downgrade を含む CLI コマンド一覧、v0.9.0 への移行案内を解説する。",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "getting-started"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:packages/cli/README.ja.md",
+      "type": "document",
+      "name": "README.ja.md",
+      "filePath": "packages/cli/README.ja.md",
+      "summary": "@guardsmith/cli(guard コマンド)の日本語版 README。インストール、new / init / lint / bump / sync / explain のクイックスタートと主要フラグ(--dry-run、--allow-downgrade など)、bump --dry-run による新タグの事前確認、3-way マージや走査範囲の挙動、ポリシーの要点、CI での強制方法をまとめる。",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "cli",
+        "日本語版",
+        "使い方"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:packages/cli/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "packages/cli/README.md",
+      "summary": "@guardsmith/cli(guard コマンド)の英語版 README。インストール、各サブコマンドのクイックスタートとフラグ一覧(--dry-run、--allow-downgrade を含む)、sync / bump の 3-way マージと終了コード、新タグの差分を見る唯一の手段である bump --dry-run、.gitignore を尊重する走査範囲、import-budget、ポリシー記法、GitHub Action による CI 強制を説明する。",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "cli",
+        "使い方",
+        "npm-package"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/migration/v0.9.0.ja.md",
+      "type": "document",
+      "name": "v0.9.0.ja.md",
+      "filePath": "docs/migration/v0.9.0.ja.md",
+      "summary": "【日本語版】v0.8.1 から v0.9.0 への移行ガイド。ローカル CI が git worktree ごとに Docker イメージを溜め込む問題への対策として、guard bump による extends の引き上げに加え、guard bump の対象外である 3 ファイルの手作業(CI 用 compose の image 名固定と build.labels、Makefile の CI_CLEANUP、run-ci.sh の差し替え)、新しい warn ルール ci/fixed-image-names / ci/cleanup-after-run の検証、旧イメージの削除、ビルドキャッシュ上限、ロールバックを扱う。",
+      "tags": [
+        "documentation",
+        "migration",
+        "チェックリスト",
+        "local-ci",
+        "ディスク使用量抑制"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/migration/v0.9.0.md",
+      "type": "document",
+      "name": "v0.9.0.md",
+      "filePath": "docs/migration/v0.9.0.md",
+      "summary": "【英語版】v0.8.1 から v0.9.0 への移行ガイド。ローカル CI が git worktree ごとに Docker イメージを溜め込む問題への対策として、guard bump による extends の引き上げに加え、guard bump の対象外である 3 ファイルの手作業(CI 用 compose の image 名固定と build.labels、Makefile の CI_CLEANUP、run-ci.sh の差し替え)、新しい warn ルール ci/fixed-image-names / ci/cleanup-after-run の検証、旧イメージの削除、ビルドキャッシュ上限、ロールバックを扱う。",
+      "tags": [
+        "documentation",
+        "migration",
+        "チェックリスト",
+        "local-ci",
+        "ディスク使用量抑制"
+      ],
+      "complexity": "moderate"
+    },
+    {
       "id": "document:standards/.claude/skills/init-project/SKILL.md",
       "type": "document",
       "name": "SKILL.md",
       "filePath": "standards/.claude/skills/init-project/SKILL.md",
-      "summary": "マスターテンプレートからコピーしたリポジトリを PJ 用に初期化するスキル。インタビュー、CLAUDE.md / docs / agents / ローカル CI 構成(CI_IMAGE_PREFIX を含む)の具体化、guardsmith.vars.yaml への記録、security-audit とナレッジグラフの導入、自己検証チェックリスト、さらに guard bump によるマスター更新への追随手順までを定める。",
+      "summary": "マスターテンプレートからコピーしたリポジトリを PJ 用に初期化するスキル。インタビュー、CLAUDE.md / docs / agents / ローカル CI 構成の具体化({{CI_IMAGE_PREFIX}} を compose と Makefile で同じ値にする)、guardsmith.vars.yaml への記録、security-audit とナレッジグラフの導入、Makefile / docker-compose.ci.yml のプレースホルダ残置確認を含む自己検証チェックリスト、guard bump によるマスター更新への追随手順までを定める。",
       "tags": [
         "documentation",
         "skill",
@@ -6300,170 +6287,53 @@
         "標準配布"
       ],
       "complexity": "moderate"
+    },
+    {
+      "id": "document:standards/CHANGELOG.md",
+      "type": "document",
+      "name": "CHANGELOG.md",
+      "filePath": "standards/CHANGELOG.md",
+      "summary": "配布標準(standards)の変更履歴。v0.1.0 から v0.9.0 までを記録し、最新の v0.9.0 ではローカル CI のディスク使用量抑制(image 名の固定、CI_CLEANUP による終了時の片付け、ビルドキャッシュ上限)、init-project への {{CI_IMAGE_PREFIX}} 追加、README の構成図と guard bump 手順の更新、既存 PJ が 3 ファイルを手で反映する必要がある旨をまとめる。",
+      "tags": [
+        "documentation",
+        "changelog",
+        "release",
+        "開発標準"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:standards/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "standards/README.md",
+      "summary": "`guard new` で展開された標準雛形リポジトリ向けの README。init-project による初期化手順、展開後の全体構成(DESIGN.md・policy・vars・ローカル CI・.claude・docs・.github)、guard bump の dry-run → 適用 → lint による標準更新への追随と、bump 対象外のローカル CI 3 ファイルを移行ガイドに沿って手で反映する点、雛形編集時の設計原則(gen: コメント方式・契約見出し)を説明する。",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "テンプレート",
+        "onboarding"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:standards/docs/CI_CD.md",
+      "type": "document",
+      "name": "CI_CD.md",
+      "filePath": "standards/docs/CI_CD.md",
+      "summary": "配布用の CI/CD 運用方針テンプレート。日常の CI はローカル Docker(make ci)で実行し GitHub Actions は main への deploy のみに使う方針、ブランチ保護、worktree 並行作業時のディスク使用量の抑制(image 名固定・CI_CLEANUP による終了時の片付け・ビルドキャッシュ上限、--remove-orphans を足さない理由、baseline の ci/fixed-image-names / ci/cleanup-after-run による検査)、CI 結果 JSON のスキーマを定める。",
+      "tags": [
+        "documentation",
+        "ci-cd",
+        "docker",
+        "配布テンプレート",
+        "ディスク使用量抑制"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "{{PROJECT_NAME}} などのプレースホルダと gen: コメントは init-project が置換・削除する配布マスターの意図的な記法。"
     }
   ],
   "edges": [
-    {
-      "source": "file:packages/core/src/import-budget.ts",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/import-budget.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/import-budget.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/lint.ts",
-      "target": "file:packages/core/src/checks.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/lint.ts",
-      "target": "file:packages/core/src/drift3.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/lint.ts",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/lint.ts",
-      "target": "file:packages/core/src/import-budget.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/lint.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/atomic.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/checks.test.ts",
-      "target": "file:packages/core/src/checks.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/checks.test.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/checks.test.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/checks.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/drift3.test.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/drift3.test.ts",
-      "target": "file:packages/core/src/normalize.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/drift3.test.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/drift3.test.ts",
-      "target": "file:packages/core/src/sync3.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/drift3.test.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/drift3.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/frontend-preset.test.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/frontend-preset.test.ts",
-      "target": "file:packages/core/src/resolver.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/frontend-preset.test.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/frontend-preset.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
     {
       "source": "file:packages/core/src/import-budget.ts",
       "target": "function:packages/core/src/import-budget.ts:isPathShaped",
@@ -6933,111 +6803,6 @@
     },
     {
       "source": "file:packages/core/test/gitignore-lint.test.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/gitignore-lint.test.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/gitignore-lint.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/glob-git-oracle.test.ts",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/glob-git-oracle.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/glob.test.ts",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/glob.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/import-budget.test.ts",
-      "target": "file:packages/core/src/import-budget.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/import-budget.test.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/import-budget.test.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/import-budget.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/schema.test.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/schema.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/vars.test.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/vars.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/gitignore-lint.test.ts",
       "target": "function:packages/core/test/gitignore-lint.test.ts:policy",
       "type": "contains",
       "direction": "forward",
@@ -7129,83 +6894,6 @@
       "direction": "forward",
       "weight": 0.5,
       "description": "Direction corrected (was test → production)"
-    },
-    {
-      "source": "file:packages/core/src/cli.ts",
-      "target": "file:packages/core/src/bump.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/cli.ts",
-      "target": "file:packages/core/src/drift3.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/cli.ts",
-      "target": "file:packages/core/src/initvars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/cli.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/cli.ts",
-      "target": "file:packages/core/src/paths.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/cli.ts",
-      "target": "file:packages/core/src/printable.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/cli.ts",
-      "target": "file:packages/core/src/resolver.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/cli.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/cli.ts",
-      "target": "file:packages/core/src/sync.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/cli.ts",
-      "target": "file:packages/core/src/sync3.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/cli.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:packages/core/src/cli.ts",
@@ -7517,55 +7205,6 @@
     },
     {
       "source": "file:packages/core/src/initvars.ts",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/initvars.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/initvars.ts",
-      "target": "file:packages/core/src/merge3.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/initvars.ts",
-      "target": "file:packages/core/src/normalize.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/initvars.ts",
-      "target": "file:packages/core/src/remote.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/initvars.ts",
-      "target": "file:packages/core/src/resolver.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/initvars.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/initvars.ts",
       "target": "function:packages/core/src/initvars.ts:inferVars",
       "type": "contains",
       "direction": "forward",
@@ -7717,41 +7356,6 @@
       "type": "calls",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:packages/core/src/resolver.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/resolver.ts",
-      "target": "file:packages/core/src/paths.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/resolver.ts",
-      "target": "file:packages/core/src/remote.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/resolver.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/resolver.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:packages/core/src/resolver.ts",
@@ -7923,20 +7527,6 @@
     },
     {
       "source": "file:packages/core/src/vars.ts",
-      "target": "file:packages/core/src/atomic.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/vars.ts",
-      "target": "file:packages/core/src/normalize.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/vars.ts",
       "target": "function:packages/core/src/vars.ts:compareTags",
       "type": "contains",
       "direction": "forward",
@@ -8105,34 +7695,6 @@
     },
     {
       "source": "file:packages/core/test/cli.test.ts",
-      "target": "file:packages/core/src/cli.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/cli.test.ts",
-      "target": "file:packages/core/src/normalize.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/cli.test.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/cli.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/cli.test.ts",
       "target": "function:packages/core/test/cli.test.ts:expectRunCli",
       "type": "contains",
       "direction": "forward",
@@ -8165,55 +7727,6 @@
       "type": "tested_by",
       "direction": "forward",
       "weight": 0.5
-    },
-    {
-      "source": "file:packages/core/test/downgrade.test.ts",
-      "target": "file:packages/core/src/bump.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/downgrade.test.ts",
-      "target": "file:packages/core/src/cli.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/downgrade.test.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/downgrade.test.ts",
-      "target": "file:packages/core/src/normalize.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/downgrade.test.ts",
-      "target": "file:packages/core/src/resolver.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/downgrade.test.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/downgrade.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:packages/core/test/downgrade.test.ts",
@@ -8343,87 +7856,10 @@
     },
     {
       "source": "file:packages/core/test/initvars.test.ts",
-      "target": "file:packages/core/src/initvars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/initvars.test.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/initvars.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/initvars.test.ts",
       "target": "function:packages/core/test/initvars.test.ts:buildProject",
       "type": "contains",
       "direction": "forward",
       "weight": 1
-    },
-    {
-      "source": "file:packages/core/test/new.test.ts",
-      "target": "file:packages/core/src/cli.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/new.test.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/new.test.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/new.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/remote.test.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/remote.test.ts",
-      "target": "file:packages/core/src/remote.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/remote.test.ts",
-      "target": "file:packages/core/src/resolver.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/remote.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:packages/core/test/remote.test.ts",
@@ -8440,81 +7876,11 @@
       "weight": 1
     },
     {
-      "source": "file:packages/core/test/resolver.test.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/resolver.test.ts",
-      "target": "file:packages/core/src/resolver.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/resolver.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/sync.test.ts",
-      "target": "file:packages/core/src/cli.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/sync.test.ts",
-      "target": "file:packages/core/src/resolver.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/sync.test.ts",
-      "target": "file:packages/core/src/sync.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/sync.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:packages/core/test/sync.test.ts",
       "target": "function:packages/core/test/sync.test.ts:buildFixtures",
       "type": "contains",
       "direction": "forward",
       "weight": 1
-    },
-    {
-      "source": "file:packages/core/test/sync3.test.ts",
-      "target": "file:packages/core/src/sync3.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/sync3.test.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/sync3.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:packages/core/test/sync3.test.ts",
@@ -8629,20 +7995,6 @@
       "weight": 1
     },
     {
-      "source": "file:packages/core/src/atomic.ts",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/atomic.ts",
-      "target": "file:packages/core/src/remote.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:packages/core/src/bump.ts",
       "target": "function:packages/core/src/bump.ts:rewriteExtendsTag",
       "type": "contains",
@@ -8676,55 +8028,6 @@
       "type": "contains",
       "direction": "forward",
       "weight": 1
-    },
-    {
-      "source": "file:packages/core/src/bump.ts",
-      "target": "file:packages/core/src/atomic.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/bump.ts",
-      "target": "file:packages/core/src/printable.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/bump.ts",
-      "target": "file:packages/core/src/remote.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/bump.ts",
-      "target": "file:packages/core/src/resolver.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/bump.ts",
-      "target": "file:packages/core/src/sync.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/bump.ts",
-      "target": "file:packages/core/src/sync3.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/bump.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:packages/core/src/merge3.ts",
@@ -8923,13 +8226,6 @@
       "weight": 0.8
     },
     {
-      "source": "file:packages/core/src/remote.ts",
-      "target": "file:packages/core/src/printable.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:packages/core/src/sync.ts",
       "target": "function:packages/core/src/sync.ts:planSync",
       "type": "contains",
@@ -8991,41 +8287,6 @@
       "type": "contains",
       "direction": "forward",
       "weight": 1
-    },
-    {
-      "source": "file:packages/core/src/sync.ts",
-      "target": "file:packages/core/src/atomic.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/sync.ts",
-      "target": "file:packages/core/src/checks.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/sync.ts",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/sync.ts",
-      "target": "file:packages/core/src/printable.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/sync.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:packages/core/src/sync.ts",
@@ -9407,101 +8668,10 @@
     },
     {
       "source": "file:packages/core/src/sync3.ts",
-      "target": "file:packages/core/src/atomic.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/sync3.ts",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/sync3.ts",
-      "target": "file:packages/core/src/merge3.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/sync3.ts",
-      "target": "file:packages/core/src/normalize.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/sync3.ts",
-      "target": "file:packages/core/src/printable.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/sync3.ts",
-      "target": "file:packages/core/src/sync.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/sync3.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/containment.test.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/containment.test.ts",
-      "target": "file:packages/core/src/sync.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/containment.test.ts",
-      "target": "file:packages/core/src/sync3.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/containment.test.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/containment.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/sync3.ts",
       "target": "file:packages/core/test/containment.test.ts",
       "type": "tested_by",
       "direction": "forward",
       "weight": 0.5
-    },
-    {
-      "source": "file:packages/core/test/merge3.test.ts",
-      "target": "file:packages/core/src/merge3.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:packages/core/test/review-fixes.test.ts",
@@ -9525,69 +8695,6 @@
       "weight": 1
     },
     {
-      "source": "file:packages/core/test/review-fixes.test.ts",
-      "target": "file:packages/core/src/bump.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/review-fixes.test.ts",
-      "target": "file:packages/core/src/cli.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/review-fixes.test.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/review-fixes.test.ts",
-      "target": "file:packages/core/src/normalize.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/review-fixes.test.ts",
-      "target": "file:packages/core/src/resolver.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/review-fixes.test.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/review-fixes.test.ts",
-      "target": "file:packages/core/src/sync3.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/review-fixes.test.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/review-fixes.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:packages/core/src/sync3.ts",
       "target": "file:packages/core/test/review-fixes.test.ts",
       "type": "tested_by",
@@ -9607,76 +8714,6 @@
       "type": "contains",
       "direction": "forward",
       "weight": 1
-    },
-    {
-      "source": "file:packages/core/test/root-confinement.test.ts",
-      "target": "file:packages/core/src/atomic.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/root-confinement.test.ts",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/root-confinement.test.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/root-confinement.test.ts",
-      "target": "file:packages/core/src/printable.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/root-confinement.test.ts",
-      "target": "file:packages/core/src/remote.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/root-confinement.test.ts",
-      "target": "file:packages/core/src/resolver.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/root-confinement.test.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/root-confinement.test.ts",
-      "target": "file:packages/core/src/sync.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/root-confinement.test.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/root-confinement.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "function:packages/core/src/sync3.ts:planSync3",
@@ -9862,27 +8899,6 @@
     },
     {
       "source": "file:packages/core/src/checks.ts",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/checks.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/checks.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/checks.ts",
       "target": "function:packages/core/src/checks.ts:checkFileAbsent",
       "type": "contains",
       "direction": "forward",
@@ -9992,48 +9008,6 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:packages/core/src/drift3.ts",
-      "target": "file:packages/core/src/checks.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/drift3.ts",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/drift3.ts",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/drift3.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/drift3.ts",
-      "target": "file:packages/core/src/sync3.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/drift3.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:packages/core/src/drift3.ts",
@@ -10170,13 +9144,6 @@
     },
     {
       "source": "file:packages/core/src/normalize.ts",
-      "target": "file:packages/core/src/checks.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/src/normalize.ts",
       "target": "function:packages/core/src/normalize.ts:normalizeMaster",
       "type": "contains",
       "direction": "forward",
@@ -10272,62 +9239,6 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:packages/core/test/bump.test.ts",
-      "target": "file:packages/core/src/atomic.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/bump.test.ts",
-      "target": "file:packages/core/src/bump.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/bump.test.ts",
-      "target": "file:packages/core/src/cli.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/bump.test.ts",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/bump.test.ts",
-      "target": "file:packages/core/src/normalize.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/bump.test.ts",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/bump.test.ts",
-      "target": "file:packages/core/src/vars.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/bump.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:packages/core/test/bump.test.ts",
@@ -10342,34 +9253,6 @@
       "type": "contains",
       "direction": "forward",
       "weight": 1
-    },
-    {
-      "source": "file:packages/core/test/normalize.test.ts",
-      "target": "file:packages/core/src/checks.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/normalize.test.ts",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/normalize.test.ts",
-      "target": "file:packages/core/src/normalize.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:packages/core/test/normalize.test.ts",
-      "target": "file:packages/core/test/helpers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "function:packages/core/src/checks.ts:checkFileAbsent",
@@ -10911,27 +9794,6 @@
       "weight": 1
     },
     {
-      "source": "file:.claude/skills/security-audit/validate-coverage-ledger.test.cjs",
-      "target": "file:.claude/skills/security-audit/validate-coverage-ledger.cjs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:.claude/skills/security-audit/validate-findings.test.cjs",
-      "target": "file:.claude/skills/security-audit/validate-coverage-ledger.cjs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:.claude/skills/security-audit/validate-findings.test.cjs",
-      "target": "file:.claude/skills/security-audit/validate-findings.cjs",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:.claude/skills/security-audit/validate-coverage-ledger.cjs",
       "target": "file:.claude/skills/security-audit/validate-coverage-ledger.test.cjs",
       "type": "tested_by",
@@ -11380,20 +10242,6 @@
       "weight": 0.5
     },
     {
-      "source": "document:README.md",
-      "target": "document:README.ja.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CONTRIBUTING.md",
-      "target": "document:CONTRIBUTING.ja.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "config:.prettierrc.json",
       "target": "config:package.json",
       "type": "related",
@@ -11436,20 +10284,6 @@
       "weight": 0.6
     },
     {
-      "source": "config:pnpm-workspace.yaml",
-      "target": "config:packages/core/package.json",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:pnpm-workspace.yaml",
-      "target": "config:packages/cli/package.json",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
       "source": "config:tsconfig.json",
       "target": "file:packages/core/src/cli.ts",
       "type": "configures",
@@ -11476,265 +10310,6 @@
       "type": "configures",
       "direction": "forward",
       "weight": 0.6
-    },
-    {
-      "source": "config:action.yml",
-      "target": "file:packages/cli/bin/guard.js",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:action.yml",
-      "target": "config:packages/cli/package.json",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:action.yml",
-      "target": "file:packages/core/src/lint.ts",
-      "type": "triggers",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:action.yml",
-      "target": "file:scripts/build-release-bundle.mjs",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "file:packages/core/src/cli.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "config:action.yml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "config:presets/frontend.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "file:packages/core/src/bump.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "file:packages/core/src/sync.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "file:packages/core/src/drift3.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "file:packages/core/src/import-budget.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "document:docs/LAYERING.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "document:docs/migration/v0.8.1.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "document:docs/migration/v0.8.0.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.md",
-      "target": "document:CONTRIBUTING.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
-      "target": "file:packages/core/src/cli.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
-      "target": "config:action.yml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
-      "target": "config:presets/frontend.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
-      "target": "file:packages/core/src/bump.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
-      "target": "file:packages/core/src/sync.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
-      "target": "file:packages/core/src/drift3.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
-      "target": "file:packages/core/src/import-budget.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
-      "target": "file:packages/core/src/schema.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
-      "target": "document:docs/LAYERING.ja.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
-      "target": "document:docs/migration/v0.8.1.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
-      "target": "document:docs/migration/v0.8.0.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:README.ja.md",
-      "target": "document:CONTRIBUTING.ja.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CLAUDE.md",
-      "target": "document:docs/LAYERING.md",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "document:CLAUDE.md",
-      "target": "config:presets/self.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CLAUDE.md",
-      "target": "config:package.json",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CONTRIBUTING.md",
-      "target": "config:package.json",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CONTRIBUTING.md",
-      "target": "pipeline:.github/workflows/ci.yml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CONTRIBUTING.ja.md",
-      "target": "config:package.json",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CONTRIBUTING.ja.md",
-      "target": "pipeline:.github/workflows/ci.yml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "document:docs/migration/v0.5.0.ja.md",
@@ -11935,125 +10510,6 @@
     {
       "source": "document:docs/migration/v0.8.1.md",
       "target": "document:docs/migration/v0.8.0.md",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "document:packages/cli/README.md",
-      "target": "file:packages/cli/bin/guard.js",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.md",
-      "target": "file:packages/core/src/cli.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.md",
-      "target": "config:packages/cli/package.json",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.md",
-      "target": "config:presets/frontend.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.md",
-      "target": "config:action.yml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.ja.md",
-      "target": "file:packages/cli/bin/guard.js",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.ja.md",
-      "target": "file:packages/core/src/cli.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.ja.md",
-      "target": "config:packages/cli/package.json",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.ja.md",
-      "target": "config:presets/frontend.yaml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.ja.md",
-      "target": "config:action.yml",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.md",
-      "target": "document:packages/cli/README.ja.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.md",
-      "target": "document:README.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.md",
-      "target": "document:docs/LAYERING.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.ja.md",
-      "target": "document:README.ja.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/cli/README.ja.md",
-      "target": "document:docs/LAYERING.ja.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:packages/cli/package.json",
-      "target": "file:packages/cli/bin/guard.js",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:packages/cli/package.json",
-      "target": "config:packages/core/package.json",
       "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
@@ -12262,62 +10718,6 @@
       "weight": 0.5
     },
     {
-      "source": "document:packages/core/README.md",
-      "target": "document:packages/cli/README.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/core/README.md",
-      "target": "document:docs/LAYERING.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/core/README.ja.md",
-      "target": "document:packages/cli/README.ja.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:packages/core/README.ja.md",
-      "target": "document:docs/LAYERING.ja.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "config:packages/core/package.json",
-      "target": "file:packages/core/src/index.ts",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:packages/core/package.json",
-      "target": "file:packages/core/src/cli.ts",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:packages/core/package.json",
-      "target": "config:packages/core/tsconfig.build.json",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:packages/core/package.json",
-      "target": "file:packages/core/scripts/copy-assets.mjs",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
       "source": "config:packages/core/tsconfig.build.json",
       "target": "file:packages/core/src/index.ts",
       "type": "configures",
@@ -12396,24 +10796,10 @@
     },
     {
       "source": "config:presets/self.yaml",
-      "target": "document:CLAUDE.md",
-      "type": "configures",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "config:presets/self.yaml",
       "target": "config:.claude/settings.json",
       "type": "configures",
       "direction": "forward",
       "weight": 0.6
-    },
-    {
-      "source": "config:presets/self.yaml",
-      "target": "document:docs/LAYERING.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "document:standards/.claude/agents/backend-engineer.md",
@@ -12664,55 +11050,6 @@
       "source": "document:standards/.github/ISSUE_TEMPLATE/feature.md",
       "target": "document:standards/docs/DEVELOPMENT_WORKFLOW.md",
       "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/README.md",
-      "target": "document:standards/CLAUDE.md",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/README.md",
-      "target": "document:standards/.claude/agents/backend-engineer.md",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/README.md",
-      "target": "document:standards/.claude/agents/db-engineer.md",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/README.md",
-      "target": "document:standards/.claude/agents/frontend-engineer.md",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/README.md",
-      "target": "document:standards/.claude/agents/qa-engineer.md",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/README.md",
-      "target": "document:standards/.claude/skills/start-task/SKILL.md",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/README.md",
-      "target": "document:standards/.claude/skills/finish-task/SKILL.md",
-      "type": "documents",
       "direction": "forward",
       "weight": 0.5
     },
@@ -12976,13 +11313,6 @@
       "weight": 0.6
     },
     {
-      "source": "document:docs/LAYERING.ja.md",
-      "target": "document:docs/LAYERING.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "document:.github/ISSUE_TEMPLATE/bug_report.md",
       "target": "document:.github/ISSUE_TEMPLATE/feature_request.md",
       "type": "related",
@@ -13053,33 +11383,11 @@
       "weight": 0.5
     },
     {
-      "source": "file:.claude/skills/security-audit/validate-findings.test.cjs",
-      "target": "config:.claude/skills/security-audit/report-schema.json",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "service:docker/ci/Dockerfile",
       "target": "service:docker/ci/Dockerfile:node",
       "type": "contains",
       "direction": "forward",
       "weight": 1
-    },
-    {
-      "source": "document:SECURITY.ja.md",
-      "target": "document:SECURITY.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:SECURITY.md",
-      "target": "document:SECURITY.ja.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "service:docker/ci/Dockerfile",
@@ -13091,20 +11399,6 @@
     {
       "source": "service:docker/ci/Dockerfile",
       "target": "config:pnpm-workspace.yaml",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "service:docker/ci/Dockerfile",
-      "target": "config:packages/core/package.json",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "service:docker/ci/Dockerfile",
-      "target": "config:packages/cli/package.json",
       "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
@@ -13129,62 +11423,6 @@
       "type": "configures",
       "direction": "forward",
       "weight": 0.6
-    },
-    {
-      "source": "document:CONTRIBUTING.md",
-      "target": "service:docker/ci/Dockerfile",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:CONTRIBUTING.ja.md",
-      "target": "service:docker/ci/Dockerfile",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:SECURITY.md",
-      "target": "file:packages/core/src/remote.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:SECURITY.md",
-      "target": "file:packages/core/src/import-budget.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:SECURITY.md",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:SECURITY.ja.md",
-      "target": "file:packages/core/src/remote.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:SECURITY.ja.md",
-      "target": "file:packages/core/src/import-budget.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:SECURITY.ja.md",
-      "target": "file:packages/core/src/glob.ts",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "file:packages/core/test/baseline.test.ts",
@@ -13229,13 +11467,6 @@
       "weight": 0.5
     },
     {
-      "source": "document:CHANGELOG.md",
-      "target": "document:CHANGELOG.ja.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "pipeline:Makefile",
       "target": "file:docker/ci/run-ci.sh",
       "type": "depends_on",
@@ -13257,6 +11488,118 @@
       "weight": 0.6
     },
     {
+      "source": "service:standards/docker-compose.ci.yml",
+      "target": "service:standards/docker/ci/Dockerfile.backend",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:standards/docker-compose.ci.yml",
+      "target": "service:standards/docker/ci/Dockerfile.frontend",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:standards/docker/ci/run-ci.sh",
+      "target": "function:standards/docker/ci/run-ci.sh:cleanup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:standards/docs/SETUP.md",
+      "target": "document:standards/docs/DEVELOPMENT_WORKFLOW.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/docs/SETUP.md",
+      "target": "config:standards/.claude/settings.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/docs/SETUP.md",
+      "target": "file:standards/.claude/settings.local.json.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docker/ci/run-ci.sh",
+      "target": "function:docker/ci/run-ci.sh:cleanup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "document:SECURITY.md",
+      "target": "document:SECURITY.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.ja.md",
+      "target": "document:SECURITY.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.md",
+      "target": "file:packages/core/src/remote.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.md",
+      "target": "file:packages/core/src/import-budget.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.md",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.ja.md",
+      "target": "file:packages/core/src/remote.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.ja.md",
+      "target": "file:packages/core/src/import-budget.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:SECURITY.ja.md",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "document:CHANGELOG.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
       "source": "document:CHANGELOG.md",
       "target": "document:docs/migration/v0.8.1.md",
       "type": "related",
@@ -13322,6 +11665,13 @@
     {
       "source": "document:CHANGELOG.md",
       "target": "document:standards/docs/CI_CD.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "document:standards/docs/SETUP.md",
       "type": "documents",
       "direction": "forward",
       "weight": 0.5
@@ -13405,10 +11755,101 @@
     },
     {
       "source": "document:CHANGELOG.ja.md",
+      "target": "document:standards/docs/SETUP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.ja.md",
       "target": "config:presets/baseline.yaml",
       "type": "documents",
       "direction": "forward",
       "weight": 0.5
+    },
+    {
+      "source": "config:action.yml",
+      "target": "file:packages/cli/bin/guard.js",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:action.yml",
+      "target": "config:packages/cli/package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:action.yml",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:action.yml",
+      "target": "file:scripts/build-release-bundle.mjs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.md",
+      "target": "document:docs/migration/v0.9.0.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CHANGELOG.ja.md",
+      "target": "document:docs/migration/v0.9.0.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:packages/cli/package.json",
+      "target": "file:packages/cli/bin/guard.js",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:packages/cli/package.json",
+      "target": "config:packages/core/package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:packages/core/package.json",
+      "target": "file:packages/core/src/index.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:packages/core/package.json",
+      "target": "file:packages/core/src/cli.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:packages/core/package.json",
+      "target": "config:packages/core/tsconfig.build.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:packages/core/package.json",
+      "target": "file:packages/core/scripts/copy-assets.mjs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
     },
     {
       "source": "config:presets/baseline.yaml",
@@ -13502,6 +11943,678 @@
       "weight": 0.5
     },
     {
+      "source": "pipeline:standards/Makefile",
+      "target": "service:standards/docker-compose.ci.yml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:standards/Makefile",
+      "target": "file:standards/docker/ci/run-ci.sh",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:standards/Makefile",
+      "target": "document:standards/docs/CI_CD.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/LAYERING.ja.md",
+      "target": "document:docs/LAYERING.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:packages/core/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:packages/core/src/bump.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:packages/core/src/sync.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:packages/core/src/drift3.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:packages/core/src/import-budget.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:action.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:presets/baseline.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:presets/frontend.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/LAYERING.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/migration/v0.5.0.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/migration/v0.5.1.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/migration/v0.5.2.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/migration/v0.6.0.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/migration/v0.7.0.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/migration/v0.7.1.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/migration/v0.7.2.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/migration/v0.8.0.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/migration/v0.8.1.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:docs/migration/v0.9.0.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:CONTRIBUTING.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "file:packages/core/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "file:packages/core/src/bump.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "file:packages/core/src/sync.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "file:packages/core/src/drift3.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "file:packages/core/src/import-budget.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "config:action.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "config:presets/baseline.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "config:presets/frontend.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "document:docs/LAYERING.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "document:docs/migration/v0.5.0.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "document:docs/migration/v0.5.1.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "document:docs/migration/v0.5.2.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "document:docs/migration/v0.6.0.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "document:docs/migration/v0.7.0.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "document:docs/migration/v0.7.1.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "document:docs/migration/v0.7.2.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "document:docs/migration/v0.8.0.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "document:docs/migration/v0.8.1.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "document:docs/migration/v0.9.0.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.ja.md",
+      "target": "document:CONTRIBUTING.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:README.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "document:CONTRIBUTING.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "config:package.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "pipeline:.github/workflows/ci.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "pipeline:Makefile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "service:docker/ci/Dockerfile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "file:docker/ci/run-ci.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.md",
+      "target": "config:presets/baseline.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.ja.md",
+      "target": "config:package.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.ja.md",
+      "target": "pipeline:.github/workflows/ci.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.ja.md",
+      "target": "pipeline:Makefile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.ja.md",
+      "target": "service:docker/ci/Dockerfile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.ja.md",
+      "target": "file:docker/ci/run-ci.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CONTRIBUTING.ja.md",
+      "target": "config:presets/baseline.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "document:docs/LAYERING.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "config:presets/self.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "config:presets/baseline.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "config:package.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "pipeline:Makefile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "document:.claude/skills/security-audit/SKILL.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.md",
+      "target": "file:packages/cli/bin/guard.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.md",
+      "target": "file:packages/core/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.md",
+      "target": "file:packages/core/src/bump.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.md",
+      "target": "file:packages/core/src/sync.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.md",
+      "target": "config:packages/cli/package.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.md",
+      "target": "config:presets/frontend.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.md",
+      "target": "config:action.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.md",
+      "target": "document:docs/LAYERING.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.ja.md",
+      "target": "file:packages/cli/bin/guard.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.ja.md",
+      "target": "file:packages/core/src/cli.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.ja.md",
+      "target": "file:packages/core/src/bump.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.ja.md",
+      "target": "file:packages/core/src/sync.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.ja.md",
+      "target": "config:packages/cli/package.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.ja.md",
+      "target": "config:presets/frontend.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.ja.md",
+      "target": "config:action.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.ja.md",
+      "target": "document:README.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.ja.md",
+      "target": "document:docs/LAYERING.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/cli/README.md",
+      "target": "document:packages/cli/README.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "document:standards/CLAUDE.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "document:standards/.claude/agents/backend-engineer.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "document:standards/.claude/agents/db-engineer.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "document:standards/.claude/agents/frontend-engineer.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "document:standards/.claude/agents/qa-engineer.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "document:standards/.claude/skills/start-task/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "document:standards/.claude/skills/finish-task/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
       "source": "document:standards/CHANGELOG.md",
       "target": "service:standards/docker-compose.ci.yml",
       "type": "documents",
@@ -13544,55 +12657,6 @@
       "weight": 0.5
     },
     {
-      "source": "pipeline:standards/Makefile",
-      "target": "service:standards/docker-compose.ci.yml",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "pipeline:standards/Makefile",
-      "target": "file:standards/docker/ci/run-ci.sh",
-      "type": "triggers",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "pipeline:standards/Makefile",
-      "target": "document:standards/docs/CI_CD.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "service:standards/docker-compose.ci.yml",
-      "target": "service:standards/docker/ci/Dockerfile.backend",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "service:standards/docker-compose.ci.yml",
-      "target": "service:standards/docker/ci/Dockerfile.frontend",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "service:standards/docker-compose.ci.yml",
-      "target": "document:standards/docs/CI_CD.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:standards/docker/ci/run-ci.sh",
-      "target": "function:standards/docker/ci/run-ci.sh:cleanup",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
       "source": "document:standards/docs/CI_CD.md",
       "target": "pipeline:standards/Makefile",
       "type": "documents",
@@ -13626,41 +12690,6 @@
       "type": "related",
       "direction": "forward",
       "weight": 0.5
-    },
-    {
-      "source": "document:standards/docs/SETUP.md",
-      "target": "document:standards/docs/CI_CD.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/docs/SETUP.md",
-      "target": "document:standards/docs/DEVELOPMENT_WORKFLOW.md",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/docs/SETUP.md",
-      "target": "config:standards/.claude/settings.json",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "document:standards/docs/SETUP.md",
-      "target": "file:standards/.claude/settings.local.json.example",
-      "type": "documents",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:docker/ci/run-ci.sh",
-      "target": "function:docker/ci/run-ci.sh:cleanup",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
     },
     {
       "source": "document:standards/.claude/skills/init-project/SKILL.md",
@@ -13810,6 +12839,860 @@
       "weight": 0.5
     },
     {
+      "source": "document:docs/migration/v0.9.0.ja.md",
+      "target": "document:docs/migration/v0.9.0.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.ja.md",
+      "target": "document:docs/migration/v0.8.1.ja.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.md",
+      "target": "document:docs/migration/v0.8.1.md",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.ja.md",
+      "target": "service:standards/docker-compose.ci.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.ja.md",
+      "target": "pipeline:standards/Makefile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.ja.md",
+      "target": "file:standards/docker/ci/run-ci.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.ja.md",
+      "target": "config:presets/baseline.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.ja.md",
+      "target": "document:standards/docs/CI_CD.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.ja.md",
+      "target": "document:standards/docs/SETUP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.ja.md",
+      "target": "document:standards/.claude/skills/init-project/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.md",
+      "target": "service:standards/docker-compose.ci.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.md",
+      "target": "pipeline:standards/Makefile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.md",
+      "target": "file:standards/docker/ci/run-ci.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.md",
+      "target": "config:presets/baseline.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.md",
+      "target": "document:standards/docs/CI_CD.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.md",
+      "target": "document:standards/docs/SETUP.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/migration/v0.9.0.md",
+      "target": "document:standards/.claude/skills/init-project/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "document:standards/DESIGN.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "pipeline:standards/Makefile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "service:standards/docker-compose.ci.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "file:standards/docker/ci/run-ci.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "config:standards/.claude/settings.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "document:standards/.claude/skills/init-project/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "document:standards/.claude/skills/new-system/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "config:standards/.github/workflows/deploy.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/README.md",
+      "target": "document:docs/migration/v0.9.0.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/CHANGELOG.md",
+      "target": "document:standards/.claude/skills/init-project/SKILL.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/CHANGELOG.md",
+      "target": "document:standards/README.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/CHANGELOG.md",
+      "target": "document:docs/migration/v0.9.0.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/.claude/skills/init-project/SKILL.md",
+      "target": "file:standards/docker/ci/run-ci.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:pnpm-workspace.yaml",
+      "target": "config:packages/core/package.json",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:pnpm-workspace.yaml",
+      "target": "config:packages/cli/package.json",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:packages/core/README.md",
+      "target": "document:packages/cli/README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/core/README.md",
+      "target": "document:docs/LAYERING.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/core/README.ja.md",
+      "target": "document:packages/cli/README.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:packages/core/README.ja.md",
+      "target": "document:docs/LAYERING.ja.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:presets/self.yaml",
+      "target": "document:docs/LAYERING.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "service:docker/ci/Dockerfile",
+      "target": "config:packages/core/package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker/ci/Dockerfile",
+      "target": "config:packages/cli/package.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:standards/docker-compose.ci.yml",
+      "target": "document:standards/docs/CI_CD.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:standards/docs/SETUP.md",
+      "target": "document:standards/docs/CI_CD.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:presets/self.yaml",
+      "target": "document:CLAUDE.md",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:.claude/skills/security-audit/validate-coverage-ledger.test.cjs",
+      "target": "file:.claude/skills/security-audit/validate-coverage-ledger.cjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:.claude/skills/security-audit/validate-findings.test.cjs",
+      "target": "config:.claude/skills/security-audit/report-schema.json",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:.claude/skills/security-audit/validate-findings.test.cjs",
+      "target": "file:.claude/skills/security-audit/validate-coverage-ledger.cjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:.claude/skills/security-audit/validate-findings.test.cjs",
+      "target": "file:.claude/skills/security-audit/validate-findings.cjs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/atomic.ts",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/atomic.ts",
+      "target": "file:packages/core/src/remote.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/bump.ts",
+      "target": "file:packages/core/src/atomic.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/bump.ts",
+      "target": "file:packages/core/src/printable.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/bump.ts",
+      "target": "file:packages/core/src/remote.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/bump.ts",
+      "target": "file:packages/core/src/resolver.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/bump.ts",
+      "target": "file:packages/core/src/sync.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/bump.ts",
+      "target": "file:packages/core/src/sync3.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/bump.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/checks.ts",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/checks.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/checks.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/cli.ts",
+      "target": "file:packages/core/src/bump.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/cli.ts",
+      "target": "file:packages/core/src/drift3.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/cli.ts",
+      "target": "file:packages/core/src/initvars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/cli.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/cli.ts",
+      "target": "file:packages/core/src/paths.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/cli.ts",
+      "target": "file:packages/core/src/printable.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/cli.ts",
+      "target": "file:packages/core/src/resolver.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/cli.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/cli.ts",
+      "target": "file:packages/core/src/sync.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/cli.ts",
+      "target": "file:packages/core/src/sync3.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/cli.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/drift3.ts",
+      "target": "file:packages/core/src/checks.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/drift3.ts",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/drift3.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/drift3.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/drift3.ts",
+      "target": "file:packages/core/src/sync3.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/drift3.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/import-budget.ts",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/import-budget.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/import-budget.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/initvars.ts",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/initvars.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/initvars.ts",
+      "target": "file:packages/core/src/merge3.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/initvars.ts",
+      "target": "file:packages/core/src/normalize.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/initvars.ts",
+      "target": "file:packages/core/src/remote.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/initvars.ts",
+      "target": "file:packages/core/src/resolver.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/initvars.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/lint.ts",
+      "target": "file:packages/core/src/checks.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/lint.ts",
+      "target": "file:packages/core/src/drift3.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/lint.ts",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/lint.ts",
+      "target": "file:packages/core/src/import-budget.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/lint.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/normalize.ts",
+      "target": "file:packages/core/src/checks.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/remote.ts",
+      "target": "file:packages/core/src/printable.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/resolver.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/resolver.ts",
+      "target": "file:packages/core/src/paths.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/resolver.ts",
+      "target": "file:packages/core/src/remote.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/resolver.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/resolver.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/sync.ts",
+      "target": "file:packages/core/src/atomic.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/sync.ts",
+      "target": "file:packages/core/src/checks.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/sync.ts",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/sync.ts",
+      "target": "file:packages/core/src/printable.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/sync.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/sync3.ts",
+      "target": "file:packages/core/src/atomic.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/sync3.ts",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/sync3.ts",
+      "target": "file:packages/core/src/merge3.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/sync3.ts",
+      "target": "file:packages/core/src/normalize.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/sync3.ts",
+      "target": "file:packages/core/src/printable.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/sync3.ts",
+      "target": "file:packages/core/src/sync.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/sync3.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/vars.ts",
+      "target": "file:packages/core/src/atomic.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/src/vars.ts",
+      "target": "file:packages/core/src/normalize.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/atomic.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
       "source": "file:packages/core/test/baseline.test.ts",
       "target": "file:packages/core/src/lint.ts",
       "type": "imports",
@@ -13827,6 +13710,790 @@
     },
     {
       "source": "file:packages/core/test/baseline.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/bump.test.ts",
+      "target": "file:packages/core/src/atomic.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/bump.test.ts",
+      "target": "file:packages/core/src/bump.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/bump.test.ts",
+      "target": "file:packages/core/src/cli.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/bump.test.ts",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/bump.test.ts",
+      "target": "file:packages/core/src/normalize.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/bump.test.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/bump.test.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/bump.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/checks.test.ts",
+      "target": "file:packages/core/src/checks.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/checks.test.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/checks.test.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/checks.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/cli.test.ts",
+      "target": "file:packages/core/src/cli.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/cli.test.ts",
+      "target": "file:packages/core/src/normalize.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/cli.test.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/cli.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/containment.test.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/containment.test.ts",
+      "target": "file:packages/core/src/sync.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/containment.test.ts",
+      "target": "file:packages/core/src/sync3.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/containment.test.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/containment.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/downgrade.test.ts",
+      "target": "file:packages/core/src/bump.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/downgrade.test.ts",
+      "target": "file:packages/core/src/cli.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/downgrade.test.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/downgrade.test.ts",
+      "target": "file:packages/core/src/normalize.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/downgrade.test.ts",
+      "target": "file:packages/core/src/resolver.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/downgrade.test.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/downgrade.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/drift3.test.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/drift3.test.ts",
+      "target": "file:packages/core/src/normalize.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/drift3.test.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/drift3.test.ts",
+      "target": "file:packages/core/src/sync3.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/drift3.test.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/drift3.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/frontend-preset.test.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/frontend-preset.test.ts",
+      "target": "file:packages/core/src/resolver.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/frontend-preset.test.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/frontend-preset.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/gitignore-lint.test.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/gitignore-lint.test.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/gitignore-lint.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/glob-git-oracle.test.ts",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/glob-git-oracle.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/glob.test.ts",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/glob.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/import-budget.test.ts",
+      "target": "file:packages/core/src/import-budget.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/import-budget.test.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/import-budget.test.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/import-budget.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/initvars.test.ts",
+      "target": "file:packages/core/src/initvars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/initvars.test.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/initvars.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/merge3.test.ts",
+      "target": "file:packages/core/src/merge3.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/new.test.ts",
+      "target": "file:packages/core/src/cli.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/new.test.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/new.test.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/new.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/normalize.test.ts",
+      "target": "file:packages/core/src/checks.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/normalize.test.ts",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/normalize.test.ts",
+      "target": "file:packages/core/src/normalize.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/normalize.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/remote.test.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/remote.test.ts",
+      "target": "file:packages/core/src/remote.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/remote.test.ts",
+      "target": "file:packages/core/src/resolver.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/remote.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/resolver.test.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/resolver.test.ts",
+      "target": "file:packages/core/src/resolver.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/resolver.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/review-fixes.test.ts",
+      "target": "file:packages/core/src/bump.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/review-fixes.test.ts",
+      "target": "file:packages/core/src/cli.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/review-fixes.test.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/review-fixes.test.ts",
+      "target": "file:packages/core/src/normalize.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/review-fixes.test.ts",
+      "target": "file:packages/core/src/resolver.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/review-fixes.test.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/review-fixes.test.ts",
+      "target": "file:packages/core/src/sync3.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/review-fixes.test.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/review-fixes.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/root-confinement.test.ts",
+      "target": "file:packages/core/src/atomic.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/root-confinement.test.ts",
+      "target": "file:packages/core/src/glob.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/root-confinement.test.ts",
+      "target": "file:packages/core/src/lint.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/root-confinement.test.ts",
+      "target": "file:packages/core/src/printable.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/root-confinement.test.ts",
+      "target": "file:packages/core/src/remote.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/root-confinement.test.ts",
+      "target": "file:packages/core/src/resolver.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/root-confinement.test.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/root-confinement.test.ts",
+      "target": "file:packages/core/src/sync.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/root-confinement.test.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/root-confinement.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/schema.test.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/schema.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/sync.test.ts",
+      "target": "file:packages/core/src/cli.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/sync.test.ts",
+      "target": "file:packages/core/src/resolver.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/sync.test.ts",
+      "target": "file:packages/core/src/sync.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/sync.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/sync3.test.ts",
+      "target": "file:packages/core/src/sync3.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/sync3.test.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/sync3.test.ts",
+      "target": "file:packages/core/test/helpers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/vars.test.ts",
+      "target": "file:packages/core/src/vars.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:packages/core/test/vars.test.ts",
       "target": "file:packages/core/test/helpers.ts",
       "type": "imports",
       "direction": "forward",
@@ -14072,7 +14739,9 @@
         "document:.github/ISSUE_TEMPLATE/bug_report.md",
         "document:.github/ISSUE_TEMPLATE/feature_request.md",
         "document:docs/LAYERING.ja.md",
-        "document:docs/LAYERING.md"
+        "document:docs/LAYERING.md",
+        "document:docs/migration/v0.9.0.ja.md",
+        "document:docs/migration/v0.9.0.md"
       ]
     }
   ],
@@ -14229,7 +14898,7 @@
     {
       "order": 15,
       "title": "dogfooding と開発の流れ",
-      "description": "最後に、GuardSmith が自分自身へ標準を適用している様子を確認します。リポジトリ直下の CLAUDE.md はこのプロジェクト自身の AI 開発向け指示書で、standards/ を配布マスターとして扱うことなどの PJ 固有ルールを定めています。CONTRIBUTING.md は開発環境と PR までの流れ、baseline.yaml と standards/ テンプレートの同期ルールを説明し、CHANGELOG.md では v0.1.0 から v0.8.1 までの変遷と、ステップ 14 で見たローカル CI のイメージ蓄積対策を含む未リリース分をたどれます。ステップ 3 の guard.policy.yaml とステップ 4 の self.yaml が、このセルフ検査を支えています。",
+      "description": "最後に、GuardSmith が自分自身へ標準を適用している様子を確認します。リポジトリ直下の CLAUDE.md はこのプロジェクト自身の AI 開発向け指示書で、standards/ を配布マスターとして扱うことなどの PJ 固有ルールを定めています。CONTRIBUTING.md は開発環境と PR までの流れ、baseline.yaml と standards/ テンプレートの同期ルールを説明し、CHANGELOG.md では v0.1.0 から、ステップ 14 で見たローカル CI のイメージ蓄積対策を収めた v0.9.0 までの変遷をたどれます。ステップ 3 の guard.policy.yaml とステップ 4 の self.yaml が、このセルフ検査を支えています。",
       "nodeIds": [
         "document:CLAUDE.md",
         "document:CONTRIBUTING.md",

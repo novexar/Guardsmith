@@ -35,6 +35,9 @@ GitHub Actions の CI は fork からの外部 PR のみ実行される(同一�
 - **PR 前に `make ci`(Docker ローカル CI)の通過が必須**。lint / typecheck / test:coverage /
   guard lint を Docker コンテナ内で一括実行し、結果 JSON を `.guardsmith/ci-results/` に出力する
   (前提: GNU make + bash + Docker。Windows は Git Bash / WSL から実行)
+- CI イメージは Node 24 + pnpm 10 で、タグは常に `guardsmith-ci`(git worktree が違っても 1 つを
+  共有する)。`make ci` の終了時(成功・失敗・中断のいずれでも)に、
+  `guardsmith.ci.project=guardsmith` ラベルの付いた旧イメージを削除する
 - **外部コントリビュータ(fork からの PR)** は GitHub Actions(External PR CI)が同じ検証を
   自動実行するため、Docker 環境が無くても PR を送れる(ローカルで `pnpm lint` などを
   個別実行しての事前確認は推奨)

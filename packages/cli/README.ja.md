@@ -43,8 +43,8 @@ npx @guardsmith/cli init
 npx @guardsmith/cli lint
 
 # 標準更新で何が変わるかを表示し、取り込む
-npx @guardsmith/cli bump v0.8.1 --dry-run   # 新タグでの dry-run(衝突があれば exit 1)
-npx @guardsmith/cli bump v0.8.1             # 適用 + extends タグと vars ファイルの更新
+npx @guardsmith/cli bump v0.9.0 --dry-run   # 新タグでの dry-run(衝突があれば exit 1)
+npx @guardsmith/cli bump v0.9.0             # 適用 + extends タグと vars ファイルの更新
 
 # 現在固定しているタグでの未適用分の確認(bump の予見にはならない)
 npx @guardsmith/cli sync
@@ -57,15 +57,15 @@ npx @guardsmith/cli explain claude-md/thin-diff
 npx @guardsmith/cli version
 ```
 
-| コマンド                  | 主なフラグ                                                                                                       |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `guard new <dir>`         | —                                                                                                                |
-| `guard init`              | —                                                                                                                |
-| `guard lint`              | `--root`、`--policy`、`--format console\|sarif\|json`、`--out`、`--no-cache`、`--no-gitignore`                   |
-| `guard sync`              | `--root`、`--policy`、`--write`、`--no-cache`、`--no-gitignore`、`--conflict-markers`、`--init-vars`             |
-| `guard bump <tag>`        | `--root`、`--policy`、`--repo <owner>/<repo>`、`--dry-run`、`--no-cache`、`--no-gitignore`、`--conflict-markers` |
-| `guard explain <rule-id>` | —                                                                                                                |
-| `guard version`           | —                                                                                                                |
+| コマンド                  | 主なフラグ                                                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `guard new <dir>`         | —                                                                                                                                     |
+| `guard init`              | —                                                                                                                                     |
+| `guard lint`              | `--root`、`--policy`、`--format console\|sarif\|json`、`--out`、`--no-cache`、`--no-gitignore`                                        |
+| `guard sync`              | `--root`、`--policy`、`--write`、`--no-cache`、`--no-gitignore`、`--conflict-markers`、`--init-vars`、`--allow-downgrade`             |
+| `guard bump <tag>`        | `--root`、`--policy`、`--repo <owner>/<repo>`、`--dry-run`、`--no-cache`、`--no-gitignore`、`--conflict-markers`、`--allow-downgrade` |
+| `guard explain <rule-id>` | —                                                                                                                                     |
+| `guard version`           | —                                                                                                                                     |
 
 `guard sync` / `guard bump` は標準リリースを **3-way マージ**で取り込みます。PJ が乗っている
 タグのマスターが base、新タグのマスターが theirs、PJ リポジトリが ours なので、PJ 固有の記述は
@@ -111,9 +111,9 @@ npx @guardsmith/cli version
 version: 1
 target: claude-code
 extends:
-  - github:novexar/guardsmith//presets/baseline.yaml@v0.8.1 # タグ固定は必須
+  - github:novexar/guardsmith//presets/baseline.yaml@v0.9.0 # タグ固定は必須
   # フロントエンドを持つプロジェクトはさらに:
-  # - github:novexar/guardsmith//presets/frontend.yaml@v0.8.1
+  # - github:novexar/guardsmith//presets/frontend.yaml@v0.9.0
 ignore: [] # 全走査から除外する glob(extends 間で連結される)
 rules: [] # 追加・上書き(同じ id の再定義=上書き)
 exemptions: [] # 期限付き例外(reason + approved_by + expires 必須)
@@ -130,7 +130,7 @@ GitHub の外に出ることはありません。期限切れの例外(exemption
 workflow に 1 行追加:
 
 ```yaml
-- uses: novexar/Guardsmith@v0.8.1
+- uses: novexar/Guardsmith@v0.9.0
 ```
 
 違反した PR はサマリコメントと SARIF レポート付きで失敗します。閉域網などの環境では
