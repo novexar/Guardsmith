@@ -5,7 +5,7 @@ description: マスターテンプレートからコピーされた本リポジ�
 
 # init-project — プロジェクト初期化ワークフロー
 
-本リポジトリは novexar/claude-standards マスターのコピーである。
+本リポジトリは GuardSmith(novexar/guardsmith)の `standards/` マスターを `guard new` で展開したコピーである。
 **PJ 固有の内容はすべて本スキルの手順で Claude がその場で編集・生成する。**
 
 ## 手順
@@ -97,7 +97,8 @@ vars:
 
 - [ ] `grep -rn '{{' CLAUDE.md docs/ .claude/` がヒット 0 件(プレースホルダ残置なし。※ .claude/templates/ は除外可)
 - [ ] `grep -rn 'gen:' CLAUDE.md docs/ .claude/agents/` がヒット 0 件(生成指示コメント削除済み)
-- [ ] CLAUDE.md の未初期化警告ブロックが削除され、末尾に `standards: novexar/claude-standards v` コメントが残っている
+- [ ] `grep -n '{{' Makefile docker-compose.ci.yml` がヒット 0 件(`{{CI_IMAGE_PREFIX}}` を含む。compose と Makefile で同じ値になっている)
+- [ ] CLAUDE.md の未初期化警告ブロックが削除され、末尾に `<!-- standards: novexar/guardsmith vX.Y.Z -->` コメントが残っている
 - [ ] CLAUDE.md に契約見出し「技術スタック」「よく使うコマンド」「ブランチ戦略」「PJ固有ルール」が全て存在する
 - [ ] 「よく使うコマンド」表のコマンドを実際に実行し、全てエラーなく動作する(scaffold 済みの場合)
 - [ ] `make ci` が全ジョブ成功で完走し、`.guardsmith/ci-results/latest.json` が生成される(scaffold 済みの場合)

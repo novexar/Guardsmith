@@ -96,6 +96,7 @@ jobs:
 | `upload-sarif`     | `true`                    | Code Scanning への SARIF アップロード(GHAS の無い private では `"false"`。SARIF は artifact にも残る) |
 | `pr-comment`       | `true`                    | 失敗時の PR コメント                                                                                  |
 | `guardsmith-token` | `github.token`            | `github:` リモート参照用(private overlay を使う場合のみ PAT)                                          |
+| `release-tag`      | `v0.9.0`                  | `source: release` のときにバンドルを取得するリリースタグ                                              |
 | `source`           | `npm`                     | `release` にすると npm レジストリ不要(GitHub Releases のバンドルを使用。`release-tag` で固定)         |
 
 ## 閉域網・egress 制限環境で使う
@@ -130,12 +131,13 @@ exemptions: [] # 期限付き例外(reason + approved_by + expires 必須)
 
 - **`preset:baseline`** — 全プロジェクト共通の標準: 初期化完了、契約見出し、agent/skill の
   frontmatter、シークレット検査、マスターとの乖離、日付付き model ID の禁止、
-  GitHub Actions にテスト系ワークフローを置かない(CI はローカル Docker)
+  GitHub Actions にテスト系ワークフローを置かない(CI はローカル Docker)、
+  ローカル CI のイメージ名固定と終了時の片付け、security-audit スキルとナレッジグラフの導入
 - **`preset:frontend`** — UI を持つプロジェクト向け: `DESIGN.md` の存在と具体化、
   shadcn/ui 設定、競合 UI ライブラリの混在検知
 - リモート参照は**タグ固定が必須** — 標準が知らないうちに変わることはありません。
-  タグを上げるタイミングは自分で決められます。`guard sync` が新リリースで何が変わるかを示し、
-  `guard bump <tag>` が取り込みます
+  タグを上げるタイミングは自分で決められます。`guard bump <tag> --dry-run` が新リリースで
+  何が変わるかを示し、`guard bump <tag>` が取り込みます
 - 3層モデル(OSS baseline → 組織 private overlay → プロジェクト)の設計は
   [docs/LAYERING.ja.md](docs/LAYERING.ja.md) を参照
 
@@ -291,15 +293,15 @@ v0.7.0 より前に作った PJ は `guard sync --init-vars` で生成します�
 
 ## コマンド一覧
 
-| コマンド                  | 説明                                                                                                                                                                                                                                                         |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `guard new <dir>`         | 標準マスターから新規プロジェクトを展開(`guardsmith.vars.yaml` の雛形も生成)                                                                                                                                                                                  |
-| `guard init`              | カレントに `guard.policy.yaml` を生成                                                                                                                                                                                                                        |
-| `guard lint`              | 検査。`--format sarif\|json`、`--out <file>`、`--no-cache`、`--no-gitignore`、`--root <dir>`                                                                                                                                                                 |
-| `guard sync`              | 標準更新の dry-run。`--write` で適用、`--conflict-markers` で衝突を書き出し、`--init-vars` で `guardsmith.vars.yaml` を生成、`--no-gitignore` で全走査。終了コード `0` / `1` 衝突 / `2` エラー。`drift3` ルールを持たないポリシーでは従来の節単位復元        |
-| `guard bump <tag>`        | 標準リリースを取り込む。`extends` タグの書き換え・マージ・`guardsmith.vars.yaml` と `CLAUDE.md` スタンプの更新。`--dry-run` で計画だけ表示(何も書かない)、`--repo <owner>/<repo>`、`--conflict-markers`。終了コード `0` / `1` 衝突(何も書かない)/ `2` エラー |
-| `guard explain <rule-id>` | ルールの意図を表示                                                                                                                                                                                                                                           |
-| `guard version`           | CLI と標準のバージョンを表示                                                                                                                                                                                                                                 |
+| コマンド                  | 説明                                                                                                                                                                                                                                                                              |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `guard new <dir>`         | 標準マスターから新規プロジェクトを展開(`guardsmith.vars.yaml` の雛形も生成)                                                                                                                                                                                                       |
+| `guard init`              | カレントに `guard.policy.yaml` を生成                                                                                                                                                                                                                                             |
+| `guard lint`              | 検査。`--format sarif\|json`、`--out <file>`、`--no-cache`、`--no-gitignore`、`--root <dir>`                                                                                                                                                                                      |
+| `guard sync`              | 標準更新の dry-run。`--write` で適用、`--conflict-markers` で衝突を書き出し、`--init-vars` で `guardsmith.vars.yaml` を生成、`--no-gitignore` で全走査、`--allow-downgrade`。終了コード `0` / `1` 衝突 / `2` エラー。`drift3` ルールを持たないポリシーでは従来の節単位復元        |
+| `guard bump <tag>`        | 標準リリースを取り込む。`extends` タグの書き換え・マージ・`guardsmith.vars.yaml` と `CLAUDE.md` スタンプの更新。`--dry-run` で計画だけ表示(何も書かない)、`--repo <owner>/<repo>`、`--conflict-markers`、`--allow-downgrade`。終了コード `0` / `1` 衝突(何も書かない)/ `2` エラー |
+| `guard explain <rule-id>` | ルールの意図を表示                                                                                                                                                                                                                                                                |
+| `guard version`           | CLI と標準のバージョンを表示                                                                                                                                                                                                                                                      |
 
 ## 標準のアップグレード
 

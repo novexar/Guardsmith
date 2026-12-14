@@ -12,36 +12,38 @@
 
 ## 技術スタック
 
-| 層              | 採用技術                                      |
-| --------------- | --------------------------------------------- |
-| 言語/ランタイム | TypeScript (strict) / Node.js >= 20           |
-| パッケージ管理  | pnpm workspace                                |
-| スキーマ検証    | zod                                           |
-| テスト          | vitest + `@vitest/coverage-v8`(80%ゲート)     |
-| Lint/Format     | eslint (flat config) + prettier               |
-| CI              | GitHub Actions(lint/typecheck/test/self-lint) |
+| 層              | 採用技術                                                                                                  |
+| --------------- | --------------------------------------------------------------------------------------------------------- |
+| 言語/ランタイム | TypeScript (strict) / Node.js >= 20                                                                       |
+| パッケージ管理  | pnpm workspace                                                                                            |
+| スキーマ検証    | zod                                                                                                       |
+| テスト          | vitest + `@vitest/coverage-v8`(80%ゲート)                                                                 |
+| Lint/Format     | eslint (flat config) + prettier                                                                           |
+| CI              | ローカル Docker(`make ci`: lint/typecheck/test+coverage/self-lint)。GitHub Actions は fork からの PR のみ |
 
 ## よく使うコマンド
 
-| 目的       | コマンド           |
-| ---------- | ------------------ |
-| 依存導入   | pnpm install       |
-| テスト     | pnpm test          |
-| カバレッジ | pnpm test:coverage |
-| 型チェック | pnpm typecheck     |
-| Lint       | pnpm lint          |
-| 整形       | pnpm format        |
-| セルフ検査 | pnpm guard lint    |
+| 目的        | コマンド           |
+| ----------- | ------------------ |
+| 依存導入    | pnpm install       |
+| テスト      | pnpm test          |
+| カバレッジ  | pnpm test:coverage |
+| 型チェック  | pnpm typecheck     |
+| Lint        | pnpm lint          |
+| 整形        | pnpm format        |
+| セルフ検査  | pnpm guard lint    |
+| ローカル CI | make ci            |
 
 ## ブランチ戦略
 
 ```
 main                     ← リリースライン。タグ vX.Y.Z で配布(リモート参照はタグ固定)。
-└── feature/<topic>      ← 機能開発。PR で main へ。
-└── fix/<topic>          ← バグ修正。PR で main へ。
+└── develop              ← 統合ブランチ。PR で main へ。
+    ├── feature/<topic>  ← 機能開発。PR で develop へ。
+    └── fix/<topic>      ← バグ修正。PR で develop へ。
 ```
 
-- PR は CI(lint / typecheck / test+coverage / guard lint)全GREENでのみマージ。
+- PR は `make ci`(lint / typecheck / test+coverage / guard lint)全GREENでのみマージ。
 
 ## PJ固有ルール
 

@@ -57,15 +57,15 @@ npx @guardsmith/cli explain claude-md/thin-diff
 npx @guardsmith/cli version
 ```
 
-| Command                   | Key flags                                                                                                        |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `guard new <dir>`         | —                                                                                                                |
-| `guard init`              | —                                                                                                                |
-| `guard lint`              | `--root`, `--policy`, `--format console\|sarif\|json`, `--out`, `--no-cache`, `--no-gitignore`                   |
-| `guard sync`              | `--root`, `--policy`, `--write`, `--no-cache`, `--no-gitignore`, `--conflict-markers`, `--init-vars`             |
-| `guard bump <tag>`        | `--root`, `--policy`, `--repo <owner>/<repo>`, `--dry-run`, `--no-cache`, `--no-gitignore`, `--conflict-markers` |
-| `guard explain <rule-id>` | —                                                                                                                |
-| `guard version`           | —                                                                                                                |
+| Command                   | Key flags                                                                                                                             |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `guard new <dir>`         | —                                                                                                                                     |
+| `guard init`              | —                                                                                                                                     |
+| `guard lint`              | `--root`, `--policy`, `--format console\|sarif\|json`, `--out`, `--no-cache`, `--no-gitignore`                                        |
+| `guard sync`              | `--root`, `--policy`, `--write`, `--no-cache`, `--no-gitignore`, `--conflict-markers`, `--init-vars`, `--allow-downgrade`             |
+| `guard bump <tag>`        | `--root`, `--policy`, `--repo <owner>/<repo>`, `--dry-run`, `--no-cache`, `--no-gitignore`, `--conflict-markers`, `--allow-downgrade` |
+| `guard explain <rule-id>` | —                                                                                                                                     |
+| `guard version`           | —                                                                                                                                     |
 
 `guard sync` and `guard bump` take a standards release in as a **three-way merge**: the
 master at the tag the project sits on is the base, the master at the new tag is theirs, and

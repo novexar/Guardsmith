@@ -106,7 +106,7 @@ git worktree で並行作業すると、Compose のプロジェクト名(既定�
   "status": "success",
   "started_at": "2026-09-16T10:00:00+09:00",
   "finished_at": "2026-09-16T10:03:12+09:00",
-  "jobs": [{ "name": "backend-test", "status": "success", "duration_sec": 88 }]
+  "jobs": [{ "name": "backend-ci", "status": "success", "duration_sec": 88 }]
 }
 ```
 

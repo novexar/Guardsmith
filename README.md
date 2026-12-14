@@ -97,6 +97,7 @@ jobs:
 | `upload-sarif`     | `true`                    | Upload SARIF to Code Scanning (set `"false"` on private repos without GHAS; the SARIF is still kept as an artifact) |
 | `pr-comment`       | `true`                    | Post a summary comment when lint fails                                                                              |
 | `guardsmith-token` | `github.token`            | Token for `github:` remote refs (a PAT is only needed for private overlay repos)                                    |
+| `release-tag`      | `v0.9.0`                  | Release tag the bundle is downloaded from when `source` is `release`                                                |
 | `source`           | `npm`                     | Set to `release` to run from the GitHub Releases bundle — no npm registry access required (pin with `release-tag`)  |
 
 ## Air-gapped / restricted networks
@@ -132,12 +133,14 @@ exemptions: [] # time-boxed waivers: reason + approved_by + expires required
 
 - **`preset:baseline`** — standards for every generated project: initialization completeness,
   contract headings, agent/skill frontmatter, secret scanning, drift against the master,
-  no dated model IDs, no test workflows on GitHub Actions (CI runs locally in Docker)
+  no dated model IDs, no test workflows on GitHub Actions (CI runs locally in Docker),
+  fixed image names and end-of-run cleanup for that local CI, the security-audit skill and
+  the knowledge graph being in place
 - **`preset:frontend`** — for projects with a UI: `DESIGN.md` present and concretized,
   shadcn/ui configuration, no competing UI libraries
 - Remote refs **must pin a tag** — your standards never change underneath you.
-  Bump the tag on your schedule: `guard sync` shows what a new release would change, and
-  `guard bump <tag>` takes it in
+  Bump the tag on your schedule: `guard bump <tag> --dry-run` shows what a new release
+  would change, and `guard bump <tag>` takes it in
 - The 3-layer model (OSS baseline → private org overlay → project) is described in
   [docs/LAYERING.md](docs/LAYERING.md)
 
@@ -301,15 +304,15 @@ audit keeps working on projects that keep `.claude/settings.json` local. Use
 
 ## Commands
 
-| Command                   | Description                                                                                                                                                                                                                                                                   |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `guard new <dir>`         | Scaffold a new project from the standards master (writes a `guardsmith.vars.yaml` skeleton)                                                                                                                                                                                   |
-| `guard init`              | Generate `guard.policy.yaml` in the current directory                                                                                                                                                                                                                         |
-| `guard lint`              | Verify. `--format sarif\|json`, `--out <file>`, `--no-cache`, `--no-gitignore`, `--root <dir>`                                                                                                                                                                                |
-| `guard sync`              | Dry-run of the standards update; `--write` applies it, `--conflict-markers` writes conflicts out, `--init-vars` generates `guardsmith.vars.yaml`, `--no-gitignore`. Exit `0` / `1` conflicts / `2` error. Section-level repair for policies with no `drift3` rule             |
-| `guard bump <tag>`        | Take a standards release in: rewrite the `extends` tags, merge, update `guardsmith.vars.yaml` and the `CLAUDE.md` stamp. `--dry-run` shows the plan and writes nothing, `--repo <owner>/<repo>`, `--conflict-markers`. Exit `0` / `1` conflicts (nothing written) / `2` error |
-| `guard explain <rule-id>` | Explain a rule                                                                                                                                                                                                                                                                |
-| `guard version`           | Show CLI and standards versions                                                                                                                                                                                                                                               |
+| Command                   | Description                                                                                                                                                                                                                                                                                        |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `guard new <dir>`         | Scaffold a new project from the standards master (writes a `guardsmith.vars.yaml` skeleton)                                                                                                                                                                                                        |
+| `guard init`              | Generate `guard.policy.yaml` in the current directory                                                                                                                                                                                                                                              |
+| `guard lint`              | Verify. `--format sarif\|json`, `--out <file>`, `--no-cache`, `--no-gitignore`, `--root <dir>`                                                                                                                                                                                                     |
+| `guard sync`              | Dry-run of the standards update; `--write` applies it, `--conflict-markers` writes conflicts out, `--init-vars` generates `guardsmith.vars.yaml`, `--no-gitignore`, `--allow-downgrade`. Exit `0` / `1` conflicts / `2` error. Section-level repair for policies with no `drift3` rule             |
+| `guard bump <tag>`        | Take a standards release in: rewrite the `extends` tags, merge, update `guardsmith.vars.yaml` and the `CLAUDE.md` stamp. `--dry-run` shows the plan and writes nothing, `--repo <owner>/<repo>`, `--conflict-markers`, `--allow-downgrade`. Exit `0` / `1` conflicts (nothing written) / `2` error |
+| `guard explain <rule-id>` | Explain a rule                                                                                                                                                                                                                                                                                     |
+| `guard version`           | Show CLI and standards versions                                                                                                                                                                                                                                                                    |
 
 ## Upgrading standards
 

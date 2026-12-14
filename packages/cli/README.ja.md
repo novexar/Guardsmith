@@ -57,15 +57,15 @@ npx @guardsmith/cli explain claude-md/thin-diff
 npx @guardsmith/cli version
 ```
 
-| コマンド                  | 主なフラグ                                                                                                       |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `guard new <dir>`         | —                                                                                                                |
-| `guard init`              | —                                                                                                                |
-| `guard lint`              | `--root`、`--policy`、`--format console\|sarif\|json`、`--out`、`--no-cache`、`--no-gitignore`                   |
-| `guard sync`              | `--root`、`--policy`、`--write`、`--no-cache`、`--no-gitignore`、`--conflict-markers`、`--init-vars`             |
-| `guard bump <tag>`        | `--root`、`--policy`、`--repo <owner>/<repo>`、`--dry-run`、`--no-cache`、`--no-gitignore`、`--conflict-markers` |
-| `guard explain <rule-id>` | —                                                                                                                |
-| `guard version`           | —                                                                                                                |
+| コマンド                  | 主なフラグ                                                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `guard new <dir>`         | —                                                                                                                                     |
+| `guard init`              | —                                                                                                                                     |
+| `guard lint`              | `--root`、`--policy`、`--format console\|sarif\|json`、`--out`、`--no-cache`、`--no-gitignore`                                        |
+| `guard sync`              | `--root`、`--policy`、`--write`、`--no-cache`、`--no-gitignore`、`--conflict-markers`、`--init-vars`、`--allow-downgrade`             |
+| `guard bump <tag>`        | `--root`、`--policy`、`--repo <owner>/<repo>`、`--dry-run`、`--no-cache`、`--no-gitignore`、`--conflict-markers`、`--allow-downgrade` |
+| `guard explain <rule-id>` | —                                                                                                                                     |
+| `guard version`           | —                                                                                                                                     |
 
 `guard sync` / `guard bump` は標準リリースを **3-way マージ**で取り込みます。PJ が乗っている
 タグのマスターが base、新タグのマスターが theirs、PJ リポジトリが ours なので、PJ 固有の記述は

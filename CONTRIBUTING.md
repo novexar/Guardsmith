@@ -36,6 +36,9 @@ day-to-day CI with the need, as public OSS, to keep automated verification of ex
   typecheck / test:coverage / guard lint in one go inside a Docker container and writes
   result JSON to `.guardsmith/ci-results/` (requires GNU make + bash + Docker; on Windows,
   run from Git Bash / WSL)
+- The CI image is Node 24 + pnpm 10 and is always tagged `guardsmith-ci`, so git worktrees
+  share one image. When `make ci` ends (success, failure or interruption) it prunes the
+  superseded images carrying the `guardsmith.ci.project=guardsmith` label
 - **External contributors (PRs from forks)**: GitHub Actions (External PR CI) runs the same
   checks automatically, so you can submit a PR without a Docker environment (running
   `pnpm lint` and friends locally beforehand is still recommended)
