@@ -8,7 +8,7 @@
 # 実行は Makefile(make ci / ci-backend / ci-frontend)経由を正とする。詳細: docs/CI_CD.md
 services:
   backend-ci:
-    image: {{CI_IMAGE_PREFIX}}-backend-ci
+    image: "{{CI_IMAGE_PREFIX}}-backend-ci"
     build:
       context: .
       dockerfile: docker/ci/Dockerfile.backend
@@ -23,7 +23,7 @@ services:
     command: ["bash", "-lc", "{{BE_LINT}} && {{BE_TEST}}"]
 
   frontend-ci:
-    image: {{CI_IMAGE_PREFIX}}-frontend-ci
+    image: "{{CI_IMAGE_PREFIX}}-frontend-ci"
     build:
       context: .
       dockerfile: docker/ci/Dockerfile.frontend
