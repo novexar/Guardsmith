@@ -10,8 +10,7 @@
   project name from the directory, so every worktree built its own image tag and none was
   removed. The CI compose template now names each service's image explicitly
   (`image: {{CI_IMAGE_PREFIX}}-<service>`), and `make ci` cleans up when it ends — on
-  success, failure or interruption — with `docker compose down --rmi local --volumes
---remove-orphans` plus a label-scoped prune of this project's superseded CI images
+  success, failure or interruption — with `docker compose down --rmi local --volumes` plus a label-scoped prune of this project's superseded CI images
   (`run-ci.sh` runs the command passed in `CI_CLEANUP`). `docs/CI_CD.md` and
   `docs/SETUP.md` document the builder cache limit to set in Docker Engine. Existing
   projects apply the compose / Makefile / `run-ci.sh` changes by hand; `guard bump` does not

@@ -454,6 +454,81 @@ describe("ci/fixed-image-names / ci/cleanup-after-run", () => {
     expect(await lintCompose(compose)).toEqual([]);
   });
 
+  it.each([
+    ["行頭のコメント", "# note"],
+    ["インデント 2 のコメント", "  # note"],
+    ["空白だけの行", "    "],
+  ])("build: と image: の間に%sがあっても指摘されない", async (_name, line) => {
+    const compose = `services:\n  app-ci:\n    build: .\n${line}\n    image: acme-app-ci\n`;
+    expect(await lintCompose(compose)).toEqual([]);
+  });
+
+  it.each([
+    ["末尾コメント", "  app-ci: # CI 用"],
+    ["アンカー", "  app-ci: &ci"],
+    ["引用符付きのキー", '  "app-ci":'],
+  ])("サービス見出しに%sがあっても image: の欠落を検出する", async (_name, heading) => {
+    const compose = `services:\n  db:\n    image: postgres:16\n${heading}\n    build: .\n`;
+    const hits = await lintCompose(compose);
+    expect(hits).toHaveLength(1);
+    expect(hits[0].line).toBe(4);
+  });
+
+  it("コメントアウトされた image: は明示とみなさない", async () => {
+    const compose =
+      "services:\n  db:\n    image: postgres:16\n  app-ci:\n    build: .\n    # image: acme-app-ci\n";
+    expect(await lintCompose(compose)).toHaveLength(1);
+  });
+
+  /** Makefile だけ差し替えた PJ を lint し、ci/cleanup-after-run の指摘を返す */
+  async function lintMakefile(makefile: string) {
+    const root = makeFixtureDir("gs-ci-cleanup");
+    try {
+      buildGood(root);
+      write(root, "Makefile", makefile);
+      return of(await runLint(policy, root), "ci/cleanup-after-run");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+
+  it.each([
+    ["--volumes が先", "down --volumes --rmi local", 0],
+    ["-v の短縮形", "down -v --rmi local", 0],
+    ["--volumes が無い", "down --rmi local", 1],
+    ["--rmi local が無い", "down --volumes", 1],
+    ["別の行に分かれている", "down\n\techo --rmi local --volumes", 1],
+  ])("片付けコマンドの書き方: %s", async (_name, command, expected) => {
+    const hits = await lintMakefile(`ci:\n\tdocker compose -f docker-compose.ci.yml ${command}\n`);
+    expect(hits).toHaveLength(expected);
+  });
+
+  it("細工した入力でも走査時間が入力長に対して膨らまない(ReDoS 対策)", () => {
+    const rule = (id: string) => {
+      const found = policy.rules.find((r) => r.id === id);
+      if (!found || found.check !== "content-match") throw new Error(`rule not found: ${id}`);
+      return found.with;
+    };
+    const image = rule("ci/fixed-image-names");
+    const cleanup = rule("ci/cleanup-after-run");
+    const n = 20000;
+    const cases: [string, string][] = [
+      // 旧パターンで 3 乗時間になった形: build: の連続 + 空白だけの行の連続 + image:
+      [
+        image.must_not![0],
+        `services:\n  a:\n${"    build: .\n".repeat(n)}${"    \n".repeat(n)}    image: a\n`,
+      ],
+      [image.must_not![0], `services:\n${"  a:\n# c\n".repeat(n)}`],
+      [image.must![0], "    \n".repeat(n * 4)],
+      [cleanup.must![0], "down ".repeat(n) + "--rmi local ".repeat(n)],
+    ];
+    for (const [pattern, text] of cases) {
+      const started = performance.now();
+      new RegExp(pattern, "m").exec(text);
+      expect(performance.now() - started).toBeLessThan(2000);
+    }
+  });
+
   it("Docker CI を持たない PJ(両ファイル無し)は info でスキップされる", async () => {
     const root = makeFixtureDir("gs-no-docker-ci");
     try {

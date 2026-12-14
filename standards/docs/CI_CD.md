@@ -57,13 +57,15 @@ git worktree で並行作業すると、Compose のプロジェクト名(既定�
 | 対策 | 内容 | 実装場所 |
 |---|---|---|
 | イメージ名を固定する | 各サービスに `image: <PJ名>-backend-ci` のように明示する。worktree が違っても同じタグを上書きする | `docker-compose.ci.yml` |
-| CI 終了時に片付ける | `docker compose down --rmi local --volumes --remove-orphans` と、タグが外れた本 PJ の旧 CI イメージの削除を、成功・失敗・中断のいずれでも実行する | `Makefile`(`CI_CLEANUP`)→ `docker/ci/run-ci.sh` |
+| CI 終了時に片付ける | `docker compose down --rmi local --volumes` と、タグが外れた本 PJ の旧 CI イメージの削除を、成功・失敗・中断のいずれでも実行する | `Makefile`(`CI_CLEANUP`)→ `docker/ci/run-ci.sh` |
 | ビルドキャッシュに上限を付ける | Docker Engine の設定で builder の GC を有効にする(下記。端末ごとに 1 回) | 各自の Docker 設定 |
 
 - 片付けで消えるのは、その実行のネットワーク・ボリュームと、compose がビルドした CI イメージである。
   イメージは毎回消えるが、レイヤーはビルドキャッシュに残るため次回のビルドは速い
   (だからキャッシュ側に上限が要る)。片付けが走らなかった実行(強制終了など)が残した旧イメージは、
   次回の片付けが `guardsmith.ci.project` ラベルで本 PJ のものに限定して削除する
+- 片付けに `--remove-orphans` を足さない。同じディレクトリに開発用の `docker-compose.yml` がある PJ では、
+  稼働中の開発用コンテナとそのイメージまで削除される(Compose のプロジェクト名が同じため)
 - イメージ名の固定は、片付けが走らなかったときの保険である。名前が固定なら、残っても次の実行が
   同じタグを上書きするので、worktree の数だけ増えることがない
 - baseline の `ci/fixed-image-names`(`image:` の明示)と `ci/cleanup-after-run`(終了時の片付け)が

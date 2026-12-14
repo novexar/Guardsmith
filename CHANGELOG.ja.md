@@ -9,7 +9,7 @@
 - **ローカル CI が git worktree ごとに Docker イメージを溜め込まなくなった。** Compose はディレクトリ名から
   プロジェクト名を決めるため、worktree ごとに別タグのイメージが作られ、消されずに残っていた。CI 用 compose の
   雛形は各サービスのイメージ名を明示し(`image: {{CI_IMAGE_PREFIX}}-<service>`)、`make ci` は終了時
-  (成功・失敗・中断のいずれでも)に `docker compose down --rmi local --volumes --remove-orphans` と、
+  (成功・失敗・中断のいずれでも)に `docker compose down --rmi local --volumes` と、
   ラベルで本 PJ に限定した旧 CI イメージの削除を行う(`run-ci.sh` が `CI_CLEANUP` のコマンドを実行する)。
   `docs/CI_CD.md` と `docs/SETUP.md` に Docker Engine のビルドキャッシュ上限の設定を追記した。既存 PJ は
   compose / Makefile / `run-ci.sh` の変更を手で反映する(この 3 ファイルは `guard bump` の対象外)
